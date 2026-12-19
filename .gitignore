@@ -1,0 +1,9 @@
+training/checkpoints/
+training/corpus/g*.txt
+training/sample_sheet.png
+training/train.log
+training/__pycache__/
+tests/*.png
+node_modules/
+.venv/
+*.pyc

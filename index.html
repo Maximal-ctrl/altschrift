@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altschrift-KI – Kurrent, Sütterlin &amp; Fraktur lesen</title>
+<meta name="description" content="Lernende KI im Browser, die altdeutsche Schriften (Kurrent, Sütterlin, Fraktur) erkennt, überträgt und aus Korrekturen lernt.">
+<meta name="theme-color" content="#2b2118">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo kurrent">A</span>
+    <div>
+      <h1>Altschrift-KI</h1>
+      <p class="sub">Kurrent · Sütterlin · Fraktur – erkennen, übertragen, dazulernen</p>
+    </div>
+  </div>
+  <div class="status" id="status">
+    <span class="dot" id="statusDot"></span><span id="statusText">KI startet …</span>
+  </div>
+  <button class="icon-btn" id="settingsBtn" title="Einstellungen">⚙</button>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="read" role="tab">📜 Erkennen</button>
+  <button class="tab" data-tab="memory" role="tab">🧠 Lernspeicher</button>
+  <button class="tab" data-tab="alphabet" role="tab">🔤 Schrifttafel</button>
+  <button class="tab" data-tab="about" role="tab">ℹ Wie die KI arbeitet</button>
+</nav>
+
+<main>
+<!-- ============ ERKENNEN ============ -->
+<section class="panel active" id="tab-read">
+  <div class="grid">
+    <div class="col-left">
+      <div class="card">
+        <div id="drop" class="drop">
+          <input type="file" id="fileInput" accept="image/*" hidden>
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+          <div class="drop-inner" id="dropInner">
+            <div class="big kurrent">Schrift</div>
+            <p><b>Bild hierher ziehen</b>, einfügen (Strg+V) oder</p>
+            <div class="row center">
+              <button class="btn" id="pickBtn">📁 Datei wählen</button>
+              <button class="btn ghost" id="camBtn">📷 Foto</button>
+              <button class="btn ghost" id="demoBtn">✨ Beispiel</button>
+            </div>
+          </div>
+          <div class="viewer" id="viewer" hidden>
+            <canvas id="pageCanvas"></canvas>
+            <div id="overlay" class="overlay"></div>
+          </div>
+        </div>
+        <div class="toolbar" id="toolbar" hidden>
+          <label>Schrift/Engine
+            <select id="engineSel">
+              <option value="auto">🤖 Automatisch erkennen</option>
+              <option value="htr">✍ Handschrift: Kurrent/Sütterlin (lokales Netz)</option>
+              <option value="tess">🖨 Druck: Fraktur (Tesseract)</option>
+              <option value="claude">☁ Claude Vision (API-Schlüssel nötig)</option>
+            </select>
+          </label>
+          <button class="btn primary" id="runBtn">▶ Erkennen</button>
+          <button class="btn ghost" id="markBtn" title="Zeile mit der Maus aufziehen">▭ Zeile markieren</button>
+          <button class="btn ghost" id="clearBtn">✕ Neues Bild</button>
+          <details class="adv">
+            <summary>Bildvorbereitung</summary>
+            <label><input type="checkbox" id="optDeskew" checked> Schräglage ausgleichen</label>
+            <label><input type="checkbox" id="optInvert"> Helle Schrift auf dunklem Grund</label>
+            <label>Zeilen-Empfindlichkeit <input type="range" id="optSens" min="0.05" max="0.6" step="0.01" value="0.2"></label>
+            <label><input type="checkbox" id="optBinView"> Binärbild anzeigen</label>
+          </details>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🛰 KI-Protokoll <small>– was die KI gerade tut</small></h2>
+        <div class="progress"><div id="progBar"></div></div>
+        <ol id="log" class="log"></ol>
+      </div>
+    </div>
+
+    <div class="col-right">
+      <div class="card">
+        <h2>Erkannte Zeilen <small id="lineInfo"></small></h2>
+        <p class="hint">Klicke in eine Zeile und verbessere den Text. Mit <b>✓ Lernen</b> (oder Enter) merkt sich die KI die Korrektur
+          und trainiert sich sofort nach. Farbige Buchstaben = Unsicherheit der KI.</p>
+        <div id="lines" class="lines"><p class="empty">Noch nichts erkannt.</p></div>
+        <div class="row" id="lineActions" hidden>
+          <button class="btn" id="learnAllBtn">✓ Alle Zeilen als richtig lernen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs small" id="outTabs">
+          <button class="tab active" data-out="diplo">Transkription</button>
+          <button class="tab" data-out="modern">Heutiges Deutsch</button>
+          <button class="tab" data-out="trans">Übersetzung</button>
+        </div>
+        <div class="out" id="out-diplo"><textarea id="txtDiplo" rows="8" placeholder="Buchstabengetreue Abschrift …"></textarea></div>
+        <div class="out" id="out-modern" hidden>
+          <label class="inline"><input type="checkbox" id="optAbbr" checked> Abkürzungen auflösen</label>
+          <label class="inline"><input type="checkbox" id="optDates" checked> Alte Monats-/Datumsangaben erklären</label>
+          <textarea id="txtModern" rows="8" placeholder="In heutiger Rechtschreibung …"></textarea>
+          <div id="modernNotes" class="notes"></div>
+        </div>
+        <div class="out" id="out-trans" hidden>
+          <div class="row">
+            <select id="transLang">
+              <option>Englisch</option><option>Französisch</option><option>Spanisch</option><option>Italienisch</option>
+              <option>Niederländisch</option><option>Polnisch</option><option>Portugiesisch</option><option>Tschechisch</option>
+              <option>Einfaches Deutsch</option>
+            </select>
+            <button class="btn" id="transBtn">🌍 Übersetzen (Claude)</button>
+          </div>
+          <textarea id="txtTrans" rows="8" placeholder="Übersetzung erscheint hier (benötigt API-Schlüssel in den Einstellungen) …"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn ghost" id="copyBtn">📋 Kopieren</button>
+          <button class="btn ghost" id="dlTxtBtn">⬇ Als Text speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LERNSPEICHER ============ -->
+<section class="panel" id="tab-memory">
+  <div class="grid">
+    <div class="col-left">
+      <div class="card">
+        <h2>🧠 Was die KI bisher gelernt hat</h2>
+        <div class="stats" id="stats"></div>
+        <div class="row">
+          <button class="btn primary" id="trainBtn">🔁 Jetzt gründlich nachtrainieren</button>
+          <button class="btn ghost" id="resetHeadBtn" title="Netz auf Werkszustand, Beispiele bleiben">↺ Netz zurücksetzen</button>
+        </div>
+        <canvas id="lossChart" width="600" height="180"></canvas>
+        <p class="hint" id="trainInfo">Die KI trainiert nach jeder Korrektur automatisch ein paar Schritte. Hier kannst du ein gründliches Training über alle Beispiele starten.</p>
+      </div>
+      <div class="card">
+        <h2>📦 Wissen sichern &amp; teilen</h2>
+        <p class="hint">Exportiere den Lernspeicher (Bilder + richtige Texte). Mit <code>training/train.py --corrections datei.json</code> fließen die Beispiele ins große Netz ein – so wird die KI für alle besser.</p>
+        <div class="row">
+          <button class="btn" id="exportBtn">⬇ Exportieren</button>
+          <label class="btn ghost">⬆ Importieren<input type="file" id="importInput" accept="application/json" hidden></label>
+          <button class="btn danger" id="wipeBtn">🗑 Alles vergessen</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📖 Eigenes Wörterbuch</h2>
+        <p class="hint">Namen, Orte, Berufe … Die KI bevorzugt diese Wörter beim Lesen. Ein Wort pro Zeile.</p>
+        <textarea id="userWords" rows="6" placeholder="Rothenburg&#10;Schuhmachermeister&#10;Anna Maria"></textarea>
+        <button class="btn" id="saveWordsBtn">💾 Wörter übernehmen</button>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="card">
+        <h2>🔁 Gelernte Korrekturen <small>(Wort → Wort)</small></h2>
+        <div id="rules" class="rules"></div>
+      </div>
+      <div class="card">
+        <h2>🔤 Typische Verwechslungen <small>(gelesen → richtig)</small></h2>
+        <div id="confusions" class="rules"></div>
+      </div>
+      <div class="card">
+        <h2>🖼 Lernbeispiele</h2>
+        <div id="examples" class="examples"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHRIFTTAFEL ============ -->
+<section class="panel" id="tab-alphabet">
+  <div class="card">
+    <h2>🔤 Schrifttafel</h2>
+    <div class="row">
+      <button class="btn active" data-abc="kurrent">Kurrent (Handschrift)</button>
+      <button class="btn ghost" data-abc="fraktur">Fraktur (Druck)</button>
+      <label class="inline">Probetext <input id="abcSample" value="Liebe Mutter, wie geht es Euch?"></label>
+    </div>
+    <div id="abcSampleOut" class="abc-sample kurrent"></div>
+    <div id="abcGrid" class="abc-grid"></div>
+    <div id="abcTips" class="notes"></div>
+  </div>
+  <div class="card">
+    <h2>🎯 Lese-Training</h2>
+    <p class="hint">Welches Wort steht hier? Trainiere dein eigenes Auge – die KI zeigt dir danach, worauf es ankommt.</p>
+    <div id="quizWord" class="quiz kurrent"></div>
+    <div class="row">
+      <input id="quizInput" placeholder="Deine Lösung …">
+      <button class="btn primary" id="quizCheck">Prüfen</button>
+      <button class="btn ghost" id="quizNext">Nächstes Wort</button>
+      <span id="quizScore" class="pill"></span>
+    </div>
+    <p id="quizResult"></p>
+  </div>
+</section>
+
+<!-- ============ ÜBER ============ -->
+<section class="panel" id="tab-about">
+  <div class="card prose" id="aboutContent"></div>
+</section>
+</main>
+
+<!-- ============ EINSTELLUNGEN ============ -->
+<dialog id="settings">
+  <form method="dialog">
+    <h2>⚙ Einstellungen</h2>
+    <h3>Claude Vision (optional)</h3>
+    <p class="hint">Für schwierige Handschriften kann zusätzlich Claude (Anthropic) mitlesen. Der Schlüssel wird nur in <b>diesem Browser</b> gespeichert
+      und direkt an api.anthropic.com gesendet. Die gelernten Korrekturen werden Claude als Beispiele mitgegeben.</p>
+    <label>API-Schlüssel <input type="password" id="apiKey" placeholder="sk-ant-…" autocomplete="off"></label>
+    <label>Modell
+      <select id="apiModel">
+        <option value="claude-opus-5-5">Claude Opus 5.5 (empfohlen)</option>
+        <option value="claude-fable-5-2">Claude Fable 5.2 (stärkstes)</option>
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (günstiger)</option>
+        <option value="claude-haiku-5-5">Claude Haiku 5.5 (am günstigsten)</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="optHybrid"> Hybrid: lokale KI liest, Claude prüft unsichere Zeilen nach</label>
+    <h3>Lernen</h3>
+    <label><input type="checkbox" id="optAutoLearn" checked> Nach jeder Korrektur sofort nachtrainieren</label>
+    <label><input type="checkbox" id="optLexicon" checked> Wörterbuch-gestützte Dekodierung</label>
+    <label>Lernrate <input type="range" id="optLR" min="0.0005" max="0.02" step="0.0005" value="0.003"></label>
+    <div class="row right">
+      <button class="btn" value="cancel">Schließen</button>
+      <button class="btn primary" id="saveSettings" value="ok">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

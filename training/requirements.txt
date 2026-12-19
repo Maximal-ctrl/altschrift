@@ -1,0 +1,7 @@
+torch
+numpy
+pillow
+fonttools
+onnx
+onnxscript
+onnxruntime
