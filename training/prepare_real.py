@@ -1,0 +1,150 @@
+"""Bereitet echte, von Menschen transkribierte Handschriftzeilen (PAGE-XML) auf.
+
+Quellen (CC BY 4.0, Zenodo):
+  * ICFHR 2016 / READ "Ratsprotokolle Bozen" (1470–1805, frühe Kurrent)   doi:10.5281/zenodo.1297399
+  * Minutes of the Swiss Federal Council (1848–1903, Kurrent)              doi:10.5281/zenodo.4746342
+Ausgabe: real/<name>.npz mit Zeilenbildern (bereits wie in der Web-App normiert) und Texten.
+
+Aufruf: python prepare_real.py <ordner_mit_xml_und_bildern> <name>
+"""
+import glob
+import os
+import re
+import sys
+import unicodedata
+import xml.etree.ElementTree as ET
+
+import numpy as np
+from PIL import Image
+
+from synth import CHARSET, H, norm_gray
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "real")
+
+# Historische Sonderzeichen auf den Zeichensatz des Netzes abbilden
+MAP = {
+    "ſ": "s", "ÿ": "y", "ẏ": "y", "ꝛ": "r", "ů": "u", "ű": "ü", "ē": "e", "ā": "a", "ō": "o", "ū": "u", "ī": "i",
+    "ñ": "n", "m̄": "m", "ñ": "n", "„": '"', "“": '"', "”": '"', "‚": "'", "‘": "'", "’": "'", "–": "-", "—": "-",
+    "⸗": "-", "=": "-", "¬": "-", "·": ".", "÷": "-", "ʒ": "z", "ꝙ": "q", "ꝓ": "p", "ꝑ": "p", "ꝰ": "us", "ꝯ": "con",
+    "é": "e", "è": "e", "à": "a", "â": "a", "ê": "e", "ô": "o", "û": "u", "î": "i", "ç": "c", "ë": "e", "ï": "i",
+    "Ÿ": "Y", "ß": "ß", "ẞ": "ß", "§": "S", "¶": "", "†": "+", "[": "(", "]": ")", "{": "(", "}": ")", "_": "-",
+    "℔": "lb", "℥": "oz", "½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3",
+}
+
+
+def norm_text(t):
+    t = unicodedata.normalize("NFC", t or "")
+    out = []
+    for ch in t:
+        ch = MAP.get(ch, ch)
+        for c in ch:
+            if c in CHARSET:
+                out.append(c)
+            else:
+                base = unicodedata.normalize("NFD", c)[0]
+                if base in CHARSET:
+                    out.append(base)
+                elif unicodedata.category(c).startswith("M"):
+                    continue  # kombinierende Zeichen (Kürzungsstriche) weglassen
+                else:
+                    out.append("\0")  # unbekannt
+    s = re.sub(r"\s+", " ", "".join(out)).strip()
+    return s
+
+
+def normalize_line(img):
+    """Identisch zu lineTensor() in js/preprocess.js: Graustufen, Perzentil-Kontrast, Tinte=1."""
+    a = np.asarray(img.convert("RGB"), dtype=np.float32) / 255.0
+    g = 0.3 * a[..., 0] + 0.45 * a[..., 1] + 0.25 * a[..., 2]
+    w = max(8, int(round(img.width * H / img.height / 4)) * 4)
+    g = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((w, H), Image.BILINEAR), dtype=np.float32) / 255.0
+    return norm_gray(g)
+
+
+def ns(tag):
+    return tag.split("}")[-1]
+
+
+def parse_page(xml_path):
+    root = ET.parse(xml_path).getroot()
+    page = next(e for e in root.iter() if ns(e.tag) == "Page")
+    img_name = page.get("imageFilename")
+    lines = []
+    for tl in root.iter():
+        if ns(tl.tag) != "TextLine":
+            continue
+        coords = next((c for c in tl if ns(c.tag) == "Coords"), None)
+        if coords is None:
+            continue
+        if coords.get("points"):
+            pts = [tuple(map(int, map(float, p.split(",")))) for p in coords.get("points").split()]
+        else:
+            pts = [(int(p.get("x")), int(p.get("y"))) for p in coords if ns(p.tag) == "Point"]
+        text = None
+        for te in tl:
+            if ns(te.tag) == "TextEquiv":
+                for u in te:
+                    if ns(u.tag) == "Unicode":
+                        text = u.text
+        if pts and text:
+            lines.append((pts, text))
+    return img_name, lines
+
+
+def find_image(xml_path, name):
+    d = os.path.dirname(xml_path)
+    for cand in [os.path.join(d, name), os.path.join(os.path.dirname(d), name), os.path.join(d, "..", "images", name)]:
+        if os.path.exists(cand):
+            return cand
+    base = os.path.splitext(os.path.basename(name))[0]
+    hits = glob.glob(os.path.join(os.path.dirname(d), "**", base + ".*"), recursive=True)
+    hits = [h for h in hits if not h.endswith(".xml")]
+    return hits[0] if hits else None
+
+
+def main(src, name):
+    os.makedirs(OUT, exist_ok=True)
+    xmls = sorted(glob.glob(os.path.join(src, "**", "*.xml"), recursive=True))
+    imgs, texts, skipped = [], [], 0
+    for i, xp in enumerate(xmls):
+        try:
+            img_name, lines = parse_page(xp)
+        except Exception:
+            continue
+        if not lines:
+            continue
+        ip = find_image(xp, img_name or "")
+        if not ip:
+            skipped += len(lines)
+            continue
+        page = Image.open(ip)
+        page.load()
+        for pts, text in lines:
+            t = norm_text(text)
+            if not t or "\0" in t or len(t) < 2:
+                skipped += 1
+                continue
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            x0, x1, y0, y1 = max(0, min(xs)), min(page.width, max(xs)), max(0, min(ys)), min(page.height, max(ys))
+            if x1 - x0 < 20 or y1 - y0 < 8:
+                skipped += 1
+                continue
+            pad = int((y1 - y0) * 0.08)
+            crop = page.crop((x0, max(0, y0 - pad), x1, min(page.height, y1 + pad)))
+            arr = normalize_line(crop)
+            if arr.shape[1] // 4 < len(t) + 2:
+                skipped += 1
+                continue
+            imgs.append(arr)
+            texts.append(t)
+        if i % 50 == 0:
+            print(f"{i}/{len(xmls)} Seiten, {len(imgs)} Zeilen", flush=True)
+    widths = np.array([a.shape[1] for a in imgs])
+    flat = np.concatenate([a.ravel() for a in imgs]) if imgs else np.zeros(0, np.uint8)
+    np.savez_compressed(os.path.join(OUT, f"{name}.npz"), flat=flat, widths=widths, texts=np.array(texts))
+    print(f"fertig: {len(imgs)} Zeilen, {skipped} übersprungen -> real/{name}.npz")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 from model import CRNN
-from synth import H, Synth
+from synth import H, Synth, to_input
 from train import CLASSES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +34,7 @@ def style_classifier(model, n=300):
         for style, lab in (("kurrent", 0), ("fraktur", 1)):
             for _ in range(n):
                 img, _, _ = s.sample(force_style=style)
-                x = 1.0 - torch.from_numpy(img.astype(np.float32) / 255.0)[None, None]
+                x = torch.from_numpy(to_input(img).astype(np.float32) / 255.0)[None, None]
                 f = model.encoder(x)[0].mean(0).numpy()
                 X.append(f)
                 y.append(lab)
@@ -62,7 +62,7 @@ def anchor_set(model, n=48):
     with torch.no_grad():
         for i in range(n):
             img, label, style = s.sample(force_style="kurrent" if i % 3 else "fraktur")
-            x = 1.0 - torch.from_numpy(img.astype(np.float32) / 255.0)[None, None]
+            x = torch.from_numpy(to_input(img).astype(np.float32) / 255.0)[None, None]
             f = model.encoder(x)[0].numpy()
             q = np.clip(np.round(f * 127), -127, 127).astype(np.int8)
             out.append({"text": label, "style": style, "T": int(f.shape[0]), "q": base64.b64encode(q.tobytes()).decode()})

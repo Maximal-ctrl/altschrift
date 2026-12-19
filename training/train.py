@@ -1,8 +1,10 @@
-"""Trainiert das CRNN auf endlos frisch erzeugten synthetischen Zeilen.
+"""Trainiert das CRNN – synthetische Zeilen (endlos frisch erzeugt) gemischt mit echten,
+von Menschen transkribierten Handschriftzeilen und Nutzer-Korrekturen aus der Web-App.
 
-Aufruf:  python train.py --steps 60000 [--resume]
-Optional: --corrections korrekturen.json  (Export aus der Web-App) mischt
-echte, von Nutzern korrigierte Zeilen ins Training (Weiterentwicklung).
+Phase 1 (nur synthetisch):   python train.py --steps 36000
+Phase 2 (echt + synthetisch): python train.py --init checkpoints/best.pt --real swiss,bozen_train --steps 20000 --lr 5e-4
+Nutzer-Korrekturen:          zusätzlich --corrections altschrift-ki-lernspeicher.json
+Alle Eingaben werden genau wie im Browser normiert (synth.norm_gray == lineTensor()).
 """
 import argparse
 import base64
@@ -20,16 +22,27 @@ from PIL import Image
 from torch.utils.data import DataLoader, IterableDataset
 
 from model import CRNN
-from synth import CHARSET, H, Synth, normalize
+from synth import CHARSET, H, Synth, normalize, norm_gray, to_input
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CKPT = os.path.join(HERE, "checkpoints")
+REAL = os.path.join(HERE, "real")
 CLASSES = ["<blank>"] + list(CHARSET)
 IDX = {c: i for i, c in enumerate(CLASSES)}
 
 
 def encode(label):
     return [IDX[c] for c in label if c in IDX]
+
+
+def load_npz(name):
+    d = np.load(os.path.join(REAL, name + ".npz"))
+    flat, widths, texts = d["flat"], d["widths"], d["texts"]
+    out, off = [], 0
+    for w, t in zip(widths, texts):
+        out.append((flat[off:off + H * w].reshape(H, w), str(t)))
+        off += H * w
+    return out
 
 
 def load_corrections(path):
@@ -40,13 +53,22 @@ def load_corrections(path):
     for item in data.get("lines", []):
         png = base64.b64decode(item["image"].split(",", 1)[-1])
         img = Image.open(io.BytesIO(png)).convert("L")
-        w = max(int(img.width * H / img.height), 8)
-        out.append((np.asarray(img.resize((w, H), Image.BILINEAR)), normalize(item["text"])))
+        w = max(int(round(img.width * H / img.height / 4)) * 4, 8)
+        g = np.asarray(img.resize((w, H), Image.BILINEAR), dtype=np.float32) / 255.0
+        out.append((norm_gray(g), normalize(item["text"])))
     return out
 
 
+def augment_real(img, rnd):
+    """Leichte Variation echter Zeilen: Breite, Kontrast, Rauschen."""
+    w = max(8, int(img.shape[1] * rnd.uniform(0.85, 1.15) / 4) * 4)
+    a = np.asarray(Image.fromarray(img).resize((w, H), Image.BILINEAR), dtype=np.float32)
+    a = a * rnd.uniform(0.85, 1.1) + rnd.uniform(-12, 12) + np.random.randn(*a.shape) * rnd.uniform(0, 8)
+    return np.clip(a, 0, 255).astype(np.uint8)
+
+
 class Lines(IterableDataset):
-    def __init__(self, seed, real=None, real_ratio=0.3):
+    def __init__(self, seed, real=None, real_ratio=0.0):
         self.seed, self.real, self.real_ratio = seed, real or [], real_ratio
 
     def __iter__(self):
@@ -59,10 +81,12 @@ class Lines(IterableDataset):
         while True:
             if self.real and rnd.random() < self.real_ratio:
                 img, label = rnd.choice(self.real)
+                img = augment_real(img, rnd)
             else:
-                img, label, _ = s.sample()
+                raw, label, _ = s.sample()
+                img = to_input(raw)
             ids = encode(label)
-            if 0 < len(ids) and img.shape[1] // 4 >= 2 * len(ids) + 1:
+            if 0 < len(ids) and img.shape[1] // 4 >= len(ids) + 2:
                 yield img, ids
 
 
@@ -72,7 +96,7 @@ def collate(batch):
     x = torch.zeros(len(batch), 1, H, W)
     targets, tlen, ilen = [], [], []
     for i, (img, ids) in enumerate(batch):
-        a = 1.0 - torch.from_numpy(img.astype(np.float32) / 255.0)
+        a = torch.from_numpy(img.astype(np.float32) / 255.0)
         x[i, 0, :, : a.shape[1]] = a
         targets += ids
         tlen.append(len(ids))
@@ -90,23 +114,24 @@ def greedy(logits):
     return "".join(out)
 
 
-def cer(a, b):
+def cer_counts(a, b):
     d = list(range(len(b) + 1))
     for i in range(1, len(a) + 1):
         p, d[0] = d[0], i
         for j in range(1, len(b) + 1):
             p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] != b[j - 1]))
-    return d[len(b)] / max(len(b), 1)
+    return d[len(b)], len(b)
 
 
-def make_val(n=300):
+def make_val(real_val):
     s = Synth(424242)
     np.random.seed(424242)
     val = {"kurrent": [], "fraktur": []}
-    for style in val:
-        for _ in range(n // 2):
-            img, label, _ = s.sample(force_style=style)
-            val[style].append((img, label))
+    for style in ("kurrent", "fraktur"):
+        for _ in range(150):
+            raw, label, _ = s.sample(force_style=style)
+            val[style].append((to_input(raw), label))
+    val.update(real_val)
     return val
 
 
@@ -114,25 +139,31 @@ def make_val(n=300):
 def evaluate(model, val):
     model.eval()
     res = {}
-    for style, items in val.items():
-        tot = 0
+    for name, items in val.items():
+        e = n = 0
         for img, label in items:
-            x = 1.0 - torch.from_numpy(img.astype(np.float32) / 255.0)[None, None]
-            tot += cer(greedy(model(x)[0]), label)
-        res[style] = tot / len(items)
+            x = torch.from_numpy(img.astype(np.float32) / 255.0)[None, None]
+            de, dn = cer_counts(greedy(model(x)[0]), label)
+            e += de
+            n += dn
+        res[name] = e / max(n, 1)
     model.train()
     return res
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--steps", type=int, default=60000)
+    ap.add_argument("--steps", type=int, default=36000)
     ap.add_argument("--batch", type=int, default=24)
     ap.add_argument("--lr", type=float, default=1e-3)
-    ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--threads", type=int, default=2)
-    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--threads", type=int, default=3)
+    ap.add_argument("--resume", action="store_true", help="Training inkl. Optimierer fortsetzen")
+    ap.add_argument("--init", default="", help="nur Gewichte laden, neuer Lernraten-Plan")
+    ap.add_argument("--real", default="", help="kommagetrennte Namen aus training/real/*.npz")
+    ap.add_argument("--real-ratio", type=float, default=0.6)
     ap.add_argument("--corrections", default="")
+    ap.add_argument("--tag", default="", help="Präfix der Checkpoint-Dateien")
     args = ap.parse_args()
 
     torch.set_num_threads(args.threads)
@@ -140,25 +171,47 @@ def main():
     model = CRNN(len(CLASSES), H)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     step, best = 0, 9.9
-    last = os.path.join(CKPT, "last.pt")
+    last = os.path.join(CKPT, f"{args.tag}last.pt")
+    if args.init:
+        model.load_state_dict(torch.load(args.init, map_location="cpu")["model"])
+        print(f"Gewichte geladen aus {args.init}", flush=True)
     if args.resume and os.path.exists(last):
         ck = torch.load(last, map_location="cpu")
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
         step, best = ck["step"], ck.get("best", 9.9)
         print(f"fortgesetzt bei Schritt {step}", flush=True)
+    warm = 300 if args.init else 1000
     sched = torch.optim.lr_scheduler.LambdaLR(
-        opt, lambda s: min(1.0, (s + 1) / 1000) * (0.05 + 0.95 * 0.5 * (1 + math.cos(math.pi * min(s, args.steps) / args.steps)))
+        opt, lambda s: min(1.0, (s + 1) / warm) * (0.05 + 0.95 * 0.5 * (1 + math.cos(math.pi * min(s, args.steps) / args.steps)))
     )
     for _ in range(step):
         sched.step()
 
-    real = load_corrections(args.corrections)
-    if real:
-        print(f"{len(real)} echte korrigierte Zeilen werden beigemischt", flush=True)
-    dl = DataLoader(Lines(7, real), batch_size=args.batch, num_workers=args.workers, collate_fn=collate)
+    real, real_val = [], {}
+    for name in filter(None, args.real.split(",")):
+        items = load_npz(name)
+        rnd = random.Random(7)
+        rnd.shuffle(items)
+        if name.endswith("_train"):
+            real += items
+        else:  # 10 % als echte Prüfzeilen zurückhalten
+            k = max(50, len(items) // 10)
+            real_val[name] = items[:k]
+            real += items[k:]
+        print(f"echte Zeilen '{name}': {len(items)}", flush=True)
+    for name in filter(None, args.real.split(",")):
+        vname = name.replace("_train", "_val")
+        if name.endswith("_train") and os.path.exists(os.path.join(REAL, vname + ".npz")):
+            real_val[vname] = load_npz(vname)[:300]
+    corr = load_corrections(args.corrections)
+    if corr:
+        print(f"{len(corr)} Nutzer-Korrekturen werden beigemischt", flush=True)
+        real += corr * 3
+    dl = DataLoader(Lines(7, real, args.real_ratio if real else 0.0), batch_size=args.batch,
+                    num_workers=args.workers, collate_fn=collate)
     ctc = nn.CTCLoss(blank=0, zero_infinity=True)
-    val = make_val()
+    val = make_val(real_val)
     t0, run = time.time(), 0.0
     model.train()
     for x, tg, il, tl in dl:
@@ -176,14 +229,15 @@ def main():
             t0 = time.time()
         if step % 2000 == 0 or step >= args.steps:
             r = evaluate(model, val)
-            avg = (r["kurrent"] + r["fraktur"]) / 2
-            print(f"== VAL schritt {step}: CER Kurrent {r['kurrent']:.3%}  Fraktur {r['fraktur']:.3%}", flush=True)
-            ck = {"model": model.state_dict(), "opt": opt.state_dict(), "step": step, "best": min(best, avg),
+            real_keys = [k for k in r if k not in ("kurrent", "fraktur")]
+            score = np.mean([r[k] for k in real_keys]) if real_keys else (r["kurrent"] + r["fraktur"]) / 2
+            print(f"== VAL schritt {step}: " + "  ".join(f"{k} {v:.2%}" for k, v in r.items()), flush=True)
+            ck = {"model": model.state_dict(), "opt": opt.state_dict(), "step": step, "best": min(best, score),
                   "classes": CLASSES, "val": r}
             torch.save(ck, last)
-            if avg < best:
-                best = avg
-                torch.save(ck, os.path.join(CKPT, "best.pt"))
+            if score < best:
+                best = score
+                torch.save(ck, os.path.join(CKPT, f"{args.tag}best.pt"))
                 print("   -> neues bestes Modell gespeichert", flush=True)
         if step >= args.steps:
             break

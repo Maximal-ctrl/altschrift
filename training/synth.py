@@ -77,6 +77,19 @@ def long_s(text):
     return "".join(out)
 
 
+def norm_gray(g):
+    """Wie lineTensor() in js/preprocess.js: Perzentil-Kontrast, Tinte=1, Papier≈0.12. g: Graustufen 0..1."""
+    s = np.sort(g.ravel())
+    ink, paper = s[int(len(s) * 0.03)], s[int(len(s) * 0.7)]
+    span = max(0.08, paper - ink)
+    return (np.clip(0.12 + 0.83 * (paper - g) / span, 0, 1) * 255).astype(np.uint8)
+
+
+def to_input(img_u8):
+    """Synthetisches Zeilenbild (dunkle Tinte auf hellem Papier) -> Netzeingabe (uint8, Tinte hoch)."""
+    return norm_gray(img_u8.astype(np.float32) / 255.0)
+
+
 class Synth:
     def __init__(self, seed=None):
         self.rng = random.Random(seed)
@@ -132,9 +145,12 @@ class Synth:
         l, t, rr, b = font.getbbox(text, stroke_width=stroke)
         w, h = rr - l + 40, b - t + 40
         ink = r.randint(0, 90)
-        im = Image.new("L", (w, h), 255)
-        d = ImageDraw.Draw(im)
-        d.text((20 - l, 20 - t), text, font=font, fill=ink, stroke_width=stroke, stroke_fill=ink)
+        if style == "kurrent" and r.random() < 0.5:
+            im = self._render_jitter(text, path, size, ink, stroke)
+        else:
+            im = Image.new("L", (w, h), 255)
+            d = ImageDraw.Draw(im)
+            d.text((20 - l, 20 - t), text, font=font, fill=ink, stroke_width=stroke, stroke_fill=ink)
         arr = np.asarray(im).astype(np.float32) / 255.0
 
         # Neigung (Kurrent ist meist rechtsgeneigt, Sütterlin eher steil)
@@ -143,6 +159,8 @@ class Synth:
         # leichte Wellen der Grundlinie + Gummiband-Verzerrung
         if r.random() < 0.7:
             arr = self._wave(arr)
+        if r.random() < 0.5:
+            arr = self._elastic(arr)
         # Strichstärke variieren
         pil = Image.fromarray((arr * 255).astype(np.uint8))
         k = r.random()
@@ -155,6 +173,35 @@ class Synth:
         arr = self._crop(arr)
         arr = self._paper(arr)
         return self._to_height(arr)
+
+    def _render_jitter(self, text, path, size, ink, stroke):
+        """Zeichenweise mit leicht schwankender Größe, Grundlinie und Abstand – wie echte Handschrift."""
+        r = self.rng
+        sizes = [max(20, int(size * r.uniform(0.93, 1.07))) for _ in text]
+        W = int(sum(self._font(path, sz).getlength(c) for c, sz in zip(text, sizes)) + 60 + 3 * len(text))
+        Hh = int(size * 2.2)
+        im = Image.new("L", (W, Hh), 255)
+        d = ImageDraw.Draw(im)
+        x = 20.0
+        base = int(size * 1.4)
+        for c, sz in zip(text, sizes):
+            f = self._font(path, sz)
+            d.text((x, base + r.uniform(-1.5, 1.5)), c, font=f, fill=ink, anchor="ls", stroke_width=stroke, stroke_fill=ink)
+            x += f.getlength(c) + r.uniform(-1.2, 1.8)
+        return im
+
+    def _elastic(self, a):
+        """Glatte, zufällige Verformung (elastische Verzerrung)."""
+        r = self.rng
+        h, w = a.shape
+        gh, gw = max(2, h // 24), max(2, w // 24)
+        amp = r.uniform(1.0, 3.0)
+        dx = np.asarray(Image.fromarray(np.random.randn(gh, gw).astype(np.float32)).resize((w, h), Image.BICUBIC)) * amp
+        dy = np.asarray(Image.fromarray(np.random.randn(gh, gw).astype(np.float32)).resize((w, h), Image.BICUBIC)) * amp
+        yy, xx = np.mgrid[0:h, 0:w]
+        sx = np.clip(np.round(xx + dx).astype(int), 0, w - 1)
+        sy = np.clip(np.round(yy + dy).astype(int), 0, h - 1)
+        return a[sy, sx]
 
     def _shear(self, a, s):
         h, w = a.shape

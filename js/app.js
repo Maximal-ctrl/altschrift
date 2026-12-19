@@ -57,7 +57,9 @@ async function init() {
   try {
     await HTR.loadModel(log);
     const v = HTR.model.meta.val || {};
-    if (v.kurrent != null) log(`Werks-Genauigkeit (synthetische Testzeilen): Kurrent ${(100 - v.kurrent * 100).toFixed(1)} %, Fraktur ${(100 - v.fraktur * 100).toFixed(1)} % Zeichen richtig.`);
+    const names = { kurrent: 'Kurrent (synthetisch)', fraktur: 'Fraktur (synthetisch)', swiss: 'echte Kurrent-Protokolle 1848–1903', bozen_val: 'echte Ratsprotokolle Bozen 1470–1805' };
+    const parts = Object.entries(v).map(([k, c]) => `${names[k] || k}: ${(100 - c * 100).toFixed(1)} %`);
+    if (parts.length) log(`Geprüfte Zeichen-Genauigkeit des Grundmodells – ${parts.join(' · ')}.`);
   } catch (e) {
     log('Lokales Netz nicht verfügbar: ' + e.message + ' – Tesseract/Claude bleiben nutzbar.', 'err');
   }
@@ -281,7 +283,9 @@ async function prepare() {
   await tick();
   step('Schritt 4: Zeilen finden (Projektionsprofil) …');
   const keepManual = state.lines.filter(l => l.manual);
-  const { lines, lineHeight } = P.findLines(mask, gray.w, gray.h, parseFloat($('#optSens').value));
+  const seg = P.segmentPage(gray, mask, parseFloat($('#optSens').value), log);
+  const { lines, lineHeight } = seg;
+  state.mask = seg.mask;
   log(`${lines.length} Zeilen gefunden, typischer Zeilenabstand ${lineHeight} px.`);
   state.lines = [...lines.map(box => ({ box })), ...keepManual].sort((a, b) => a.box.y - b.box.y);
   drawPage(); renderLines();

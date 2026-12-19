@@ -102,7 +102,7 @@ export function decodeFeats(feats, T, { lexicon, confusion, useLexicon = true } 
   const logp = logSoftmax(logits, T, model.C);
   const g = greedy(logp, T, model.C, model.classes);
   const alts = beamSearch(logp, T, model.C, model.classes, 12, 4);
-  let text = alts[0]?.text ?? g.text;
+  let text = (alts[0]?.text ?? g.text).trim();
   const corrections = [];
   if (useLexicon && lexicon && lexicon.size) {
     const r = lexiconDecode(text, logp, T, lexicon, confusion);

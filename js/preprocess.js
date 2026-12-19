@@ -34,7 +34,7 @@ export function toGray(canvas, invert = false) {
 }
 
 // Sauvola-Schwellwert mit Integralbildern (O(n))
-export function sauvola({ g, w, h }, win = 0, k = 0.2) {
+export function sauvola({ g, w, h }, win = 0, k = 0.2, minContrast = 0.07) {
   win = win || Math.max(15, Math.round(Math.min(w, h) / 40)) | 1;
   const r = win >> 1;
   const I = new Float64Array((w + 1) * (h + 1));
@@ -59,7 +59,7 @@ export function sauvola({ g, w, h }, win = 0, k = 0.2) {
       const m = (I[a] - I[b] - I[c] + I[d]) / n;
       const v = Math.max(0, (I2[a] - I2[b] - I2[c] + I2[d]) / n - m * m);
       const t = m * (1 + k * (Math.sqrt(v) / 0.5 - 1));
-      out[y * w + x] = g[y * w + x] < t && g[y * w + x] < 0.85 ? 1 : 0;
+      out[y * w + x] = g[y * w + x] < t && g[y * w + x] < 0.85 && g[y * w + x] < m - minContrast ? 1 : 0;
     }
   }
   return out;
@@ -125,8 +125,8 @@ function cleanMask(mask, w, h) {
 }
 
 // Zeilen finden: Projektionsprofil, Täler zwischen Textkernen
-export function findLines(mask, w, h, sens = 0.2) {
-  const m = cleanMask(mask, w, h);
+export function findLines(mask, w, h, sens = 0.2, preclean = false) {
+  const m = preclean ? mask : cleanMask(mask, w, h);
   // horizontale Ausdehnung der Schrift bestimmen
   const colInk = new Float32Array(w);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) colInk[x] += m[y * w + x];
@@ -266,4 +266,268 @@ export function maskToCanvas(mask, w, h) {
   }
   ctx.putImageData(id, 0, 0);
   return c;
+}
+
+
+// ---------------- Seitenlayout für echte Scans ----------------
+// 1) dunklen Scan-Hintergrund/Buchfalz entfernen, 2) Störkomponenten filtern,
+// 3) Textblöcke per RLSA finden (Haupttext, Randnotizen), 4) Zeilen je Block.
+
+export function removeBackground({ g, w, h }, mask) {
+  // Papierhelligkeit aus der Bildmitte schätzen
+  const sample = [];
+  for (let y = Math.floor(h * 0.25); y < h * 0.75; y += 7) for (let x = Math.floor(w * 0.25); x < w * 0.75; x += 7) sample.push(g[y * w + x]);
+  sample.sort((a, b) => a - b);
+  const paper = sample[Math.floor(sample.length * 0.6)] || 0.8;
+  const thr = paper * 0.55;
+  // Flutfüllung dunkler Pixel vom Rand aus (auf 4er-Raster)
+  const S = 4, gw = Math.ceil(w / S), gh = Math.ceil(h / S);
+  const dark = new Uint8Array(gw * gh);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    let s = 0, n = 0;
+    for (let yy = y * S; yy < Math.min(h, y * S + S); yy++) for (let xx = x * S; xx < Math.min(w, x * S + S); xx++) { s += g[yy * w + xx]; n++; }
+    dark[y * gw + x] = s / n < thr ? 1 : 0;
+  }
+  const bg = new Uint8Array(gw * gh);
+  const stack = [];
+  for (let x = 0; x < gw; x++) { stack.push(x, (gh - 1) * gw + x); }
+  for (let y = 0; y < gh; y++) { stack.push(y * gw, y * gw + gw - 1); }
+  while (stack.length) {
+    const i = stack.pop();
+    if (bg[i] || !dark[i]) continue;
+    bg[i] = 1;
+    const x = i % gw, y = (i / gw) | 0;
+    if (x > 0) stack.push(i - 1); if (x < gw - 1) stack.push(i + 1);
+    if (y > 0) stack.push(i - gw); if (y < gh - 1) stack.push(i + gw);
+  }
+  // Hintergrund etwas erweitern (Übergangskante)
+  const bg2 = bg.slice();
+  for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
+    const i = y * gw + x;
+    if (!bg[i] && (bg[i - 1] || bg[i + 1] || bg[i - gw] || bg[i + gw])) bg2[i] = 1;
+  }
+  const out = mask.slice();
+  let removed = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (bg2[((y / S) | 0) * gw + ((x / S) | 0)]) { if (out[y * w + x]) removed++; out[y * w + x] = 0; }
+  }
+  return { mask: out, removedFrac: removed / Math.max(1, mask.reduce((a, b) => a + b, 0)), paper };
+}
+
+// Zusammenhangskomponenten (8er-Nachbarschaft), Union-Find
+export function components(mask, w, h) {
+  const lab = new Int32Array(w * h);
+  const parent = [0];
+  const find = a => { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; };
+  let next = 1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (!mask[i]) continue;
+    const nb = [];
+    if (x > 0 && lab[i - 1]) nb.push(lab[i - 1]);
+    if (y > 0) {
+      if (lab[i - w]) nb.push(lab[i - w]);
+      if (x > 0 && lab[i - w - 1]) nb.push(lab[i - w - 1]);
+      if (x < w - 1 && lab[i - w + 1]) nb.push(lab[i - w + 1]);
+    }
+    if (!nb.length) { lab[i] = next; parent.push(next); next++; }
+    else {
+      let m = find(nb[0]);
+      for (const n of nb) { const r = find(n); if (r < m) m = r; }
+      for (const n of nb) { const r = find(n); if (r !== m) parent[r] = m; }
+      lab[i] = m;
+    }
+  }
+  const stats = new Map();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (!lab[i]) continue;
+    const r = find(lab[i]); lab[i] = r;
+    let s = stats.get(r);
+    if (!s) { s = { x0: x, y0: y, x1: x, y1: y, area: 0 }; stats.set(r, s); }
+    if (x < s.x0) s.x0 = x; if (x > s.x1) s.x1 = x; if (y < s.y0) s.y0 = y; if (y > s.y1) s.y1 = y;
+    s.area++;
+  }
+  return { lab, stats };
+}
+
+export function segmentPage(gray, mask0, sens = 0.2, log) {
+  const { w, h } = gray;
+  const bgr = removeBackground(gray, mask0);
+  if (bgr.removedFrac > 0.05) log?.(`Scan-Rand/Hintergrund entfernt (${(bgr.removedFrac * 100).toFixed(0)} % der dunklen Pixel).`);
+  const { lab, stats } = components(bgr.mask, w, h);
+  const comps = [...stats.entries()];
+  // Buchstabenhöhe: flächengewichteter Median der Komponentenhöhen (große Wortteile zählen mehr als Staub)
+  const hs = comps.filter(([, s]) => s.area > 6).map(([, s]) => [s.y1 - s.y0 + 1, s.area]).sort((a, b) => a[0] - b[0]);
+  const totA = hs.reduce((a, c) => a + c[1], 0);
+  let acc = 0, wmed = 20;
+  for (const [hh, ar] of hs) { acc += ar; if (acc >= totA / 2) { wmed = hh; break; } }
+  const mh = Math.max(8, Math.round(wmed * 0.55));
+  // Störungen entfernen: riesige Komponenten (Linien, Ränder), Staub
+  const keep = new Set();
+  let dropped = 0;
+  for (const [k, s] of comps) {
+    const cw = s.x1 - s.x0 + 1, ch = s.y1 - s.y0 + 1;
+    const big = cw > w * 0.6 || ch > Math.max(h * 0.25, mh * 12);
+    const dust = s.area < Math.max(4, mh * mh * 0.01);
+    const filled = s.area > 0.85 * cw * ch && cw * ch > mh * mh * 4;
+    const rule = ch < mh * 0.45 && cw > mh * 5; // Linien, Buchkanten, Unterstreichungen
+    const thin = cw < mh * 0.45 && ch > mh * 6;  // senkrechte Linien, Falz
+    if (big || dust || filled || rule || thin) dropped++; else keep.add(k);
+  }
+  const m = new Uint8Array(w * h);
+  for (let i = 0; i < m.length; i++) if (lab[i] && keep.has(lab[i])) m[i] = 1;
+  log?.(`${keep.size} Schriftbestandteile, ${dropped} Störungen entfernt, Buchstabenhöhe ≈ ${mh} px.`);
+  const r = ridgeLines(m, w, h, mh);
+  // Zeilen aus schmalen, senkrechten Bruchstücken (Buchkante, Falz) verwerfen
+  const kept = [...keep].map(k => stats.get(k));
+  const before = r.lines.length;
+  r.lines = r.lines.filter(b => {
+    let aw = 0, a = 0;
+    for (const c of kept) {
+      const cx = (c.x0 + c.x1) / 2, cy = (c.y0 + c.y1) / 2;
+      if (cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h) { aw += (c.x1 - c.x0 + 1) * c.area; a += c.area; }
+    }
+    return a > 0 && aw / a >= mh * 0.9;
+  });
+  log?.(`${r.lines.length} Zeilen-Mittellinien verfolgt` + (before > r.lines.length ? ` (${before - r.lines.length} Störzeilen verworfen).` : '.'));
+  // Boxen eng an die Tinte ziehen (wie die Trainingszeilen), leere Ränder weg
+  for (const b of r.lines) {
+    const rowInk = y => { let s = 0; for (let x = b.x; x < b.x + b.w; x++) s += m[y * w + x]; return s; };
+    const colInk = x => { let s = 0; for (let y = b.y; y < b.y + b.h; y++) s += m[y * w + x]; return s; };
+    let y0 = b.y, y1 = b.y + b.h, x0 = b.x, x1 = b.x + b.w;
+    const minRow = Math.max(1, b.w * 0.004);
+    while (y0 < b.yc - mh * 0.3 && rowInk(y0) < minRow) y0++;
+    while (y1 > b.yc + mh * 0.3 && rowInk(y1 - 1) < minRow) y1--;
+    while (x0 < x1 - mh && colInk(x0) === 0) x0++;
+    while (x1 > x0 + mh && colInk(x1 - 1) === 0) x1--;
+    const py = Math.round(mh * 0.12), px = Math.round(mh * 0.3);
+    b.y = Math.max(0, y0 - py); b.h = Math.min(h, y1 + py) - b.y;
+    b.x = Math.max(0, x0 - px); b.w = Math.min(w, x1 + px) - b.x;
+  }
+  return { lines: r.lines, lineHeight: r.lineHeight, mask: m };
+}
+
+function boxBlurH(src, w, h, r) {
+  const out = new Float32Array(src.length);
+  for (let y = 0; y < h; y++) {
+    let s = 0; const o = y * w;
+    for (let x = -r; x < w + r; x++) {
+      if (x + r < w && x + r >= 0) s += src[o + x + r];
+      if (x - r - 1 >= 0 && x - r - 1 < w) s -= src[o + x - r - 1];
+      if (x >= 0 && x < w) out[o + x] = s / (2 * r + 1);
+    }
+  }
+  return out;
+}
+function boxBlurV(src, w, h, r) {
+  const out = new Float32Array(src.length);
+  for (let x = 0; x < w; x++) {
+    let s = 0;
+    for (let y = -r; y < h + r; y++) {
+      if (y + r < h && y + r >= 0) s += src[(y + r) * w + x];
+      if (y - r - 1 >= 0 && y - r - 1 < h) s -= src[(y - r - 1) * w + x];
+      if (y >= 0 && y < h) out[y * w + x] = s / (2 * r + 1);
+    }
+  }
+  return out;
+}
+
+// Zeilen als "Grate" einer stark horizontal geglätteten Tintendichte verfolgen.
+// Robust gegen Schräglage, gewellte Zeilen, Randnotizen und Schleifen, die in Nachbarzeilen ragen.
+export function ridgeLines(m, w, h, mh) {
+  const d = Math.max(1, Math.round(mh / 6));
+  const W = Math.ceil(w / d), Hh = Math.ceil(h / d);
+  let D = new Float32Array(W * Hh);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) D[((y / d) | 0) * W + ((x / d) | 0)] += 1 / (d * d);
+  const mhd = mh / d;
+  const rx = Math.max(2, Math.round(mhd * 1.5)), ry = Math.max(1, Math.round(mhd * 0.25));
+  for (let k = 0; k < 2; k++) { D = boxBlurH(D, W, Hh, rx); D = boxBlurV(D, W, Hh, ry); }
+  const vals = Array.from(D).filter(v => v > 0).sort((a, b) => a - b);
+  const thr = (vals[Math.floor(vals.length * 0.9)] || 0.1) * 0.22;
+  const ridges = [];
+  let active = [];
+  const tolY = Math.max(1.5, mhd * 0.45), gapX = Math.max(3, Math.round(mhd * 2.0));
+  for (let x = 0; x < W; x++) {
+    const maxima = [];
+    for (let y = 1; y < Hh - 1; y++) {
+      const v = D[y * W + x];
+      if (v > thr && v >= D[(y - 1) * W + x] && v > D[(y + 1) * W + x]) maxima.push(y);
+    }
+    const used = new Set();
+    for (const rg of active) {
+      let best = -1, bd = tolY + 1;
+      for (const y of maxima) { const dd = Math.abs(y - rg.y); if (dd < bd && !used.has(y)) { bd = dd; best = y; } }
+      if (best >= 0 && bd <= tolY) { used.add(best); rg.pts.push([x, best]); rg.y = 0.7 * rg.y + 0.3 * best; rg.last = x; }
+    }
+    for (const y of maxima) if (!used.has(y)) { const rg = { y, last: x, pts: [[x, y]] }; active.push(rg); ridges.push(rg); }
+    active = active.filter(rg => x - rg.last <= gapX);
+  }
+  const minLen = mhd * 3;
+  let good = ridges.filter(rg => rg.pts.length >= minLen);
+  // Linien-Infos in Originalkoordinaten
+  let L = good.map(rg => {
+    const xs = rg.pts.map(p => p[0]), ys = rg.pts.map(p => p[1]).sort((a, b) => a - b);
+    return { x0: xs[0] * d, x1: (xs[xs.length - 1] + 1) * d, yMed: ys[ys.length >> 1] * d, yMin: ys[0] * d, yMax: ys[ys.length - 1] * d, n: rg.pts.length };
+  });
+  // Doppelte (übereinanderliegende, sehr nahe) Grate zusammenfassen
+  L.sort((a, b) => b.n - a.n);
+  const kept = [];
+  for (const l of L) {
+    const dup = kept.find(k => Math.abs(k.yMed - l.yMed) < mh * 0.6 && Math.min(k.x1, l.x1) - Math.max(k.x0, l.x0) > -mh);
+    if (dup) { dup.x0 = Math.min(dup.x0, l.x0); dup.x1 = Math.max(dup.x1, l.x1); dup.yMin = Math.min(dup.yMin, l.yMin); dup.yMax = Math.max(dup.yMax, l.yMax); }
+    else kept.push({ ...l });
+  }
+  // Zeilenabstand: Abstand zum nächsten überlappenden Grat darüber/darunter
+  const gaps = [];
+  for (const l of kept) {
+    let above = Infinity, below = Infinity;
+    for (const o of kept) {
+      if (o === l || Math.min(o.x1, l.x1) - Math.max(o.x0, l.x0) < mh) continue;
+      const dy = o.yMed - l.yMed;
+      if (dy > 0 && dy < below) below = dy;
+      if (dy < 0 && -dy < above) above = -dy;
+    }
+    l.above = above; l.below = below;
+    if (isFinite(below)) gaps.push(below);
+  }
+  gaps.sort((a, b) => a - b);
+  const spacing = gaps.length ? gaps[gaps.length >> 1] : mh * 2.5;
+  const lines = kept.map(l => {
+    const up = Math.min(isFinite(l.above) ? l.above : spacing, spacing * 1.3) * 0.62;
+    const dn = Math.min(isFinite(l.below) ? l.below : spacing, spacing * 1.3) * 0.55;
+    const y0 = Math.max(0, Math.round(l.yMin - up)), y1 = Math.min(h, Math.round(l.yMax + dn));
+    const x0 = Math.max(0, Math.round(l.x0 - mh * 0.5)), x1 = Math.min(w, Math.round(l.x1 + mh * 0.5));
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, yc: l.yMed };
+  }).filter(b => {
+    if (b.w < mh * 3 || b.h < mh * 0.8) return false;
+    // Rauschen (Buchkante, Flecken): kaum zusammenhängende waagerechte Schrift
+    let ink = 0, runs = 0;
+    const yc0 = Math.max(b.y, Math.round(b.yc - mh * 0.3)), yc1 = Math.min(b.y + b.h, Math.round(b.yc + mh * 0.3));
+    for (let y = yc0; y < yc1; y++) {
+      let prev = 0;
+      for (let x = b.x; x < b.x + b.w; x++) { const v = m[y * w + x]; ink += v; if (v && !prev) runs++; prev = v; }
+    }
+    const meanRun = ink / Math.max(1, runs);
+    const dens = ink / Math.max(1, (yc1 - yc0) * b.w);
+    return dens > 0.02 && dens < 0.6 && meanRun > 1.2;
+  });
+  lines.sort((a, b) => a.yc - b.yc || a.x - b.x);
+  return { lines, lineHeight: Math.round(spacing) };
+}
+
+function rlsa(m, w, h, gx, gy) {
+  const a = new Uint8Array(m);
+  for (let y = 0; y < h; y++) {
+    let last = -1;
+    for (let x = 0; x < w; x++) if (m[y * w + x]) { if (last >= 0 && x - last <= gx) for (let k = last + 1; k < x; k++) a[y * w + k] = 1; last = x; }
+  }
+  const b = new Uint8Array(a);
+  for (let x = 0; x < w; x++) {
+    let last = -1;
+    for (let y = 0; y < h; y++) if (a[y * w + x]) { if (last >= 0 && y - last <= gy) for (let k = last + 1; k < y; k++) b[k * w + x] = 1; last = y; }
+  }
+  // Glätten: nur Pixel behalten, die auch horizontal verbunden sind (AND wie im Original-RLSA)
+  for (let i = 0; i < b.length; i++) b[i] = b[i] & a[i] ? 1 : (b[i] && a[i] ? 1 : b[i] & (i % w > 0 ? a[i - 1] : 0));
+  return b;
 }
