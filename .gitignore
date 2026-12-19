@@ -7,3 +7,4 @@ tests/*.png
 node_modules/
 .venv/
 *.pyc
+training/real/

@@ -5,7 +5,7 @@ const CORE = [
   'js/app.js', 'js/preprocess.js', 'js/htr.js', 'js/ctc.js', 'js/learn.js', 'js/db.js', 'js/tess.js', 'js/claude.js',
   'js/modernize.js', 'js/alphabet.js', 'js/about.js',
   'models/head.json', 'models/encoder.onnx', 'models/lexicon.json', 'models/anchor.json',
-  'fonts/Ottilie-Kurrent.ttf', 'fonts/UnifrakturMaguntia.ttf',
+  'fonts/Ottilie-Kurrent.ttf', 'fonts/UnifrakturMaguntia.ttf', 'models/tess/deu_latf.traineddata.gz',
 ];
 
 self.addEventListener('install', e => {

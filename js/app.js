@@ -87,6 +87,7 @@ function bindUI() {
   $('#fileInput').onchange = e => e.target.files[0] && openImage(e.target.files[0]);
   $('#cameraInput').onchange = e => e.target.files[0] && openImage(e.target.files[0]);
   $('#demoBtn').onclick = demo;
+  $('#demoFrakBtn').onclick = demoFraktur;
   const drop = $('#drop');
   drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
   drop.ondragleave = () => drop.classList.remove('over');
@@ -567,6 +568,19 @@ async function demo() {
   ctx.fillStyle = '#2a2018'; ctx.font = '58px Kurrent';
   text.forEach((t, i) => { ctx.save(); ctx.translate(70 + Math.random() * 20, 120 + i * 105); ctx.rotate((Math.random() - 0.5) * 0.012); ctx.fillText(longS(t), 0, 0); ctx.restore(); });
   log('Beispielbild erzeugt (Brief in Kurrent).');
+  setPage(c);
+}
+
+async function demoFraktur() {
+  await document.fonts.load('44px Fraktur');
+  const text = ['Es war einmal ein König, der hatte', 'eine Tochter, die war so schön, daß', 'die Sonne selbst, die doch so vieles', 'gesehen hat, sich verwunderte, so oft', 'sie ihr ins Gesicht schien. Nahe bei', 'dem Schlosse des Königs lag ein großer', 'dunkler Wald, und in dem Walde unter', 'einer alten Linde war ein Brunnen.'];
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 140 + text.length * 70;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f1e7d0'; ctx.fillRect(0, 0, c.width, c.height);
+  for (let i = 0; i < 6000; i++) { ctx.fillStyle = `rgba(110,80,40,${Math.random() * 0.05})`; ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 2, 2); }
+  ctx.fillStyle = '#1d1712'; ctx.font = '44px Fraktur';
+  text.forEach((t, i) => ctx.fillText(longS(t), 80, 110 + i * 70));
+  log('Beispielbild erzeugt (Märchen in Fraktur, Brüder Grimm).');
   setPage(c);
 }
 

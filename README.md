@@ -1,0 +1,87 @@
+# Altschrift-KI 📜
+
+**Eine lernende KI, die altdeutsche Schriften liest – Kurrent, Sütterlin und Fraktur – und dabei von jeder deiner Korrekturen dazulernt.**
+Läuft komplett im Browser (auch als installierbare App/PWA), deine Dokumente bleiben auf deinem Gerät.
+
+## Was die App kann
+
+| Funktion | Beschreibung |
+|---|---|
+| ✍ **Handschrift erkennen** | Eigenes neuronales Netz (CRNN + BiLSTM + CTC) für Kurrent/Sütterlin, trainiert auf synthetischen Zeilen **und über 11.000 echten, von Menschen transkribierten Kurrent-Zeilen** (1470–1903). |
+| 🖨 **Fraktur-Druck erkennen** | Tesseract 5 mit dem Fraktur-Modell `deu_latf`; die App erkennt automatisch, ob Druck oder Handschrift vorliegt. |
+| 🧠 **Lernt von dir** | Korrigiere eine Zeile → ✓ Lernen. Das Netz trainiert sich sofort im Browser nach (CTC-Gradient, Adam, Rehearsal gegen Vergessen), bildet Wortregeln, eine Verwechslungsstatistik und erweitert seinen Wortschatz. Offene Zeilen werden mit dem neuen Wissen sofort neu gelesen. |
+| 🛰 **KI-Protokoll** | Zeigt live jeden Schritt: Binarisierung, Schräglage, Zeilenfindung, Lesung je Zeile mit Sicherheit, angewandtes Wissen, Trainingsfortschritt. |
+| 📖 **Übertragen** | Buchstabengetreue Transkription, Übertragung in heutige Rechtschreibung (th→t, ß→ss, -iren→-ieren, alte Wörter), Auflösung von Abkürzungen aus Kirchenbüchern & Akten, alte Monatsnamen (7bris, Hornung …). |
+| 🌍 **Übersetzen** | Optional mit Claude (eigener API-Schlüssel) in viele Sprachen oder „einfaches Deutsch“. |
+| ☁ **Claude Vision** | Optional: Claude liest schwierige Seiten mit deinem gelernten Wissen als Kontext; Hybrid-Modus prüft nur unsichere Zeilen. |
+| 🔤 **Schrifttafel & Lese-Training** | Alphabet in Kurrent und Fraktur mit Hinweisen zu typischen Verwechslungen, Quiz zum Selbstlernen. |
+| 📦 **Wissen teilen** | Lernspeicher exportieren/importieren; mit `training/train.py --corrections` fließt er ins Grundmodell ein. |
+
+## Starten
+
+Die App ist eine statische Website – kein Server-Code nötig:
+
+```bash
+cd altschrift-ki
+python3 -m http.server 8765
+# dann http://localhost:8765 öffnen
+```
+
+### Auf GitHub veröffentlichen (GitHub Pages)
+
+1. Repository auf GitHub anlegen und diesen Ordner pushen.
+2. In den Repository-Einstellungen → *Pages* → *Source: GitHub Actions* wählen.
+3. Der Workflow `.github/workflows/pages.yml` veröffentlicht die App automatisch bei jedem Push auf `main`.
+
+## Wie die KI aufgebaut ist
+
+```
+Bild ─► Graustufen ─► Sauvola-Binarisierung ─► Schräglage ─► Hintergrund/Ränder entfernen
+     ─► Zeilen per Grat-Verfolgung ─► Zeile normieren (40 px hoch)
+     ─► CNN (6 Schichten) ─► BiLSTM (2×128) ─► Ausgabekopf (lernbar im Browser) ─► CTC
+     ─► Strahlsuche + Wörterbuch-Dekodierung ─► gelernte Wortregeln ─► Text
+```
+
+* `js/preprocess.js` – Bildvorverarbeitung, Layout-Analyse, Zeilenfindung
+* `js/htr.js` – Netz (ONNX Runtime Web), Dekodierung, Schriftart-Klassifikator
+* `js/ctc.js` – CTC-Strahlsuche, CTC-Verlust und -Gradient (für das Lernen im Browser)
+* `js/learn.js` – Lernspeicher (IndexedDB), Nachtraining mit Rehearsal, Regeln, Export/Import
+* `js/tess.js` – Fraktur-Druck via Tesseract
+* `js/claude.js` – optionale Claude-Anbindung
+* `js/modernize.js` – historische → heutige Schreibweise
+* `training/` – Python-Code für Datenerzeugung, Training und Export
+
+## Das Grundmodell selbst trainieren
+
+```bash
+cd training
+pip install -r requirements.txt
+./get_corpus.sh                                    # gemeinfreie Texte (Project Gutenberg)
+python make_lexicon.py                             # Wortschatz für die Dekodierung
+python train.py --steps 36000                      # Phase 1: synthetische Zeilen
+# echte Daten (siehe DATA.md) herunterladen und vorbereiten:
+python prepare_real.py <ordner> swiss
+python prepare_real.py <ordner>/Training bozen_train
+python prepare_real.py <ordner>/Validation bozen_val
+python train.py --init checkpoints/last.pt --real swiss,bozen_train --steps 28000 --lr 6e-4 --tag p2_   # Phase 2
+python export.py checkpoints/p2_best.pt            # -> models/
+```
+
+Nutzer-Korrekturen einbeziehen: Lernspeicher in der App exportieren und `--corrections datei.json` anhängen.
+
+## Tests
+
+```bash
+python3 -m http.server 8765 &
+node tests/e2e.mjs        # Kurrent-Beispiel: erkennen, korrigieren, lernen
+node tests/fraktur.mjs    # Fraktur-Beispiel: Automatik wählt Tesseract
+node tests/page.mjs bild.jpg   # beliebige echte Seite
+```
+
+## Ehrliche Grenzen
+
+Echte Kurrent-Handschriften sind sehr individuell. Das Grundmodell liefert einen Startpunkt; **je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente**. Für sehr schwierige Stellen kann zusätzlich Claude Vision genutzt werden.
+
+## Lizenzen & Quellen
+
+Siehe [DATA.md](DATA.md). Code: MIT.

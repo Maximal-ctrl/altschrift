@@ -1,6 +1,7 @@
 // Fraktur-Druckerkennung mit Tesseract (LSTM, Modell "deu_latf" = Deutsch in Fraktur/latf).
 const TESS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
-const LANG_PATH = 'https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@main';
+// Fraktur-Modell (tessdata_fast, Apache 2.0) liegt in der App selbst – unabhängig vom CDN
+const LANG_PATH = new URL('../models/tess', import.meta.url).href;
 
 let workerP = null;
 
@@ -18,13 +19,16 @@ async function getWorker(log, progress) {
     log?.('Lade Tesseract-OCR und Fraktur-Modell (einmalig ca. 7 MB) …');
     await loadScript(TESS_URL);
     let lastStatus = '';
-    const w = await globalThis.Tesseract.createWorker(['deu_latf', 'deu'], 1, {
-      langPath: LANG_PATH, gzip: false,
+    let fail;
+    const failed = new Promise((_, rej) => { fail = rej; });
+    const w = await Promise.race([failed, globalThis.Tesseract.createWorker('deu_latf', 1, {
+      langPath: LANG_PATH, gzip: true,
+      errorHandler: e => fail(new Error('Tesseract: ' + (e?.message || e))),
       logger: m => {
         if (m.status !== lastStatus) { lastStatus = m.status; log?.(`Tesseract: ${translate(m.status)}`); }
         if (typeof m.progress === 'number') progress?.(m.progress);
       },
-    });
+    })]);
     await w.setParameters({ preserve_interword_spaces: '1' });
     return w;
   })();
