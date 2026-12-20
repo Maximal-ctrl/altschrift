@@ -66,6 +66,22 @@ def anchor_set(model, n=48):
             f = model.encoder(x)[0].numpy()
             q = np.clip(np.round(f * 127), -127, 127).astype(np.int8)
             out.append({"text": label, "style": style, "T": int(f.shape[0]), "q": base64.b64encode(q.tobytes()).decode()})
+        # Echte Handschriftzeilen, damit das Nachlernen im Browser echte Schrift nicht verlernt
+        rng = np.random.default_rng(7)
+        for name, k in [("mkn", 10), ("swiss", 8), ("bozen_val", 6)]:
+            fp = os.path.join(HERE, "real", f"{name}.npz")
+            if not os.path.exists(fp):
+                continue
+            d = np.load(fp, allow_pickle=True)
+            w = d["widths"]; off = np.concatenate([[0], np.cumsum(w * H)])
+            for i in rng.choice(len(w), k, replace=False):
+                if w[i] > 900:
+                    continue
+                a = d["flat"][off[i]:off[i + 1]].reshape(H, w[i])
+                x = torch.from_numpy(a.astype(np.float32) / 255.0)[None, None]
+                f = model.encoder(x)[0].numpy()
+                q = np.clip(np.round(f * 127), -127, 127).astype(np.int8)
+                out.append({"text": str(d["texts"][i]), "style": "kurrent", "T": int(f.shape[0]), "q": base64.b64encode(q.tobytes()).decode()})
     return out
 
 
