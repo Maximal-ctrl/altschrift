@@ -58,7 +58,7 @@ Abkürzungen aus Kirchenbüchern und Militärakten sowie alte Monatsnamen (7bris
 <h3>Ehrliche Grenzen</h3>
 <ul>
   <li><b>Gemessene Zeichenfehler</b> des Grundmodells auf zurückgehaltenen echten Zeilen: Herrnhuter Kurrent 1765–1806 ≈ 4 %,
-  Schweizer Bundesratsprotokolle 1848–1903 ≈ 16 %, Bozener Ratsprotokolle 1470–1805 ≈ 17 %; ganze Testseiten inkl. Zeilenfindung ≈ 17 %.</li>
+  Schweizer Bundesratsprotokolle 1848–1903 ≈ 16 %, Bozener Ratsprotokolle 1470–1805 ≈ 16 %; ganze Testseiten inkl. Zeilenfindung ≈ 17 %.</li>
   <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 30.000 echten Kurrent-Zeilen (Bozener Ratsprotokolle 1470–1805, Herrnhuter Gemein-Nachrichten 1765–1806,
   Schweizer Bundesratsprotokolle 1848–1903) trainiert. Echte Kurrent-Handschriften sind aber sehr
   individuell – <b>je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente</b>.</li>

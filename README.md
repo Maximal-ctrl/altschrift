@@ -90,10 +90,10 @@ Zeichenfehlerrate (CER) – je kleiner, desto besser:
 | Testmaterial | Fehler |
 |---|---|
 | Synthetische Kurrent-Zeilen | 2,3 % |
-| Synthetische Fraktur-Zeilen (Netz) | 1,4 % |
-| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 4,3 % |
-| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 15,9 % |
-| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 16,5 % |
+| Synthetische Fraktur-Zeilen (Netz) | 1,5 % |
+| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 4,1 % |
+| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 15,7 % |
+| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 15,8 % |
 | Ganze echte Seiten inkl. Zeilenfindung (8 Testseiten) | 17,1 % |
 | Beispielbrief Kurrent / Fraktur-Beispiel (Tesseract) | 0 % / ≈ 0 % |
 
