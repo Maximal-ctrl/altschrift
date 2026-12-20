@@ -576,7 +576,9 @@ async function afterLearn(l) {
 function isNoise(l) {
   if (l.input != null || l.learned) return false;
   const t = l.result?.text ?? '';
-  return !/[A-Za-zÄÖÜäöüß0-9]/.test(t) || (/^[^A-Za-zÄÖÜäöüß]*$/.test(t) && (l.result?.conf ?? 1) < 0.5);
+  const letters = (t.match(/[A-Za-zÄÖÜäöüß]/g) || []).length;
+  return !/[A-Za-zÄÖÜäöüß0-9]/.test(t) || (letters === 0 && (l.result?.conf ?? 1) < 0.5)
+    || (letters <= 2 && !/[0-9]/.test(t) && t.replace(/\s/g, '').length <= 3 && (l.result?.conf ?? 1) < 0.75);
 }
 function pageText(lines) { return lines.filter(l => !isNoise(l)).map(l => l.input ?? l.result?.text ?? '').join('\n'); }
 function fillOutput() {
