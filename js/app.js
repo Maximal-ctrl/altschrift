@@ -112,6 +112,10 @@ function bindUI() {
   $('#optAbbr').onchange = updateModern; $('#optDates').onchange = updateModern;
   $('#copyBtn').onclick = () => { navigator.clipboard.writeText(currentOut()); toast('Kopiert'); };
   $('#dlTxtBtn').onclick = () => download('transkription.txt', currentOut(), 'text/plain');
+  $('#dlPageBtn').onclick = () => {
+    if (!state.canvas || !state.lines.length) return toast('Erst eine Seite lesen.');
+    download('transkription.page.xml', pageXML(), 'application/xml');
+  };
   $('#transBtn').onclick = doTranslate;
 
   // Lernspeicher
@@ -676,6 +680,31 @@ async function demoFraktur() {
 }
 
 // ---------------- Helfer ----------------
+// PAGE-XML 2019 (Standard für Transkribus, eScriptorium, OCR-D) – Koordinaten im angezeigten Bild
+function pageXML() {
+  const now = new Date().toISOString();
+  const lines = state.lines.filter(l => !isNoise(l) && l.box);
+  const xl = lines.map((l, i) => {
+    const { x, y, w, h } = l.box;
+    const pts = `${x},${y} ${x + w},${y} ${x + w},${y + h} ${x},${y + h}`;
+    const base = `${x},${Math.round(y + h * 0.75)} ${x + w},${Math.round(y + h * 0.75)}`;
+    const conf = l.learned ? 1 : (l.result?.conf ?? 0.5);
+    return `      <TextLine id="l${i + 1}">\n        <Coords points="${pts}"/>\n        <Baseline points="${base}"/>\n        <TextEquiv conf="${conf.toFixed(3)}"><Unicode>${esc(l.input ?? l.result?.text ?? '')}</Unicode></TextEquiv>\n      </TextLine>`;
+  }).join('\n');
+  const W = state.canvas.width, H = state.canvas.height;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15">
+  <Metadata><Creator>Altschrift-KI</Creator><Created>${now}</Created><LastChange>${now}</LastChange></Metadata>
+  <Page imageFilename="seite.png" imageWidth="${W}" imageHeight="${H}">
+    <TextRegion id="r1">
+      <Coords points="0,0 ${W},0 ${W},${H} 0,${H}"/>
+${xl}
+    </TextRegion>
+  </Page>
+</PcGts>
+`;
+}
+
 function download(name, data, type) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click();
