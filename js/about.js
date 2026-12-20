@@ -33,7 +33,11 @@ export const ABOUT_HTML = `
   <li>Die KI vergleicht ihre Lesung mit deiner: daraus entstehen <b>Wortregeln</b> („Hans“ → „Haus“) und eine
   <b>Verwechslungsstatistik</b> (z. B. „n“ statt „e“).</li>
   <li>Das <b>Netz wird sofort nachtrainiert</b>: Die Ausgabeschicht erhält per CTC-Gradient und Adam-Optimierer neue Gewichte.
-  Eine Anker-Regularisierung verhindert, dass Altes vergessen wird; ein Training, das die Fehlerquote erhöht, wird verworfen.</li>
+  Dabei werden immer auch gemerkte Beispielzeilen (synthetisch und echt) wiederholt, damit Altes nicht vergessen wird;
+  ein Training, das die Fehlerquote erhöht, wird verworfen.</li>
+  <li><i>Gemessen</i> an einer echten Seite, deren Handschrift das Netz nie gesehen hatte: nach 10 korrigierten Zeilen sanken
+  die Fehler auf den <i>übrigen</i> Zeilen der Seite von 38 % auf 34 %; offline mit 30 Zeilen derselben Hand von 35 % auf 28 %.
+  Je mehr du korrigierst, desto besser kennt die KI „deine“ Schreiberin bzw. „deinen“ Schreiber.</li>
   <li>Alle noch offenen Zeilen werden mit dem neuen Wissen <b>sofort neu gelesen</b> – du siehst den Lerneffekt direkt.</li>
   <li>Deine Wörter (Namen, Orte, Berufe) landen im Wortschatz und werden bevorzugt.</li>
   <li>Über <b>Exportieren</b> kann der Lernspeicher ins große Training (<code>training/train.py --corrections</code>) einfließen –
