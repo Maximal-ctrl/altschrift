@@ -215,7 +215,61 @@ export function findLines(mask, w, h, sens = 0.2, preclean = false) {
 }
 
 // Zeile ausschneiden, Kontrast normieren, auf Netzhöhe skalieren -> Float32 (Tinte=1)
+function smoothPath(pts, bin) {
+  const p = [...pts].sort((a, b) => a[0] - b[0]);
+  const out = [];
+  for (let i = 0; i < p.length;) {
+    const x0 = p[i][0]; const ys = [];
+    let sx = 0, n = 0;
+    while (i < p.length && p[i][0] < x0 + bin) { ys.push(p[i][1]); sx += p[i][0]; n++; i++; }
+    ys.sort((a, b) => a - b);
+    out.push([sx / n, ys[ys.length >> 1]]);
+  }
+  return out;
+}
+
+function pathY(path, x) {
+  if (x <= path[0][0]) return path[0][1];
+  for (let i = 1; i < path.length; i++) if (x <= path[i][0]) {
+    const [xa, ya] = path[i - 1], [xb, yb] = path[i];
+    return ya + (yb - ya) * (x - xa) / Math.max(1e-6, xb - xa);
+  }
+  return path[path.length - 1][1];
+}
+
+// Schräge/gebogene Zeile entlang ihrer Mittellinie gerade ziehen und auf das Tintenband zuschneiden
+export function straighten(canvas, box) {
+  if (!box.path) return null;
+  const Hs = box.up + box.dn, W = box.w;
+  const c = document.createElement('canvas'); c.width = W; c.height = Hs;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, Hs);
+  const step = 3;
+  for (let x = 0; x < W; x += step) {
+    const sx = box.x + x, yc = Math.round(pathY(box.path, sx + step / 2));
+    ctx.drawImage(canvas, sx, yc - box.up, Math.min(step, W - x), Hs, x, 0, Math.min(step, W - x), Hs);
+  }
+  // Tintenband (wie bei den Trainingszeilen) bestimmen
+  const d = ctx.getImageData(0, 0, W, Hs).data;
+  const g = new Float32Array(W * Hs);
+  for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (0.3 * d[j] + 0.45 * d[j + 1] + 0.25 * d[j + 2]) / 255;
+  const srt = Float32Array.from(g).sort();
+  const lo = srt[Math.floor(srt.length * 0.05)], hi = srt[Math.floor(srt.length * 0.95)];
+  // wie bei geraden Zeilen: von außen leere Pixelzeilen entfernen (Tinte = deutlich dunkler als Papier)
+  const rowInk = y => { let n = 0; for (let x = 0; x < W; x++) if ((hi - g[y * W + x]) / Math.max(1e-3, hi - lo) > 0.55) n++; return n; };
+  const minRow = Math.max(1, W * 0.004);
+  let y0 = 0, y1 = Hs;
+  while (y0 < box.up - 4 && rowInk(y0) < minRow) y0++;
+  while (y1 > box.up + 4 && rowInk(y1 - 1) < minRow) y1--;
+  y0 = Math.max(0, y0 - 1); y1 = Math.min(Hs, y1 + 1);
+  const o = document.createElement('canvas'); o.width = W; o.height = Math.max(4, y1 - y0);
+  o.getContext('2d').drawImage(c, 0, y0, W, o.height, 0, 0, W, o.height);
+  return o;
+}
+
 export function lineTensor(canvas, box, H = 40) {
+  const st = straighten(canvas, box);
+  if (st) return lineTensor(st, { x: 0, y: 0, w: st.width, h: st.height }, H);
   const sc = H / box.h;
   const W = Math.max(8, Math.round(box.w * sc / 4) * 4);
   const c = document.createElement('canvas');
@@ -239,6 +293,8 @@ export function lineTensor(canvas, box, H = 40) {
 }
 
 export function cropDataURL(canvas, box, maxH = 64) {
+  const st = straighten(canvas, box);
+  if (st) return cropDataURL(st, { x: 0, y: 0, w: st.width, h: st.height }, maxH);
   const s = Math.min(1, maxH / box.h);
   const c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(box.w * s)); c.height = Math.max(1, Math.round(box.h * s));
@@ -352,7 +408,7 @@ export function components(mask, w, h) {
 }
 
 // Stellschrauben der Zeilenfindung (per tests/seg.mjs abgestimmt)
-export const SEG = { mhf: 1.0, rx: 2.5, ry: 0.5, thr: 0.22, tolY: 0.45, gapX: 2.0 };
+export const SEG = { mhf: 1.0, rx: 2.5, ry: 0.5, thr: 0.22, tolY: 0.45, gapX: 2.0, straighten: false };
 
 export function segmentPage(gray, mask0, sens = 0.2, log) {
   const { w, h } = gray;
@@ -400,11 +456,13 @@ export function segmentPage(gray, mask0, sens = 0.2, log) {
     const colInk = x => { let s = 0; for (let y = b.y; y < b.y + b.h; y++) s += m[y * w + x]; return s; };
     let y0 = b.y, y1 = b.y + b.h, x0 = b.x, x1 = b.x + b.w;
     const minRow = Math.max(1, b.w * 0.004);
-    while (y0 < b.yc - mh * 0.3 && rowInk(y0) < minRow) y0++;
-    while (y1 > b.yc + mh * 0.3 && rowInk(y1 - 1) < minRow) y1--;
+    if (!b.path) {
+      while (y0 < b.yc - mh * 0.3 && rowInk(y0) < minRow) y0++;
+      while (y1 > b.yc + mh * 0.3 && rowInk(y1 - 1) < minRow) y1--;
+    }
     while (x0 < x1 - mh && colInk(x0) === 0) x0++;
     while (x1 > x0 + mh && colInk(x1 - 1) === 0) x1--;
-    const py = Math.round(mh * 0.12), px = Math.round(mh * 0.3);
+    const py = b.path ? 0 : Math.round(mh * 0.12), px = Math.round(mh * 0.3);
     b.y = Math.max(0, y0 - py); b.h = Math.min(h, y1 + py) - b.y;
     b.x = Math.max(0, x0 - px); b.w = Math.min(w, x1 + px) - b.x;
   }
@@ -474,14 +532,14 @@ export function ridgeLines(m, w, h, mh) {
     const xs = rg.pts.map(p => p[0]), ys = rg.pts.map(p => p[1]).sort((a, b) => a - b);
     const k = Math.min(rg.pts.length, Math.max(2, Math.round(mhd * 2)));
     const ya = rg.pts.slice(0, k).reduce((a, p) => a + p[1], 0) / k, yb = rg.pts.slice(-k).reduce((a, p) => a + p[1], 0) / k;
-    return { x0: xs[0] * d, x1: (xs[xs.length - 1] + 1) * d, yMed: ys[ys.length >> 1] * d, yMin: ys[0] * d, yMax: ys[ys.length - 1] * d, n: rg.pts.length, ya: ya * d, yb: yb * d };
+    return { x0: xs[0] * d, x1: (xs[xs.length - 1] + 1) * d, yMed: ys[ys.length >> 1] * d, yMin: ys[0] * d, yMax: ys[ys.length - 1] * d, n: rg.pts.length, ya: ya * d, yb: yb * d, path: rg.pts.map(([x, y]) => [x * d + d / 2, y * d + d / 2]) };
   });
   // Doppelte (übereinanderliegende, sehr nahe) Grate zusammenfassen
   L.sort((a, b) => b.n - a.n);
   const kept = [];
   for (const l of L) {
     const dup = kept.find(k => Math.abs(k.yMed - l.yMed) < mh * 0.6 && Math.min(k.x1, l.x1) - Math.max(k.x0, l.x0) > -mh);
-    if (dup) { if (l.x0 < dup.x0) { dup.x0 = l.x0; dup.ya = l.ya; } if (l.x1 > dup.x1) { dup.x1 = l.x1; dup.yb = l.yb; } dup.yMin = Math.min(dup.yMin, l.yMin); dup.yMax = Math.max(dup.yMax, l.yMax); dup.n += l.n; }
+    if (dup) { if (l.x0 < dup.x0) { dup.x0 = l.x0; dup.ya = l.ya; } if (l.x1 > dup.x1) { dup.x1 = l.x1; dup.yb = l.yb; } dup.yMin = Math.min(dup.yMin, l.yMin); dup.yMax = Math.max(dup.yMax, l.yMax); dup.n += l.n; dup.path = dup.path.concat(l.path); }
     else kept.push({ ...l });
   }
   // Bruchstücke derselben (evtl. schrägen) Zeile verketten: Ende von A passt in Höhe zum Anfang von B
@@ -505,7 +563,7 @@ export function ridgeLines(m, w, h, mh) {
       if (Math.abs(a.yb - b.ya) > sp0 * 0.33) continue;
       // keine andere Zeile dazwischen, die näher passt
       a.x1 = b.x1; a.yb = b.yb; a.yMin = Math.min(a.yMin, b.yMin); a.yMax = Math.max(a.yMax, b.yMax);
-      a.yMed = (a.yMed * a.n + b.yMed * b.n) / (a.n + b.n); a.n += b.n;
+      a.yMed = (a.yMed * a.n + b.yMed * b.n) / (a.n + b.n); a.n += b.n; a.path = a.path.concat(b.path);
       kept.splice(kept.indexOf(b), 1); changed = true; break outer;
     }
   }
@@ -529,7 +587,16 @@ export function ridgeLines(m, w, h, mh) {
     const dn = Math.min(isFinite(l.below) ? l.below : spacing, spacing * 1.3) * 0.55;
     const y0 = Math.max(0, Math.round(l.yMin - up)), y1 = Math.min(h, Math.round(l.yMax + dn));
     const x0 = Math.max(0, Math.round(l.x0 - mh * 0.5)), x1 = Math.min(w, Math.round(l.x1 + mh * 0.5));
-    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0, yc: l.yMed };
+    // Geglättete Mittellinie (Stützpunkte); bei schrägen/gebogenen Zeilen wird das Zeilenbild später begradigt
+    const knots = smoothPath(l.path, mh * 2);
+    const ky = knots.map(k => k[1]);
+    const box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0, yc: l.yMed };
+    if (SEG.straighten && knots.length >= 2 && Math.max(...ky) - Math.min(...ky) > mh * 0.8) {
+      const upS = Math.min(spacing * 0.62, up * 1.0), dnS = Math.min(spacing * 0.55, dn * 1.0);
+      box.path = knots; box.up = Math.round(Math.max(mh * 1.9, upS)); box.dn = Math.round(Math.max(mh * 1.5, dnS));
+      box.y = Math.max(0, Math.round(Math.min(...ky) - box.up)); box.h = Math.min(h, Math.round(Math.max(...ky) + box.dn)) - box.y;
+    }
+    return box;
   }).filter(b => {
     if (b.w < mh * 3 || b.h < mh * 0.8) return false;
     // Rauschen (Buchkante, Flecken): kaum zusammenhängende waagerechte Schrift

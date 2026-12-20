@@ -34,7 +34,7 @@ function lev(a, b) {
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1300, height: 900 } });
 await p.goto('http://localhost:8765/');
-await p.waitForFunction(() => document.body.innerText.includes('bereit'), null, { timeout: 60000 });
+await p.waitForFunction(() => document.querySelector('#log')?.textContent.includes('Bereit.'), null, { timeout: 60000 });
 let E = 0, N = 0;
 for (const f of pages) {
   const truth = norm(gtText(fs.readFileSync(dir + f.replace('.jpg', '.xml'), 'utf8')).join(' '));
