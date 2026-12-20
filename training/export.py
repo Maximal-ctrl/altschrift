@@ -72,7 +72,7 @@ def anchor_set(model, n=48):
 def main():
     torch.set_num_threads(1)
     path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "checkpoints", "best.pt")
-    ck = torch.load(path, map_location="cpu")
+    ck = torch.load(path, map_location="cpu", weights_only=False)
     model = CRNN(len(CLASSES), H)
     model.load_state_dict(ck["model"])
     model.eval()

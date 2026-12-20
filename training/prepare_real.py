@@ -3,6 +3,8 @@
 Quellen (CC BY 4.0, Zenodo):
   * ICFHR 2016 / READ "Ratsprotokolle Bozen" (1470–1805, frühe Kurrent)   doi:10.5281/zenodo.1297399
   * Minutes of the Swiss Federal Council (1848–1903, Kurrent)              doi:10.5281/zenodo.4746342
+  * mkn-kurrent-gt: Gemein-Nachrichten der Herrnhuter Brüdergemeine (1765–1806, Kurrent),
+    github.com/bertsky/mkn-kurrent-gt (Bilder: SLUB Dresden, Public Domain Mark)
 Ausgabe: real/<name>.npz mit Zeilenbildern (bereits wie in der Web-App normiert) und Texten.
 
 Aufruf: python prepare_real.py <ordner_mit_xml_und_bildern> <name>
@@ -97,6 +99,9 @@ def find_image(xml_path, name):
     for cand in [os.path.join(d, name), os.path.join(os.path.dirname(d), name), os.path.join(d, "..", "images", name)]:
         if os.path.exists(cand):
             return cand
+    same = os.path.splitext(xml_path)[0] + ".jpg"  # z. B. Herrnhuter GT: Bild neben der XML
+    if os.path.exists(same):
+        return same
     base = os.path.splitext(os.path.basename(name))[0]
     hits = glob.glob(os.path.join(os.path.dirname(d), "**", base + ".*"), recursive=True)
     hits = [h for h in hits if not h.endswith(".xml")]

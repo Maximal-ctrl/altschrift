@@ -173,10 +173,10 @@ def main():
     step, best = 0, 9.9
     last = os.path.join(CKPT, f"{args.tag}last.pt")
     if args.init:
-        model.load_state_dict(torch.load(args.init, map_location="cpu")["model"])
+        model.load_state_dict(torch.load(args.init, map_location="cpu", weights_only=False)["model"])
         print(f"Gewichte geladen aus {args.init}", flush=True)
     if args.resume and os.path.exists(last):
-        ck = torch.load(last, map_location="cpu")
+        ck = torch.load(last, map_location="cpu", weights_only=False)
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
         step, best = ck["step"], ck.get("best", 9.9)

@@ -53,10 +53,25 @@ Abkürzungen aus Kirchenbüchern und Militärakten sowie alte Monatsnamen (7bris
 
 <h3>Ehrliche Grenzen</h3>
 <ul>
-  <li>Das Grundnetz kennt echte Handschriften zunächst nur aus synthetischen Daten. Echte Kurrent-Handschriften sind sehr
+  <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 11.000 echten Kurrent-Zeilen (Bozener Ratsprotokolle 1470–1805,
+  Schweizer Bundesratsprotokolle 1848–1903) trainiert. Echte Kurrent-Handschriften sind aber sehr
   individuell – <b>je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente</b>.</li>
   <li>Stark beschädigte oder sehr enge Schriften: Zeilen ggf. manuell markieren.</li>
   <li>Lateinische Passagen, Zahlen in Tabellen und Unterschriften sind schwierig.</li>
+</ul>
+
+<h3>Andere Werkzeuge (Recherche)</h3>
+<ul>
+  <li><a href="https://www.transkribus.org" target="_blank" rel="noopener">Transkribus</a> (READ-COOP): große Plattform mit öffentlichen
+  Kurrent-Modellen, z. B. „German Kurrent 17th–18th century“ (Uni Greifswald, ~5,5 % Zeichenfehler) oder
+  „German Kurrent and Sütterlin 17th–20th century“ (~5,4 %). Kostenpflichtig ab einer gewissen Seitenzahl, Daten liegen in der Cloud.</li>
+  <li><a href="https://huggingface.co/dh-unibe/trocr-kurrent" target="_blank" rel="noopener">TrOCR Kurrent</a> (Digital Humanities, Uni Bern):
+  Transformer-Modell, trainiert auf ~293.000 Zeilen des 19. Jh. (2,7 % Zeichenfehler im eigenen Test). Sehr genau, aber 1,3 GB groß
+  und mehrere Sekunden pro Zeile auf dem Computer – daher nicht im Browser.</li>
+  <li><a href="https://escriptorium.inria.fr" target="_blank" rel="noopener">eScriptorium</a> mit
+  <a href="https://kraken.re" target="_blank" rel="noopener">Kraken</a>: freie Software, ähnlicher Ansatz (CNN+LSTM+CTC) wie diese App, für eigene Server.</li>
+  <li><b>Diese App</b> setzt auf das, was die anderen nicht bieten: läuft komplett offline im Browser, deine Bilder verlassen nie das Gerät,
+  und sie lernt <i>sofort</i> aus jeder einzelnen Korrektur.</li>
 </ul>
 
 <h3>Schriftgeschichte in Kürze</h3>
@@ -64,10 +79,16 @@ Abkürzungen aus Kirchenbüchern und Militärakten sowie alte Monatsnamen (7bris
   <li><b>Kurrent</b> (Deutsche Schreibschrift): ab dem 16. Jh. Alltagsschrift im deutschen Sprachraum, stark nach rechts geneigt, spitz.</li>
   <li><b>Sütterlin</b>: 1911 von Ludwig Sütterlin im Auftrag des preußischen Kultusministeriums entwickelt, ab 1915 in Preußen gelehrt –
   senkrecht, rund, gleichmäßig. 1941 durch den „Normalschrifterlass“ abgeschafft.</li>
+  <li><b>Offenbacher Schrift</b>: 1927 von Rudolf Koch entwickelte Variante, z. B. in Hessen und Baden gelehrt;
+  ab 1935 wurde Sütterlin als „Deutsche Volksschrift“ reichsweit vorgeschrieben.</li>
+  <li><b>Schwabacher</b>: ältere, rundere gebrochene Druckschrift (15./16. Jh.), wurde 1941 – wie die Fraktur – als angebliche
+  „Schwabacher Judenlettern“ verboten; der Erlass diente in Wahrheit der Lesbarkeit im besetzten Ausland.</li>
+  <li><b>Lateinische Schrift in deutschen Texten</b>: Fremdwörter, Namen und Ortsnamen wurden oft in lateinischer Schrift
+  mitten in Kurrent-Text geschrieben – eine häufige Fehlerquelle.</li>
   <li><b>Fraktur</b>: gebrochene Druckschrift, vom 16. Jh. bis 1941 im deutschen Buchdruck vorherrschend; erkennbar an langem ſ und Ligaturen (ch, ck, tz).</li>
 </ul>
 
 <h3>Lizenzen</h3>
 <p>Schriften: Ottilie (Kurrent, Peter Wiegel), UnifrakturMaguntia, UnifrakturCook, Grenze Gotisch, Pirata One – alle SIL Open Font License.
-Textkorpus: gemeinfreie Werke von Project Gutenberg. Tesseract: Apache 2.0. ONNX Runtime: MIT.</p>
+Textkorpus: gemeinfreie Werke von Project Gutenberg. Echte Trainingszeilen: READ/ICFHR 2016 (Bozen) und Swiss Federal Council Minutes, beide CC BY 4.0. Tesseract: Apache 2.0. ONNX Runtime: MIT.</p>
 `;

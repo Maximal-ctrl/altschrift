@@ -47,7 +47,7 @@ export async function recognizePage(canvas, { log, progress } = {}) {
   const { data } = await w.recognize(canvas, {}, { blocks: true });
   const lines = [];
   for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) {
-    const t = (l.text || '').replace(/\s+$/, '');
+    const t = clean(l.text);
     if (!t.trim()) continue;
     lines.push({
       box: { x: l.bbox.x0, y: l.bbox.y0, w: l.bbox.x1 - l.bbox.x0, h: l.bbox.y1 - l.bbox.y0 },
@@ -66,5 +66,8 @@ export async function recognizeLine(canvas, box, opts) {
   await w.setParameters({ tessedit_pageseg_mode: '7' });
   const { data } = await w.recognize(c);
   await w.setParameters({ tessedit_pageseg_mode: '3' });
-  return { text: (data.text || '').trim(), conf: (data.confidence ?? 0) / 100 };
+  return { text: clean(data.text), conf: (data.confidence ?? 0) / 100 };
 }
+
+// Langes ſ wie im Netz als s ausgeben (die Transkription nutzt das heutige s)
+function clean(t) { return (t || '').replace(/ſ/g, 's').replace(/\s+$/, '').trim(); }
