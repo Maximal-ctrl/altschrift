@@ -15,6 +15,8 @@ Läuft komplett im Browser (auch als installierbare App/PWA), deine Dokumente bl
 | 🌍 **Übersetzen** | Optional mit Claude (eigener API-Schlüssel) in viele Sprachen oder „einfaches Deutsch“. |
 | ☁ **Claude Vision** | Optional: Claude liest schwierige Seiten mit deinem gelernten Wissen als Kontext; Hybrid-Modus prüft nur unsichere Zeilen. |
 | 🔤 **Schrifttafel & Lese-Training** | Alphabet in Kurrent und Fraktur mit Hinweisen zu typischen Verwechslungen, Quiz zum Selbstlernen. |
+| 📄 **PDF & mehrere Seiten** | PDF-Scans (z. B. Archiv-Downloads) öffnen, Seiten blättern, „Alle Seiten lesen“, Gesamtabschrift mit Seitenangaben. |
+| ✂ **Ausschnitt** | Nur den Textbereich lesen (Ränder, Stempel, Fotos weglassen). |
 | 📦 **Wissen teilen** | Lernspeicher exportieren/importieren; mit `training/train.py --corrections` fließt er ins Grundmodell ein. |
 
 ## Starten

@@ -98,8 +98,11 @@ function bindUI() {
     if (it) openImage(it.getAsFile());
   });
   $('#runBtn').onclick = run;
-  $('#clearBtn').onclick = () => { state.canvas = null; state.lines = []; $('#viewer').hidden = true; $('#dropInner').hidden = false; $('#toolbar').hidden = true; renderLines(); };
+  $('#clearBtn').onclick = () => { state.doc = null; $('#pager').hidden = true; state.canvas = null; state.lines = []; $('#viewer').hidden = true; $('#dropInner').hidden = false; $('#toolbar').hidden = true; renderLines(); };
   $('#markBtn').onclick = () => { setMarking(state.marking === 'line' ? false : 'line'); if (state.marking) log('Zeile markieren: Rechteck mit der Maus/dem Finger aufziehen.'); };
+  $('#prevPage').onclick = () => gotoPage(state.doc.cur - 1);
+  $('#nextPage').onclick = () => gotoPage(state.doc.cur + 1);
+  $('#allPages').onclick = () => readAllPages();
   $('#cropBtn').onclick = () => { setMarking(state.marking === 'crop' ? false : 'crop'); if (state.marking) log('Ausschnitt wählen: Rechteck um den Textbereich ziehen (Ränder, Stempel, Fotos weglassen).'); };
   $('#resetCropBtn').onclick = () => { if (state.full) { setPage(state.full); log('Wieder ganze Seite.'); } };
   bindMarking();
@@ -160,9 +163,62 @@ function readyStatus() { status(`bereit · ${L.memory.examples.length} Lernbeisp
 
 // ---------------- Bild laden ----------------
 async function openImage(file) {
+  state.doc = null; $('#pager').hidden = true;
+  if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '')) return openPDF(file);
   step(`Bild geladen: ${file.name || 'Zwischenablage'} (${Math.round(file.size / 1024)} KB)`);
   const img = await P.loadImage(file);
   setPage(P.imageToCanvas(img));
+}
+
+// ---------------- PDF mit mehreren Seiten ----------------
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+async function openPDF(file) {
+  step(`PDF geladen: ${file.name} (${Math.round(file.size / 1024)} KB) – lade PDF-Leser …`);
+  const pdfjs = await import(PDFJS + 'pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  state.doc = { pdf, n: pdf.numPages, cur: 0, cache: new Map(), name: file.name };
+  log(`PDF hat ${pdf.numPages} Seite(n).`);
+  $('#pager').hidden = pdf.numPages < 2;
+  await gotoPage(1);
+}
+async function renderPDFPage(i) {
+  const pg = await state.doc.pdf.getPage(i);
+  const v0 = pg.getViewport({ scale: 1 });
+  const scale = Math.min(4, 2400 / Math.max(v0.width, v0.height));
+  const v = pg.getViewport({ scale });
+  const c = document.createElement('canvas'); c.width = Math.round(v.width); c.height = Math.round(v.height);
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  await pg.render({ canvasContext: ctx, viewport: v }).promise;
+  return c;
+}
+function savePage() {
+  const d = state.doc; if (!d || !d.cur) return;
+  d.cache.set(d.cur, { full: state.full, canvas: state.canvas, mask: state.mask, lines: state.lines, crop: !$('#resetCropBtn').hidden });
+}
+async function gotoPage(i) {
+  const d = state.doc; if (!d || i < 1 || i > d.n || state.busy) return;
+  savePage();
+  d.cur = i;
+  $('#pageNo').textContent = `Seite ${i} / ${d.n}`;
+  $('#prevPage').disabled = i <= 1; $('#nextPage').disabled = i >= d.n;
+  const c = d.cache.get(i);
+  if (c) {
+    setPage(c.full); if (c.crop) { setPage(c.canvas, true); state.full = c.full; }
+    state.canvas = c.canvas; state.mask = c.mask; state.lines = c.lines; drawPage(); renderLines(); fillOutput();
+  } else {
+    log(`Seite ${i} wird aufbereitet …`);
+    setPage(await renderPDFPage(i));
+    fillOutput();
+  }
+}
+async function readAllPages() {
+  const d = state.doc; if (!d) return;
+  for (let i = 1; i <= d.n; i++) {
+    await gotoPage(i);
+    if (!state.lines.length) await run();
+  }
+  toast(`Alle ${d.n} Seiten gelesen.`);
 }
 
 function setMarking(mode) {
@@ -517,8 +573,15 @@ function isNoise(l) {
   const t = l.result?.text ?? '';
   return !/[A-Za-zÄÖÜäöüß0-9]/.test(t) || (/^[^A-Za-zÄÖÜäöüß]*$/.test(t) && (l.result?.conf ?? 1) < 0.5);
 }
+function pageText(lines) { return lines.filter(l => !isNoise(l)).map(l => l.input ?? l.result?.text ?? '').join('\n'); }
 function fillOutput() {
-  $('#txtDiplo').value = state.lines.filter(l => !isNoise(l)).map(l => l.input ?? l.result?.text ?? '').join('\n');
+  const d = state.doc;
+  if (d && d.n > 1) {
+    savePage();
+    const parts = [];
+    for (let i = 1; i <= d.n; i++) { const c = d.cache.get(i); if (c?.lines.length) parts.push(`— Seite ${i} —\n` + pageText(c.lines)); }
+    $('#txtDiplo').value = parts.join('\n\n');
+  } else $('#txtDiplo').value = pageText(state.lines);
   if (!$('#out-modern').hidden) updateModern();
 }
 function updateModern() {

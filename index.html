@@ -39,17 +39,21 @@
     <div class="col-left">
       <div class="card">
         <div id="drop" class="drop">
-          <input type="file" id="fileInput" accept="image/*" hidden>
+          <input type="file" id="fileInput" accept="image/*,application/pdf" hidden>
           <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
           <div class="drop-inner" id="dropInner">
             <div class="big kurrent">Schrift</div>
-            <p><b>Bild hierher ziehen</b>, einfügen (Strg+V) oder</p>
+            <p><b>Bild oder PDF hierher ziehen</b>, einfügen (Strg+V) oder</p>
             <div class="row center">
               <button class="btn" id="pickBtn">📁 Datei wählen</button>
               <button class="btn ghost" id="camBtn">📷 Foto</button>
               <button class="btn ghost" id="demoBtn">✨ Beispiel Kurrent</button>
               <button class="btn ghost" id="demoFrakBtn">✨ Beispiel Fraktur</button>
             </div>
+          </div>
+          <div class="row pager" id="pager" hidden>
+            <button class="btn ghost" id="prevPage">◀</button><b id="pageNo">Seite 1</b><button class="btn ghost" id="nextPage">▶</button>
+            <button class="btn ghost" id="allPages" title="Alle Seiten nacheinander lesen">⏭ Alle Seiten lesen</button>
           </div>
           <div class="viewer" id="viewer" hidden>
             <canvas id="pageCanvas"></canvas>
