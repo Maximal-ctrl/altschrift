@@ -83,6 +83,26 @@ node tests/fraktur.mjs    # Fraktur-Beispiel: Automatik wählt Tesseract
 node tests/page.mjs bild.jpg   # beliebige echte Seite
 ```
 
+## Messergebnisse (Grundmodell, Dezember 2026)
+
+Zeichenfehlerrate (CER) – je kleiner, desto besser:
+
+| Testmaterial | Fehler |
+|---|---|
+| Synthetische Kurrent-Zeilen | 2,3 % |
+| Synthetische Fraktur-Zeilen (Netz) | 1,4 % |
+| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 4,3 % |
+| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 15,9 % |
+| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 16,5 % |
+| Ganze echte Seiten inkl. Zeilenfindung (8 Testseiten) | 17,1 % |
+| Beispielbrief Kurrent / Fraktur-Beispiel (Tesseract) | 0 % / ≈ 0 % |
+
+Ehrlich: Bei Seiten mit schrägen, eng verschachtelten Zeilen (Bozen 16. Jh.) ist die **Zeilenfindung** der Engpass
+(ganze Seite ≈ 40 % Fehler, obwohl einzelne Zeilen nur ≈ 17 % haben). Dann hilft „▭ Zeile markieren“ oder „✂ Ausschnitt“.
+
+Lerneffekt im Browser (gemessen mit `tests/adapt.mjs`): bei einer Handschrift, die das Netz nicht kannte, senkten 10 korrigierte
+Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei bereits gut bekannten Schriften ist der Effekt klein.
+
 ## Ehrliche Grenzen
 
 Echte Kurrent-Handschriften sind sehr individuell. Das Grundmodell liefert einen Startpunkt; **je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente**. Für sehr schwierige Stellen kann zusätzlich Claude Vision genutzt werden.
