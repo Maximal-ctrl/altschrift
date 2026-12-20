@@ -55,6 +55,34 @@ def norm_text(t):
     return s
 
 
+def trim_band(img):
+    """Schneidet Zeilenbilder, die viel von Nachbarzeilen enthalten, auf das Tintenband der Zeile zu
+    (wie die engen Zeilenrahmen der Web-App)."""
+    a = np.asarray(img.convert("L"), dtype=np.float32) / 255.0
+    lo, hi = np.percentile(a, 5), np.percentile(a, 95)
+    ink = np.clip((hi - a) / max(1e-3, hi - lo), 0, 1)
+    prof = ink.mean(axis=1)
+    k = max(1, a.shape[0] // 12)
+    sm = np.convolve(prof, np.ones(k) / k, mode="same")
+    # Zeile = Band mit der größten Tintenmasse (über eine Fensterbreite von ~1/3 der Höhe)
+    win = max(3, a.shape[0] // 3)
+    mass = np.convolve(sm, np.ones(win), mode="same")
+    c = int(np.argmax(mass))
+    peak = sm[max(0, c - win // 2):c + win // 2 + 1].max()
+    y0 = c
+    while y0 > 0 and sm[y0 - 1] > 0.22 * peak:
+        y0 -= 1
+    y1 = c
+    while y1 < len(sm) - 1 and sm[y1 + 1] > 0.22 * peak:
+        y1 += 1
+    band = y1 - y0 + 1
+    pad = int(band * 0.3)
+    y0, y1 = max(0, y0 - pad), min(a.shape[0], y1 + 1 + pad)
+    if 0.3 * a.shape[0] <= y1 - y0 < 0.85 * a.shape[0] and img.width / (y1 - y0) < 25:
+        return img.crop((0, y0, img.width, y1))
+    return img
+
+
 def normalize_line(img):
     """Identisch zu lineTensor() in js/preprocess.js: Graustufen, Perzentil-Kontrast, Tinte=1."""
     a = np.asarray(img.convert("RGB"), dtype=np.float32) / 255.0
@@ -137,8 +165,8 @@ def main(src, name):
                 continue
             pad = int((y1 - y0) * 0.08)
             crop = page.crop((x0, max(0, y0 - pad), x1, min(page.height, y1 + pad)))
-            arr = normalize_line(crop)
-            if arr.shape[1] // 4 < len(t) + 2:
+            arr = normalize_line(trim_band(crop))
+            if arr.shape[1] // 4 < len(t) + 2 or arr.shape[1] > 1400:
                 skipped += 1
                 continue
             imgs.append(arr)

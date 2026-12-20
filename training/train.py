@@ -40,7 +40,8 @@ def load_npz(name):
     flat, widths, texts = d["flat"], d["widths"], d["texts"]
     out, off = [], 0
     for w, t in zip(widths, texts):
-        out.append((flat[off:off + H * w].reshape(H, w), str(t)))
+        if w <= 1600:  # Schutz vor entarteten, extrem breiten Zeilen (Speicher)
+            out.append((flat[off:off + H * w].reshape(H, w), str(t)))
         off += H * w
     return out
 
