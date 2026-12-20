@@ -98,7 +98,9 @@ function bindUI() {
   });
   $('#runBtn').onclick = run;
   $('#clearBtn').onclick = () => { state.canvas = null; state.lines = []; $('#viewer').hidden = true; $('#dropInner').hidden = false; $('#toolbar').hidden = true; renderLines(); };
-  $('#markBtn').onclick = () => { state.marking = !state.marking; $('#overlay').classList.toggle('marking', state.marking); $('#markBtn').classList.toggle('active', state.marking); if (state.marking) log('Zeile markieren: Rechteck mit der Maus/dem Finger aufziehen.'); };
+  $('#markBtn').onclick = () => { setMarking(state.marking === 'line' ? false : 'line'); if (state.marking) log('Zeile markieren: Rechteck mit der Maus/dem Finger aufziehen.'); };
+  $('#cropBtn').onclick = () => { setMarking(state.marking === 'crop' ? false : 'crop'); if (state.marking) log('Ausschnitt wählen: Rechteck um den Textbereich ziehen (Ränder, Stempel, Fotos weglassen).'); };
+  $('#resetCropBtn').onclick = () => { if (state.full) { setPage(state.full); log('Wieder ganze Seite.'); } };
   bindMarking();
   $('#optBinView').onchange = drawPage;
   $('#learnAllBtn').onclick = async () => { for (const l of state.lines) if (!l.learned && l.input) await learnLine(l, { quiet: true }); await afterLearn(null); };
@@ -162,7 +164,16 @@ async function openImage(file) {
   setPage(P.imageToCanvas(img));
 }
 
-function setPage(canvas) {
+function setMarking(mode) {
+  state.marking = mode;
+  $('#overlay').classList.toggle('marking', !!mode);
+  $('#markBtn').classList.toggle('active', mode === 'line');
+  $('#cropBtn').classList.toggle('active', mode === 'crop');
+}
+
+function setPage(canvas, isCrop = false) {
+  if (!isCrop) state.full = canvas;
+  $('#resetCropBtn').hidden = !isCrop;
   state.original = canvas;
   state.canvas = canvas; state.mask = null; state.lines = [];
   log(`Bildgröße ${canvas.width}×${canvas.height} px.`);
@@ -218,6 +229,14 @@ function bindMarking() {
     const box = { x: Math.round(Math.min(p.x, start.x) * W), y: Math.round(Math.min(p.y, start.y) * H), w: Math.round(Math.abs(p.x - start.x) * W), h: Math.round(Math.abs(p.y - start.y) * H) };
     start = null; rect.remove();
     if (box.w < 10 || box.h < 8) return;
+    if (state.marking === 'crop') {
+      const c = document.createElement('canvas'); c.width = box.w; c.height = box.h;
+      c.getContext('2d').drawImage(state.canvas, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+      setMarking(false);
+      log(`Ausschnitt gewählt (${box.w}×${box.h} px) – nur dieser Bereich wird gelesen.`, 'step');
+      setPage(c, true);
+      return;
+    }
     const l = { box, manual: true };
     state.lines.push(l);
     state.lines.sort((a, b) => a.box.y - b.box.y);
