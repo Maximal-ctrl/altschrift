@@ -7,7 +7,7 @@ Läuft komplett im Browser (auch als installierbare App/PWA), deine Dokumente bl
 
 | Funktion | Beschreibung |
 |---|---|
-| ✍ **Handschrift erkennen** | Eigenes neuronales Netz (CRNN + BiLSTM + CTC) für Kurrent/Sütterlin, trainiert auf synthetischen Zeilen **und über 11.000 echten, von Menschen transkribierten Kurrent-Zeilen** (1470–1903). |
+| ✍ **Handschrift erkennen** | Eigenes neuronales Netz (CRNN + BiLSTM + CTC) für Kurrent/Sütterlin, trainiert auf synthetischen Zeilen **und über 30.000 echten, von Menschen transkribierten Kurrent-Zeilen** (1470–1903). |
 | 🖨 **Fraktur-Druck erkennen** | Tesseract 5 mit dem Fraktur-Modell `deu_latf`; die App erkennt automatisch, ob Druck oder Handschrift vorliegt. |
 | 🧠 **Lernt von dir** | Korrigiere eine Zeile → ✓ Lernen. Das Netz trainiert sich sofort im Browser nach (CTC-Gradient, Adam, Rehearsal gegen Vergessen), bildet Wortregeln, eine Verwechslungsstatistik und erweitert seinen Wortschatz. Offene Zeilen werden mit dem neuen Wissen sofort neu gelesen. |
 | 🛰 **KI-Protokoll** | Zeigt live jeden Schritt: Binarisierung, Schräglage, Zeilenfindung, Lesung je Zeile mit Sicherheit, angewandtes Wissen, Trainingsfortschritt. |
@@ -63,7 +63,8 @@ python train.py --steps 36000                      # Phase 1: synthetische Zeile
 python prepare_real.py <ordner> swiss
 python prepare_real.py <ordner>/Training bozen_train
 python prepare_real.py <ordner>/Validation bozen_val
-python train.py --init checkpoints/last.pt --real swiss,bozen_train --steps 28000 --lr 6e-4 --tag p2_   # Phase 2
+python prepare_real.py mkn-kurrent-gt/data mkn     # Bilder vorher von der SLUB laden (siehe DATA.md)
+python train.py --init checkpoints/last.pt --real swiss,bozen_train,mkn --steps 27000 --lr 6e-4 --tag p2_   # Phase 2
 python export.py checkpoints/p2_best.pt            # -> models/
 ```
 

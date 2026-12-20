@@ -53,7 +53,7 @@ Abkürzungen aus Kirchenbüchern und Militärakten sowie alte Monatsnamen (7bris
 
 <h3>Ehrliche Grenzen</h3>
 <ul>
-  <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 11.000 echten Kurrent-Zeilen (Bozener Ratsprotokolle 1470–1805,
+  <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 30.000 echten Kurrent-Zeilen (Bozener Ratsprotokolle 1470–1805, Herrnhuter Gemein-Nachrichten 1765–1806,
   Schweizer Bundesratsprotokolle 1848–1903) trainiert. Echte Kurrent-Handschriften sind aber sehr
   individuell – <b>je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente</b>.</li>
   <li>Stark beschädigte oder sehr enge Schriften: Zeilen ggf. manuell markieren.</li>
@@ -90,5 +90,5 @@ Abkürzungen aus Kirchenbüchern und Militärakten sowie alte Monatsnamen (7bris
 
 <h3>Lizenzen</h3>
 <p>Schriften: Ottilie (Kurrent, Peter Wiegel), UnifrakturMaguntia, UnifrakturCook, Grenze Gotisch, Pirata One – alle SIL Open Font License.
-Textkorpus: gemeinfreie Werke von Project Gutenberg. Echte Trainingszeilen: READ/ICFHR 2016 (Bozen) und Swiss Federal Council Minutes, beide CC BY 4.0. Tesseract: Apache 2.0. ONNX Runtime: MIT.</p>
+Textkorpus: gemeinfreie Werke von Project Gutenberg. Echte Trainingszeilen: READ/ICFHR 2016 (Bozen) und Swiss Federal Council Minutes (CC BY 4.0), mkn-kurrent-gt (CC BY-SA 4.0, Bilder SLUB Dresden). Tesseract: Apache 2.0. ONNX Runtime: MIT.</p>
 `;
