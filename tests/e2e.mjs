@@ -31,7 +31,7 @@ for (let i = 0; i < Math.min(2, read.length); i++) {
   const inp = page.locator('.line .edit input').nth(i);
   await inp.fill(TRUTH[i]);
   await inp.press('Enter');
-  await page.waitForFunction(k => [...document.querySelectorAll('#log li')].filter(l => /nachtrainiert|verworfen/.test(l.textContent)).length > k, i, { timeout: 120000 });
+  await page.waitForFunction(k => [...document.querySelectorAll('#log li')].filter(l => /nachtrainiert|verworfen|kein Nachtraining/.test(l.textContent)).length > k, i, { timeout: 120000 });
 }
 const after = await page.$$eval('.line .edit input', els => els.map(e => e.value));
 tot = 0; n = 0;

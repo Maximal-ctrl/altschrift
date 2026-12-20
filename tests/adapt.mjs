@@ -55,7 +55,7 @@ for (let j = 0; j < teach.length; j++) {
   const inp = page.locator('.line .edit input').nth(i);
   await inp.fill(t);
   await inp.press('Enter');
-  await page.waitForFunction(k => [...document.querySelectorAll('#log li')].filter(l => /nachtrainiert|verworfen/.test(l.textContent)).length > k, j, { timeout: 300000 });
+  await page.waitForFunction(k => [...document.querySelectorAll('#log li')].filter(l => /nachtrainiert|verworfen|kein Nachtraining/.test(l.textContent)).length > k, j, { timeout: 300000 });
   v = await vals();
   console.log(`  nach ${j + 1} Korrektur(en): übrige Zeilen ${cer(v, rest).toFixed(1)} %`);
 }

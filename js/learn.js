@@ -199,6 +199,10 @@ export async function train({ epochs = 3, steps: targetSteps = 0, focusId = null
     const before = evaluate(data, W, b);
     const anchorBefore = anchor.length ? evaluate(anchor, W, b) : 0;
     factoryAnchor ??= anchor.length ? evaluate(anchor, model.W0, model.b0) : 0;
+    if (before < 0.004) {
+      log?.('Alle gemerkten Zeilen werden schon fehlerfrei gelesen – kein Nachtraining nötig (Beispiel bleibt gespeichert).', 'learn');
+      return { before, after: before, anchorBefore, anchorAfter: anchorBefore, steps: 0, n: data.length };
+    }
     let step = 0;
     const b1 = 0.9, b2 = 0.999, eps = 1e-8;
     const gW = new Float32Array(W.length), gB = new Float32Array(C);
