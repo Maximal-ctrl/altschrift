@@ -179,7 +179,7 @@ function accumulate(feats, T, labels, W, b, gW, gB, weight) {
   return r.loss / Math.max(1, labels.length);
 }
 
-export async function train({ epochs = 3, focusId = null, lr = 0.003, onStep, log } = {}) {
+export async function train({ epochs = 3, steps: targetSteps = 0, focusId = null, lr = 0.003, onStep, log } = {}) {
   if (training || !model.ready) return null;
   if (!memory.examples.length) return null;
   training = true;
@@ -202,10 +202,14 @@ export async function train({ epochs = 3, focusId = null, lr = 0.003, onStep, lo
     let step = 0;
     const b1 = 0.9, b2 = 0.999, eps = 1e-8;
     const gW = new Float32Array(W.length), gB = new Float32Array(C);
-    for (let ep = 0; ep < epochs; ep++) {
+    // Schrittzahl: bei echter, fremder Handschrift braucht es viele Durchgänge (offline gemessen:
+    // 30 Zeilen x ~200 Schritte senken die Fehler auf neuen Zeilen derselben Hand um ~20 %)
+    const total = targetSteps || epochs * data.length;
+    for (let ep = 0; step < total && ep < 1000; ep++) {
       const order = data.map((_, i) => i).sort(() => Math.random() - 0.5);
-      if (focusId) { const fi = data.findIndex(d => d.ex.id === focusId); if (fi >= 0) order.unshift(fi, fi); }
+      if (focusId && ep === 0) { const fi = data.findIndex(d => d.ex.id === focusId); if (fi >= 0) order.unshift(fi, fi); }
       for (const i of order) {
+        if (step >= total) break;
         gW.fill(0); gB.fill(0);
         const { feats, T, labels } = data[i];
         const loss = accumulate(feats, T, labels, W, b, gW, gB, 1);

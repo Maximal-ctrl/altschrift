@@ -18,6 +18,7 @@ const opt = {
 };
 
 const state = { canvas: null, lines: [], marking: false, busy: false, lossPts: [] };
+window.__ak = state; // für automatische Tests
 
 // ---------------- KI-Protokoll ----------------
 const t0 = performance.now();
@@ -114,7 +115,7 @@ function bindUI() {
   $('#trainBtn').onclick = async () => {
     state.lossPts = []; drawLoss();
     status('lernt …', 'busy');
-    const r = await L.train({ epochs: 12, lr: opt.lr, log, onStep: s => { state.lossPts.push(s.loss); if (s.step % 5 === 0) drawLoss(); } });
+    const r = await L.train({ steps: Math.max(100, Math.min(400, L.memory.examples.length * 10)), lr: opt.lr, log, onStep: s => { state.lossPts.push(s.loss); if (s.step % 5 === 0) drawLoss(); } });
     drawLoss();
     if (!r) toast('Noch keine Lernbeispiele – korrigiere zuerst ein paar Zeilen.');
     else $('#trainInfo').textContent = `Letztes Training: ${r.steps} Schritte, Fehlerquote ${(r.before * 100).toFixed(1)} % → ${(r.after * 100).toFixed(1)} % auf ${r.n} Beispielen.`;
@@ -502,7 +503,8 @@ async function afterLearn(l) {
   if (opt.autoLearn && HTR.model.ready && !L.isTraining()) {
     status('lernt …', 'busy');
     const exId = L.memory.examples[L.memory.examples.length - 1]?.id;
-    await L.train({ epochs: 2, focusId: l ? exId : null, lr: opt.lr, log });
+    const n = L.memory.examples.length;
+    await L.train({ steps: Math.max(24, Math.min(200, n * 6)), focusId: l ? exId : null, lr: opt.lr, log });
     await rereadOpenLines();
   }
   renderMemory(); readyStatus(); fillOutput();
