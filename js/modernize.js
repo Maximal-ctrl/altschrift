@@ -53,7 +53,11 @@ const ABBR = {
   'St.': 'Sankt', 'Joh.': 'Johann', 'Gottl.': 'Gottlieb', 'Chr.': 'Christian/Christoph', 'Friedr.': 'Friedrich', 'Wilh.': 'Wilhelm', 'Heinr.': 'Heinrich',
   'Mar.': 'Maria', 'Cath.': 'Catharina', 'Elis.': 'Elisabeth', 'Marg.': 'Margaretha', 'Dor.': 'Dorothea', 'Jgfr.': 'Jungfrau', 'Jggs.': 'Junggeselle',
   'Gde.': 'Gemeinde', 'Kr.': 'Kreis', 'Amtsg.': 'Amtsgericht', 'Bürgerm.': 'Bürgermeister', 'Taglöhn.': 'Tagelöhner', 'Bauersm.': 'Bauersmann',
-  'ehel.': 'ehelich', 'unehel.': 'unehelich', 'S.': 'Sohn', 'T.': 'Tochter', 'Tr.': 'Trauung', 'Pat.': 'Pate', 'Gev.': 'Gevatter (Pate)', 'weil.': 'weiland (verstorben)', '†': 'gestorben', '*': 'geboren', '⚭': 'verheiratet',
+  'ehel.': 'ehelich', 'unehel.': 'unehelich', 'S.': 'Sohn', 'T.': 'Tochter', 'Tr.': 'Trauung', 'Pat.': 'Pate', 'Gev.': 'Gevatter (Pate)',
+  // Kirchenbuch-Latein
+  'bapt.': 'getauft (baptizatus/-a)', 'nat.': 'geboren (natus/-a)', 'ob.': 'gestorben (obiit)', 'sepult.': 'begraben (sepultus/-a)',
+  'fil.': 'Sohn (filius)', 'leg.': 'ehelich (legitimus)', 'illeg.': 'unehelich (illegitimus)', 'vid.': 'verwitwet (viduus/vidua)',
+  'test.': 'Zeuge/Pate (testis)', 'patr.': 'Pate (patrinus)', 'conj.': 'Eheleute (coniuges)', 'pp.': 'und so weiter', 'weil.': 'weiland (verstorben)', '†': 'gestorben', '*': 'geboren', '⚭': 'verheiratet',
 };
 
 // Monats- und Datumsangaben
