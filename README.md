@@ -103,6 +103,13 @@ Ehrlich: Bei Seiten mit schrägen, eng verschachtelten Zeilen (Bozen 16. Jh.) is
 Lerneffekt im Browser (gemessen mit `tests/adapt.mjs`): bei einer Handschrift, die das Netz nicht kannte, senkten 10 korrigierte
 Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei bereits gut bekannten Schriften ist der Effekt klein.
 
+## Ideen für die Weiterentwicklung
+
+* **Mehr echte Daten:** Der [Bullinger-Datensatz](https://github.com/pstroe/bullinger-htr) (≈ 165.000 Zeilen, 16. Jh., CC BY-SA 4.0) würde frühe Handschriften deutlich verbessern – mehrere GB, daher noch nicht eingebaut.
+  Der Basler Datensatz „StABS Ratsbücher“ ist nur nicht-kommerziell lizenziert (CC BY-NC-SA) und wurde bewusst nicht verwendet.
+* **Größeres Netz** (z. B. TrOCR-ähnlich) als optionaler Download – heute zu groß für den Browser.
+* **Zeilenfindung** für schräge, eng verschachtelte Seiten (Begradigung ist vorbereitet: `SEG.straighten` in `js/preprocess.js`).
+
 ## Ehrliche Grenzen
 
 Echte Kurrent-Handschriften sind sehr individuell. Das Grundmodell liefert einen Startpunkt; **je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente**. Für sehr schwierige Stellen kann zusätzlich Claude Vision genutzt werden.
