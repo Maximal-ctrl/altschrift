@@ -156,3 +156,4 @@ dialog input[type=password], dialog select { width: 100%; }
   .drop { padding: 1rem .6rem; }
   .big.kurrent { font-size: 3rem; }
 }
+.line.noise { opacity: .45; }

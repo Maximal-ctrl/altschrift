@@ -431,7 +431,8 @@ function renderLine(l) {
   const i = state.lines.indexOf(l);
   if (i < 0) return;
   const el = l.el || document.createElement('div');
-  el.className = 'line' + (l.learned ? ' learned' : '') + (l.selected ? ' sel' : '');
+  el.className = 'line' + (l.learned ? ' learned' : '') + (l.selected ? ' sel' : '') + (isNoise(l) ? ' noise' : '');
+  if (isNoise(l)) el.title = 'Vermutlich keine Schrift (Linie, Rand, Fleck) – wird nicht in die Abschrift übernommen. Text eintragen, um sie doch zu übernehmen.';
   const r = l.result;
   el.innerHTML = '';
   if (l.image) { const img = new Image(); img.src = l.image; img.alt = `Zeile ${i + 1}`; img.onclick = () => selectLine(l); el.appendChild(img); }
@@ -508,8 +509,14 @@ async function afterLearn(l) {
 }
 
 // ---------------- Ausgabe ----------------
+// Störzeile: keine Buchstaben/Ziffern (Linien, Ränder, Flecken), sofern nicht vom Menschen bestätigt
+function isNoise(l) {
+  if (l.input != null || l.learned) return false;
+  const t = l.result?.text ?? '';
+  return !/[A-Za-zÄÖÜäöüß0-9]/.test(t) || (/^[^A-Za-zÄÖÜäöüß]*$/.test(t) && (l.result?.conf ?? 1) < 0.5);
+}
 function fillOutput() {
-  $('#txtDiplo').value = state.lines.map(l => l.input ?? l.result?.text ?? '').join('\n');
+  $('#txtDiplo').value = state.lines.filter(l => !isNoise(l)).map(l => l.input ?? l.result?.text ?? '').join('\n');
   if (!$('#out-modern').hidden) updateModern();
 }
 function updateModern() {
