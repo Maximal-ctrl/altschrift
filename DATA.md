@@ -16,6 +16,7 @@ Die Rohdaten sind nicht im Repository enthalten; `training/prepare_real.py` bere
 ## Schriften (für synthetische Daten und die Darstellung)
 
 * **Ottilie** (Kurrent) – Peter Wiegel, SIL Open Font License 1.1 (`fonts/OFL-Ottilie.txt`)
+* **Greifswalder Deutsche Schrift** (Deutsche Schreibschrift) – Peter Wiegel, SIL OFL 1.1 / GPL mit Font-Ausnahme (`fonts/OFL-GreifswalderDeutscheSchrift.txt`)
 * **UnifrakturMaguntia**, **UnifrakturCook** – j. 'mach' wust / Peter Wiegel, SIL OFL 1.1
 * **Grenze Gotisch** – Omnibus-Type, SIL OFL 1.1
 * **Pirata One** – Rodrigo Fuenzalida, Nicolas Massi, SIL OFL 1.1

@@ -89,6 +89,6 @@ Abkürzungen aus Kirchenbüchern und Militärakten sowie alte Monatsnamen (7bris
 </ul>
 
 <h3>Lizenzen</h3>
-<p>Schriften: Ottilie (Kurrent, Peter Wiegel), UnifrakturMaguntia, UnifrakturCook, Grenze Gotisch, Pirata One – alle SIL Open Font License.
+<p>Schriften: Ottilie und Greifswalder Deutsche Schrift (Kurrent, Peter Wiegel), UnifrakturMaguntia, UnifrakturCook, Grenze Gotisch, Pirata One – alle SIL Open Font License.
 Textkorpus: gemeinfreie Werke von Project Gutenberg. Echte Trainingszeilen: READ/ICFHR 2016 (Bozen) und Swiss Federal Council Minutes (CC BY 4.0), mkn-kurrent-gt (CC BY-SA 4.0, Bilder SLUB Dresden). Tesseract: Apache 2.0. ONNX Runtime: MIT.</p>
 `;

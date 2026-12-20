@@ -27,7 +27,8 @@ CHARSET = (
 
 FONTS = [
     # (Datei, Stil, Gewicht beim Ziehen)
-    ("Ottilie-Kurrent.ttf", "kurrent", 0.62),
+    ("Ottilie-Kurrent.ttf", "kurrent", 0.44),
+    ("GreifswalderDeutscheSchrift.ttf", "kurrent", 0.18),
     ("UnifrakturMaguntia.ttf", "fraktur", 0.14),
     ("UnifrakturCook.ttf", "fraktur", 0.10),
     ("GrenzeGotisch.ttf", "fraktur", 0.07),
