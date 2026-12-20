@@ -48,7 +48,12 @@ const ABBR = {
   'Hr.': 'Herr', 'Hrn.': 'Herrn', 'Fr.': 'Frau', 'Frl.': 'Fräulein', 'Sr.': 'Seiner', 'Ew.': 'Euer', 'Hochwohlgeb.': 'Hochwohlgeboren',
   'Thlr.': 'Taler', 'Rthlr.': 'Reichstaler', 'fl.': 'Gulden', 'kr.': 'Kreuzer', 'Xr.': 'Kreuzer', 'Sgr.': 'Silbergroschen', 'Pf.': 'Pfennig', 'Mk.': 'Mark',
   'd. J.': 'dieses Jahres', 'd. M.': 'dieses Monats', 'v. J.': 'vorigen Jahres', 'u.': 'und', 'resp.': 'beziehungsweise', 'sc.': 'nämlich',
-  'p. p.': 'und so weiter (perge perge)', 'etc.': 'und so weiter', 'sel.': 'selig (verstorben)', 'weil.': 'weiland (verstorben)', '†': 'gestorben', '*': 'geboren', '⚭': 'verheiratet',
+  'p. p.': 'und so weiter (perge perge)', 'etc.': 'und so weiter', 'sel.': 'selig (verstorben)',
+  'Br.': 'Bruder', 'Schw.': 'Schwester', 'Ao.': 'im Jahr (anno)', 'a. c.': 'dieses Jahres (anni currentis)', 'dto.': 'desgleichen (dito)', 'do.': 'desgleichen (dito)',
+  'St.': 'Sankt', 'Joh.': 'Johann', 'Gottl.': 'Gottlieb', 'Chr.': 'Christian/Christoph', 'Friedr.': 'Friedrich', 'Wilh.': 'Wilhelm', 'Heinr.': 'Heinrich',
+  'Mar.': 'Maria', 'Cath.': 'Catharina', 'Elis.': 'Elisabeth', 'Marg.': 'Margaretha', 'Dor.': 'Dorothea', 'Jgfr.': 'Jungfrau', 'Jggs.': 'Junggeselle',
+  'Gde.': 'Gemeinde', 'Kr.': 'Kreis', 'Amtsg.': 'Amtsgericht', 'Bürgerm.': 'Bürgermeister', 'Taglöhn.': 'Tagelöhner', 'Bauersm.': 'Bauersmann',
+  'ehel.': 'ehelich', 'unehel.': 'unehelich', 'S.': 'Sohn', 'T.': 'Tochter', 'Tr.': 'Trauung', 'Pat.': 'Pate', 'Gev.': 'Gevatter (Pate)', 'weil.': 'weiland (verstorben)', '†': 'gestorben', '*': 'geboren', '⚭': 'verheiratet',
 };
 
 // Monats- und Datumsangaben

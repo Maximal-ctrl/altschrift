@@ -114,6 +114,7 @@ export function decodeFeats(feats, T, { lexicon, confusion, useLexicon = true } 
 
 // Wörterbuchgestützte Nachbesserung: unsichere Wörter durch Wörterbuchkandidaten ersetzen,
 // wenn das Netz den Kandidaten (fast) genauso gut "sieht" (CTC-Wahrscheinlichkeit).
+const OOV_PENALTY = -3.5;
 function lexiconDecode(text, logp, T, lexicon, confusion) {
   const words = text.split(' ');
   const base = ctcScore(logp, T, model.C, encodeLabel(text));
@@ -125,15 +126,17 @@ function lexiconDecode(text, logp, T, lexicon, confusion) {
     const [, pre, w, post] = m;
     if (w.length < 3 || lexicon.has(w) || lexicon.has(w.toLowerCase())) continue;
     const cands = candidates(w, lexicon, confusion);
-    let best = null, bestScore = cur;
+    // Unbekanntes Wort: Strafe, damit ein gut passendes Wörterbuch-Wort gewinnen kann
+    let best = null, bestScore = cur + OOV_PENALTY;
     for (const c of cands) {
       const trial = [...words]; trial[i] = pre + c.word + post;
       const s = ctcScore(logp, T, model.C, encodeLabel(trial.join(' '))) + Math.log(c.prior);
-      if (s > bestScore + 0.5) { bestScore = s; best = c.word; }
+      if (s > bestScore) { bestScore = s; best = c.word; }
     }
     if (best) {
-      changes.push({ from: w, to: best, gain: bestScore - cur });
-      words[i] = pre + best + post; cur = bestScore;
+      const sNew = bestScore - Math.log(cands.find(c => c.word === best).prior);
+      changes.push({ from: w, to: best, gain: bestScore - cur - OOV_PENALTY });
+      words[i] = pre + best + post; cur = sNew;
     }
   }
   return { text: words.join(' '), changes };
@@ -148,7 +151,7 @@ function candidates(w, lexicon, confusion) {
     if (word[0].toLowerCase() !== w[0].toLowerCase() && lw > 4 && levBounded(word.slice(1), w.slice(1), 1) > 1) continue;
     const d = levBounded(word, w, 2);
     if (d > 2 || d === 0) continue;
-    let prior = Math.min(1, 0.02 * Math.log(1 + freq)) * (d === 1 ? 1 : 0.15);
+    let prior = Math.min(1, 0.12 * Math.log(1 + freq)) * (d === 1 ? 1 : 0.12);
     if (confusion) prior *= confusionBoost(w, word, confusion);
     out.push({ word, prior: Math.max(prior, 1e-4) });
   }
