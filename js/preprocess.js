@@ -351,6 +351,9 @@ export function components(mask, w, h) {
   return { lab, stats };
 }
 
+// Stellschrauben der Zeilenfindung (per tests/seg.mjs abgestimmt)
+export const SEG = { mhf: 1.0, rx: 2.5, ry: 0.5, thr: 0.22, tolY: 0.45, gapX: 2.0 };
+
 export function segmentPage(gray, mask0, sens = 0.2, log) {
   const { w, h } = gray;
   const bgr = removeBackground(gray, mask0);
@@ -436,18 +439,19 @@ function boxBlurV(src, w, h, r) {
 // Zeilen als "Grate" einer stark horizontal geglätteten Tintendichte verfolgen.
 // Robust gegen Schräglage, gewellte Zeilen, Randnotizen und Schleifen, die in Nachbarzeilen ragen.
 export function ridgeLines(m, w, h, mh) {
+  const mhS = mh * SEG.mhf / 0.55;  // Glättungs-Skala (größer als die Buchstabenhöhe: verbindet Ober-/Unterlängen)
   const d = Math.max(1, Math.round(mh / 6));
   const W = Math.ceil(w / d), Hh = Math.ceil(h / d);
   let D = new Float32Array(W * Hh);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) D[((y / d) | 0) * W + ((x / d) | 0)] += 1 / (d * d);
-  const mhd = mh / d;
-  const rx = Math.max(2, Math.round(mhd * 1.5)), ry = Math.max(1, Math.round(mhd * 0.25));
+  const mhd = mh / d, mhsd = mhS / d;
+  const rx = Math.max(2, Math.round(mhsd * SEG.rx)), ry = Math.max(1, Math.round(mhsd * SEG.ry));
   for (let k = 0; k < 2; k++) { D = boxBlurH(D, W, Hh, rx); D = boxBlurV(D, W, Hh, ry); }
   const vals = Array.from(D).filter(v => v > 0).sort((a, b) => a - b);
-  const thr = (vals[Math.floor(vals.length * 0.9)] || 0.1) * 0.22;
+  const thr = (vals[Math.floor(vals.length * 0.9)] || 0.1) * SEG.thr;
   const ridges = [];
   let active = [];
-  const tolY = Math.max(1.5, mhd * 0.45), gapX = Math.max(3, Math.round(mhd * 2.0));
+  const tolY = Math.max(1.5, mhd * SEG.tolY), gapX = Math.max(3, Math.round(mhd * SEG.gapX));
   for (let x = 0; x < W; x++) {
     const maxima = [];
     for (let y = 1; y < Hh - 1; y++) {
@@ -468,15 +472,42 @@ export function ridgeLines(m, w, h, mh) {
   // Linien-Infos in Originalkoordinaten
   let L = good.map(rg => {
     const xs = rg.pts.map(p => p[0]), ys = rg.pts.map(p => p[1]).sort((a, b) => a - b);
-    return { x0: xs[0] * d, x1: (xs[xs.length - 1] + 1) * d, yMed: ys[ys.length >> 1] * d, yMin: ys[0] * d, yMax: ys[ys.length - 1] * d, n: rg.pts.length };
+    const k = Math.min(rg.pts.length, Math.max(2, Math.round(mhd * 2)));
+    const ya = rg.pts.slice(0, k).reduce((a, p) => a + p[1], 0) / k, yb = rg.pts.slice(-k).reduce((a, p) => a + p[1], 0) / k;
+    return { x0: xs[0] * d, x1: (xs[xs.length - 1] + 1) * d, yMed: ys[ys.length >> 1] * d, yMin: ys[0] * d, yMax: ys[ys.length - 1] * d, n: rg.pts.length, ya: ya * d, yb: yb * d };
   });
   // Doppelte (übereinanderliegende, sehr nahe) Grate zusammenfassen
   L.sort((a, b) => b.n - a.n);
   const kept = [];
   for (const l of L) {
     const dup = kept.find(k => Math.abs(k.yMed - l.yMed) < mh * 0.6 && Math.min(k.x1, l.x1) - Math.max(k.x0, l.x0) > -mh);
-    if (dup) { dup.x0 = Math.min(dup.x0, l.x0); dup.x1 = Math.max(dup.x1, l.x1); dup.yMin = Math.min(dup.yMin, l.yMin); dup.yMax = Math.max(dup.yMax, l.yMax); }
+    if (dup) { if (l.x0 < dup.x0) { dup.x0 = l.x0; dup.ya = l.ya; } if (l.x1 > dup.x1) { dup.x1 = l.x1; dup.yb = l.yb; } dup.yMin = Math.min(dup.yMin, l.yMin); dup.yMax = Math.max(dup.yMax, l.yMax); dup.n += l.n; }
     else kept.push({ ...l });
+  }
+  // Bruchstücke derselben (evtl. schrägen) Zeile verketten: Ende von A passt in Höhe zum Anfang von B
+  const sp0 = (() => {
+    const g = [];
+    for (const l of kept) {
+      let b = Infinity;
+      for (const o of kept) { if (o === l || Math.min(o.x1, l.x1) - Math.max(o.x0, l.x0) < mh) continue; const dy = o.yMed - l.yMed; if (dy > mh * 0.6 && dy < b) b = dy; }
+      if (isFinite(b)) g.push(b);
+    }
+    g.sort((a, b) => a - b);
+    return g.length ? g[g.length >> 1] : mh * 2.5;
+  })();
+  for (let changed = true; changed;) {
+    changed = false;
+    kept.sort((a, b) => a.x0 - b.x0);
+    outer: for (const a of kept) for (const b of kept) {
+      if (a === b) continue;
+      const gap = b.x0 - a.x1;
+      if (gap < -mh * 2 || gap > Math.max(mh * 6, sp0 * 2.5) || b.x1 <= a.x1) continue;
+      if (Math.abs(a.yb - b.ya) > sp0 * 0.33) continue;
+      // keine andere Zeile dazwischen, die näher passt
+      a.x1 = b.x1; a.yb = b.yb; a.yMin = Math.min(a.yMin, b.yMin); a.yMax = Math.max(a.yMax, b.yMax);
+      a.yMed = (a.yMed * a.n + b.yMed * b.n) / (a.n + b.n); a.n += b.n;
+      kept.splice(kept.indexOf(b), 1); changed = true; break outer;
+    }
   }
   // Zeilenabstand: Abstand zum nächsten überlappenden Grat darüber/darunter
   const gaps = [];
