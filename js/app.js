@@ -131,6 +131,7 @@ function bindUI() {
   };
   $('#resetHeadBtn').onclick = async () => { if (confirm('Netz auf den Werkszustand zurücksetzen? (Beispiele bleiben erhalten)')) { await L.resetHead(); log('Netz auf Werkszustand zurückgesetzt.', 'warn'); renderMemory(); } };
   $('#exportBtn').onclick = () => download(`altschrift-ki-lernspeicher-${new Date().toISOString().slice(0, 10)}.json`, L.exportJSON(), 'application/json');
+  $('#gtInput').onchange = async e => { await importGT([...e.target.files]); e.target.value = ''; };
   $('#importInput').onchange = async e => { const f = e.target.files[0]; if (!f) return; await L.importJSON(await f.text(), log); renderMemory(); toast('Importiert – starte „Nachtrainieren“, um das Netz anzupassen.'); };
   $('#wipeBtn').onclick = async () => { if (confirm('Wirklich ALLES Gelernte löschen?')) { await L.wipe(); renderMemory(); log('Lernspeicher gelöscht.', 'warn'); } };
   $('#saveWordsBtn').onclick = async () => { await L.setUserWords($('#userWords').value.split('\n').map(s => s.trim()).filter(Boolean)); toast('Wörterbuch übernommen'); renderMemory(); };
@@ -680,6 +681,45 @@ async function demoFraktur() {
 }
 
 // ---------------- Helfer ----------------
+// Vorhandene Transkriptionen (Bild + PAGE-XML, z. B. aus Transkribus/eScriptorium) als Lernstoff übernehmen
+async function importGT(files) {
+  if (!HTR.model.ready) return toast('Netz noch nicht geladen.');
+  const base = f => f.name.replace(/\.[^.]+$/, '').toLowerCase();
+  const xmls = files.filter(f => /\.xml$/i.test(f.name)), imgs = files.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|tiff?|webp|bmp)$/i.test(f.name));
+  if (!xmls.length || !imgs.length) return toast('Bitte Bild(er) und passende PAGE-XML-Datei(en) zusammen auswählen.');
+  let n = 0;
+  status('lernt …', 'busy');
+  for (const xf of xmls) {
+    const img = imgs.length === 1 && xmls.length === 1 ? imgs[0] : imgs.find(i => base(i) === base(xf));
+    if (!img) { log(`Kein Bild zu ${xf.name} gefunden (gleicher Dateiname nötig).`, 'warn'); continue; }
+    const doc = new DOMParser().parseFromString(await xf.text(), 'application/xml');
+    const page = doc.getElementsByTagNameNS('*', 'Page')[0];
+    if (!page) { log(`${xf.name}: kein PAGE-XML.`, 'warn'); continue; }
+    const canvas = P.imageToCanvas(await P.loadImage(img));
+    const sc = canvas.width / (+page.getAttribute('imageWidth') || canvas.width);
+    const tls = [...doc.getElementsByTagNameNS('*', 'TextLine')];
+    log(`Übernehme ${tls.length} Zeilen aus ${xf.name} …`, 'step');
+    for (const tl of tls) {
+      const co = [...tl.children].find(c => c.localName === 'Coords');
+      const te = [...tl.children].filter(c => c.localName === 'TextEquiv').pop();
+      const text = te ? [...te.getElementsByTagNameNS('*', 'Unicode')][0]?.textContent?.replace(/ſ/g, 's').trim() : '';
+      if (!co || !text) continue;
+      const pts = co.getAttribute('points').trim().split(/\s+/).map(p => p.split(',').map(Number));
+      const xs = pts.map(p => p[0] * sc), ys = pts.map(p => p[1] * sc);
+      const box = { x: Math.max(0, Math.round(Math.min(...xs))), y: Math.max(0, Math.round(Math.min(...ys))) };
+      box.w = Math.min(canvas.width - box.x, Math.round(Math.max(...xs)) - box.x); box.h = Math.min(canvas.height - box.y, Math.round(Math.max(...ys)) - box.y);
+      if (box.w < 10 || box.h < 6) continue;
+      const r = await HTR.recognize(P.lineTensor(canvas, box, HTR.model.H), { useLexicon: false });
+      await L.addCorrection({ image: P.cropDataURL(canvas, box, 96), text, predicted: r.text, engine: 'import', feats: r.feats, T: r.T });
+      n++;
+    }
+  }
+  log(`${n} Zeilen als Lernstoff übernommen – gründliches Training läuft …`, 'learn');
+  if (n) await L.train({ steps: Math.max(100, Math.min(400, L.memory.examples.length * 8)), lr: opt.lr, log });
+  await rereadOpenLines();
+  renderMemory(); readyStatus(); fillOutput();
+}
+
 // PAGE-XML 2019 (Standard für Transkribus, eScriptorium, OCR-D) – Koordinaten im angezeigten Bild
 function pageXML() {
   const now = new Date().toISOString();

@@ -16,6 +16,7 @@ Läuft komplett im Browser (auch als installierbare App/PWA), deine Dokumente bl
 | ☁ **Claude Vision** | Optional: Claude liest schwierige Seiten mit deinem gelernten Wissen als Kontext; Hybrid-Modus prüft nur unsichere Zeilen. |
 | 🔤 **Schrifttafel & Lese-Training** | Alphabet in Kurrent und Fraktur mit Hinweisen zu typischen Verwechslungen, Quiz zum Selbstlernen. |
 | 📄 **PDF & mehrere Seiten** | PDF-Scans (z. B. Archiv-Downloads) öffnen, Seiten blättern, „Alle Seiten lesen“, Gesamtabschrift mit Seitenangaben. |
+| 📚 **Transkribierte Seiten lernen** | Bild + PAGE-XML (z. B. aus Transkribus) im Lernspeicher importieren – die KI trainiert sich gezielt auf diese Handschrift. |
 | 🗂 **PAGE-XML-Export** | Zeilen mit Koordinaten und Text im Standardformat – weiterverwendbar in Transkribus, eScriptorium, OCR-D. |
 | ✂ **Ausschnitt** | Nur den Textbereich lesen (Ränder, Stempel, Fotos weglassen). |
 | 📦 **Wissen teilen** | Lernspeicher exportieren/importieren; mit `training/train.py --corrections` fließt er ins Grundmodell ein. |
