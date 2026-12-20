@@ -56,7 +56,7 @@ const ABBR = {
   'ehel.': 'ehelich', 'unehel.': 'unehelich', 'S.': 'Sohn', 'T.': 'Tochter', 'Tr.': 'Trauung', 'Pat.': 'Pate', 'Gev.': 'Gevatter (Pate)',
   // Kirchenbuch-Latein
   'bapt.': 'getauft (baptizatus/-a)', 'nat.': 'geboren (natus/-a)', 'ob.': 'gestorben (obiit)', 'sepult.': 'begraben (sepultus/-a)',
-  'fil.': 'Sohn (filius)', 'leg.': 'ehelich (legitimus)', 'illeg.': 'unehelich (illegitimus)', 'vid.': 'verwitwet (viduus/vidua)',
+  'fil.': 'Sohn/Tochter (filius/filia)', 'leg.': 'ehelich (legitimus)', 'illeg.': 'unehelich (illegitimus)', 'vid.': 'verwitwet (viduus/vidua)',
   'test.': 'Zeuge/Pate (testis)', 'patr.': 'Pate (patrinus)', 'conj.': 'Eheleute (coniuges)', 'pp.': 'und so weiter', 'weil.': 'weiland (verstorben)', '†': 'gestorben', '*': 'geboren', '⚭': 'verheiratet',
 };
 
