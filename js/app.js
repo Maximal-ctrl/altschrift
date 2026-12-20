@@ -365,10 +365,20 @@ async function prepare() {
   await tick();
   step('Schritt 4: Zeilen finden (Projektionsprofil) …');
   const keepManual = state.lines.filter(l => l.manual);
+  P.SEG.ry = $('#optTight').checked ? 0.35 : 0.5;  // gemessen: Bozen 1470–1805 42 % → 32 % Fehler, Herrnhut besser mit 0.5
   const seg = P.segmentPage(gray, mask, parseFloat($('#optSens').value), log);
   const { lines, lineHeight } = seg;
   state.mask = seg.mask;
   log(`${lines.length} Zeilen gefunden, typischer Zeilenabstand ${lineHeight} px.`);
+  if (!$('#optTight').checked) {
+    let ov = 0;
+    for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) {
+      const a = lines[i], b = lines[j];
+      const vy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y), vx = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      if (vy > 0.4 * Math.min(a.h, b.h) && vx > 0.3 * Math.min(a.w, b.w)) ov++;
+    }
+    if (ov >= Math.max(3, lines.length * 0.3)) log('Tipp: Die Zeilen stehen eng oder laufen schräg. Unter „Bildvorbereitung“ → „Zeilen eng/schräg“ einschalten und neu erkennen.', 'warn');
+  }
   state.lines = [...lines.map(box => ({ box })), ...keepManual].sort((a, b) => a.box.y - b.box.y);
   drawPage(); renderLines();
 }

@@ -35,6 +35,8 @@ const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1300, height: 900 } });
 await p.goto('http://localhost:8765/');
 await p.waitForFunction(() => document.querySelector('#log')?.textContent.includes('Bereit.'), null, { timeout: 60000 });
+if (process.env.TIGHT) await p.evaluate(() => { document.querySelector('#optTight').checked = true; });
+if (process.env.SEG) await p.evaluate(async o => { const P = await import('/js/preprocess.js'); Object.assign(P.SEG, o); }, JSON.parse(process.env.SEG));
 let E = 0, N = 0;
 for (const f of pages) {
   const truth = norm(gtText(fs.readFileSync(dir + f.replace('.jpg', '.xml'), 'utf8')).join(' '));
@@ -46,6 +48,8 @@ for (const f of pages) {
   const hyp = norm(await p.evaluate(() => document.querySelector('#txtDiplo').value || ''));
   const e = lev(hyp, truth);
   E += e; N += truth.length;
+  const conf = await p.evaluate(() => [...document.querySelectorAll('#log li')].map(l => l.textContent).filter(t => t.includes('Durchschnittliche Sicherheit')).pop());
+  console.log(conf);
   console.log(`${f.padEnd(14)} Zeichenfehler ${(100 * e / truth.length).toFixed(1)} %  (${truth.length} Zeichen)`);
   if (process.env.SHOW) console.log('  KI:  ' + hyp.slice(0, 300) + '\n  Echt: ' + truth.slice(0, 300));
 }

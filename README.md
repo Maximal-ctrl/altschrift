@@ -98,7 +98,7 @@ Zeichenfehlerrate (CER) – je kleiner, desto besser:
 | Beispielbrief Kurrent / Fraktur-Beispiel (Tesseract) | 0 % / ≈ 0 % |
 
 Ehrlich: Bei Seiten mit schrägen, eng verschachtelten Zeilen (Bozen 16. Jh.) ist die **Zeilenfindung** der Engpass
-(ganze Seite ≈ 40 % Fehler, obwohl einzelne Zeilen nur ≈ 17 % haben). Dann hilft „▭ Zeile markieren“ oder „✂ Ausschnitt“.
+(ganze Seite ≈ 40 % Fehler, obwohl einzelne Zeilen nur ≈ 17 % haben). Mit der Option „Zeilen eng/schräg“ (Bildvorbereitung) sinkt das auf ≈ 24–32 %; die App schlägt sie automatisch vor. Sonst helfen „▭ Zeile markieren“ oder „✂ Ausschnitt“.
 
 Lerneffekt im Browser (gemessen mit `tests/adapt.mjs`): bei einer Handschrift, die das Netz nicht kannte, senkten 10 korrigierte
 Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei bereits gut bekannten Schriften ist der Effekt klein.
