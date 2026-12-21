@@ -20,6 +20,8 @@ export const ABOUT_HTML = `
   es liefert pro Bildspalte Wahrscheinlichkeiten, daraus entstehen Text, Alternativen und eine Sicherheit pro Buchstabe.</li>
   <li>Trainiert auf hunderttausenden <b>synthetischen Zeilen</b> (Kurrent- und Frakturschriften mit Verzerrungen, Papier, Flecken,
   Tintenstärke, Neigung) aus deutschen Texten des 18.–20. Jahrhunderts, Briefen und Kirchenbuch-Formulierungen.</li>
+  <li><b>Zeichen-Sprachmodell</b> (6-Gramm aus historischen Transkriptionen): die Strahlsuche bevorzugt Lesarten, die wie
+  echtes (altes) Deutsch aussehen – so wie ein Mensch im Zusammenhang liest. Senkt die Fehler auf echten Zeilen um rund ein Viertel.</li>
   <li><b>Wörterbuch-gestützte Dekodierung</b>: unsichere Wörter werden gegen einen Wortschatz geprüft – aber nur ersetzt,
   wenn das Netz das Wörterbuchwort im Bild (fast) genauso gut „sieht“.</li>
   <li><b>Automatische Schriftart-Erkennung</b>: ein zusätzlicher Klassifikator unterscheidet Handschrift von Frakturdruck
@@ -58,9 +60,9 @@ Abkürzungen aus Kirchenbüchern und Militärakten sowie alte Monatsnamen (7bris
 <h3>Ehrliche Grenzen</h3>
 <ul>
   <li><b>Gemessene Zeichenfehler</b> des Grundmodells auf zurückgehaltenen echten Zeilen: Herrnhuter Kurrent 1765–1806 ≈ 4 %,
-  Schweizer Bundesratsprotokolle 1848–1903 ≈ 15 %, Bozener Ratsprotokolle 1470–1805 ≈ 16 %; ganze Testseiten inkl. Zeilenfindung ≈ 17 %.</li>
-  <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 30.000 echten Kurrent-Zeilen (Bozener Ratsprotokolle 1470–1805, Herrnhuter Gemein-Nachrichten 1765–1806,
-  Schweizer Bundesratsprotokolle 1848–1903) trainiert. Echte Kurrent-Handschriften sind aber sehr
+  Schweizer Bundesratsprotokolle 1848–1903 ≈ 15 %, Bozener Ratsprotokolle 1470–1805 ≈ 16 %; ganze Testseiten inkl. Zeilenfindung ≈ 15 % (mit Sprachmodell).</li>
+  <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 39.000 echten Kurrent-Zeilen (Bozener Ratsprotokolle 1470–1805, Dresdner Hofdiarium 1653–73, Herrnhuter Gemein-Nachrichten 1765–1806,
+  Tübinger Senatsprotokolle 1799–1847, Schweizer Bundesratsprotokolle 1848–1903) trainiert. Echte Kurrent-Handschriften sind aber sehr
   individuell – <b>je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente</b>.</li>
   <li>Stark beschädigte oder sehr enge Schriften: Zeilen ggf. manuell markieren.</li>
   <li>Lateinische Passagen, Zahlen in Tabellen und Unterschriften sind schwierig.</li>
