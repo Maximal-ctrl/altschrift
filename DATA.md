@@ -7,6 +7,7 @@
 | **Minutes of the Swiss Federal Council (1848–1903)** – Tobias Hodel et al., [doi:10.5281/zenodo.4746342](https://doi.org/10.5281/zenodo.4746342) | ca. 2.700 handschriftliche Kurrent-Zeilen aus den Protokollen des Schweizer Bundesrats | CC BY 4.0 |
 | **READ / ICFHR 2016 HTR Competition – Ratsprotokolle Bozen** – Sánchez, Romero, Toselli, Vidal, [doi:10.5281/zenodo.1297399](https://doi.org/10.5281/zenodo.1297399) | ca. 9.300 Zeilen früher Kurrent (1470–1805) | CC BY 4.0 |
 | **mkn-kurrent-gt** – Gemein-Nachrichten der Herrnhuter Brüdergemeine, [github.com/bertsky/mkn-kurrent-gt](https://github.com/bertsky/mkn-kurrent-gt); Bilder: [SLUB Dresden](https://digital.slub-dresden.de) | ca. 19.400 Zeilen Kurrent (1765–1806) | Bilder: Public Domain Mark 1.0; Transkriptionen: CC BY-SA 4.0 |
+| **Protokolle des Akademischen Senats Tübingen (1799–1847)** – Universitätsbibliothek/Universitätsarchiv Tübingen, [github.com/ubtue/Ground-Truth](https://github.com/ubtue/Ground-Truth/tree/main/Senatsprotokolle); Bilder: [OpenDigi](https://opendigi.ub.uni-tuebingen.de/digitue) | ca. 7.250 Zeilen Kurrent verschiedener Schreiber (`training/real/senat.npz`) | CC0 1.0 |
 | **Project Gutenberg** (Goethe, Schiller, Kant, Fontane, Mann, Kafka, Hesse, Dehio u. a.) | Texte für synthetische Zeilen und den Wortschatz | gemeinfrei |
 | Eigene Brief-/Kirchenbuch-Formulierungen (`training/corpus/extra_briefe_kirchenbuch.txt`) | typische Wendungen in Briefen und Registern | MIT |
 
