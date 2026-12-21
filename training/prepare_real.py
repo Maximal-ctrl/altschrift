@@ -96,8 +96,31 @@ def ns(tag):
     return tag.split("}")[-1]
 
 
+def parse_alto(root):
+    """ALTO-XML (z. B. eScriptorium-Export): Zeilenpolygon aus Shape/Polygon, sonst Rechteck; Text aus String/@CONTENT."""
+    fn = next((e.text for e in root.iter() if ns(e.tag) == "fileName"), None)
+    lines = []
+    for tl in root.iter():
+        if ns(tl.tag) != "TextLine":
+            continue
+        poly = next((e for e in tl.iter() if ns(e.tag) == "Polygon" and e.get("POINTS")), None)
+        if poly is not None and tl.find("*") is not None and ns(next(iter(tl)).tag) == "Shape":
+            v = list(map(float, poly.get("POINTS").replace(",", " ").split()))
+            pts = [(int(v[i]), int(v[i + 1])) for i in range(0, len(v) - 1, 2)]
+        else:
+            x, y, w, h = (int(float(tl.get(k, 0))) for k in ("HPOS", "VPOS", "WIDTH", "HEIGHT"))
+            pts = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+        words = [e.get("CONTENT", "") for e in tl if ns(e.tag) == "String"]
+        text = " ".join(w for w in words if w)
+        if len(pts) >= 3 and text:
+            lines.append((pts, text))
+    return fn, lines
+
+
 def parse_page(xml_path):
     root = ET.parse(xml_path).getroot()
+    if ns(root.tag).lower() == "alto":
+        return parse_alto(root)
     page = next(e for e in root.iter() if ns(e.tag) == "Page")
     img_name = page.get("imageFilename")
     lines = []
