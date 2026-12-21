@@ -1,5 +1,6 @@
 // Lokales neuronales Netz (CRNN) für Kurrent/Sütterlin/Fraktur – läuft komplett im Browser.
 import { logSoftmax, greedy, beamSearch, ctcScore } from './ctc.js';
+import { loadCharLM } from './charlm.js';
 
 const ORT_BASE = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
 
@@ -9,6 +10,8 @@ export const model = {
   W0: null, b0: null,     // Werkszustand des Ausgabekopfs
   W: null, b: null,       // aktuell gelernter Kopf
   styleW: null, styleB: 0,
+  lm: null,               // Zeichen-Sprachmodell (optional)
+  useLM: true,
 };
 
 const f32 = b64 => {
@@ -46,6 +49,13 @@ export async function loadModel(log) {
 }
 
 export function setHead(W, b) { model.W = W; model.b = b; }
+
+export async function loadLM(log) {
+  try {
+    model.lm = await loadCharLM();
+    if (model.lm) log?.(`Sprachmodell bereit: ${model.lm.n}-Gramme aus ${Object.keys(model.lm.ctx).length.toLocaleString('de-DE')} Kontexten.`);
+  } catch (e) { log?.('Sprachmodell nicht geladen: ' + e.message); }
+}
 
 // Bild -> Merkmalsfolge (T x D)
 export async function encode(tensor) {
@@ -101,7 +111,7 @@ export function decodeFeats(feats, T, { lexicon, confusion, useLexicon = true } 
   const logits = headLogits(feats, T);
   const logp = logSoftmax(logits, T, model.C);
   const g = greedy(logp, T, model.C, model.classes);
-  const alts = beamSearch(logp, T, model.C, model.classes, 12, 4);
+  const alts = beamSearch(logp, T, model.C, model.classes, 12, 4, model.useLM ? model.lm : null);
   let text = (alts[0]?.text ?? g.text).trim();
   const corrections = [];
   if (useLexicon && lexicon && lexicon.size) {

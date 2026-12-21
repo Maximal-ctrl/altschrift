@@ -34,33 +34,35 @@ export function greedy(logp, T, C, classes) {
   return { text: chars.map(c => c.ch).join(''), chars };
 }
 
-// Präfix-Strahlsuche: liefert n-beste Lesarten
-export function beamSearch(logp, T, C, classes, beam = 10, nbest = 4) {
-  let beams = new Map([['', { b: 0, nb: NEG, last: 0 }]]);
+// Präfix-Strahlsuche: liefert n-beste Lesarten.
+// Mit Sprachmodell (lm): jedes angehängte Zeichen erhält alpha·log P_LM(Zeichen | Vorgänger) + beta.
+export function beamSearch(logp, T, C, classes, beam = 10, nbest = 4, lm = null, alpha = 0.4, beta = 1.2) {
+  let beams = new Map([['', { b: 0, nb: NEG, last: 0, l: 0 }]]);
   for (let t = 0; t < T; t++) {
     const row = t * C;
     // nur die wahrscheinlichsten Klassen pro Frame betrachten
     const cand = [];
     for (let k = 1; k < C; k++) if (logp[row + k] > -8) cand.push(k);
     const next = new Map();
-    const add = (key, b, nb, last) => {
+    const add = (key, b, nb, last, l) => {
       const e = next.get(key);
       if (e) { e.b = lse(e.b, b); e.nb = lse(e.nb, nb); }
-      else next.set(key, { b, nb, last });
+      else next.set(key, { b, nb, last, l });
     };
     for (const [pre, s] of beams) {
       const tot = lse(s.b, s.nb);
-      add(pre, tot + logp[row], NEG, s.last); // Blank
-      if (s.last) add(pre, NEG, s.nb + logp[row + s.last], s.last); // Wiederholung
+      add(pre, tot + logp[row], NEG, s.last, s.l); // Blank
+      if (s.last) add(pre, NEG, s.nb + logp[row + s.last], s.last, s.l); // Wiederholung
       for (const k of cand) {
         const np = pre + classes[k];
-        if (k === s.last) add(np, NEG, s.b + logp[row + k], k);
-        else add(np, NEG, tot + logp[row + k], k);
+        const l = lm ? s.l + alpha * lm.logp(pre, classes[k]) + beta : 0;
+        if (k === s.last) add(np, NEG, s.b + logp[row + k], k, l);
+        else add(np, NEG, tot + logp[row + k], k, l);
       }
     }
-    beams = new Map([...next.entries()].sort((a, b) => lse(b[1].b, b[1].nb) - lse(a[1].b, a[1].nb)).slice(0, beam));
+    beams = new Map([...next.entries()].sort((a, b) => lse(b[1].b, b[1].nb) + b[1].l - lse(a[1].b, a[1].nb) - a[1].l).slice(0, beam));
   }
-  return [...beams.entries()].slice(0, nbest).map(([text, s]) => ({ text, score: lse(s.b, s.nb) }));
+  return [...beams.entries()].slice(0, nbest).map(([text, s]) => ({ text, score: lse(s.b, s.nb) + s.l, ctc: lse(s.b, s.nb) }));
 }
 
 // log P(Text | Bild) – für die Bewertung von Wörterbuch-Kandidaten
