@@ -5,6 +5,7 @@ import * as L from './learn.js';
 import * as TESS from './tess.js';
 import * as CL from './claude.js';
 import { modernize } from './modernize.js';
+import { resolve as resolveFeast } from './kalender.js';
 import { renderGrid, quiz, longS } from './alphabet.js';
 import { ABOUT_HTML } from './about.js';
 
@@ -131,6 +132,11 @@ function bindUI() {
   };
   $('#resetHeadBtn').onclick = async () => { if (confirm('Netz auf den Werkszustand zurücksetzen? (Beispiele bleiben erhalten)')) { await L.resetHead(); log('Netz auf Werkszustand zurückgesetzt.', 'warn'); renderMemory(); } };
   $('#exportBtn').onclick = () => download(`altschrift-ki-lernspeicher-${new Date().toISOString().slice(0, 10)}.json`, L.exportJSON(), 'application/json');
+  $('#kalBtn').onclick = () => {
+    const y = +$('#kalYear').value, l = $('#kalLabel').value.trim();
+    const r = l && y >= 1400 && y <= 2100 ? resolveFeast(l, y) : [];
+    $('#kalOut').textContent = r.length ? r.join(' · ') : 'Nicht erkannt – Festname und Jahr (1400–2100) eingeben, z. B. „Oculi“ und „1789“.';
+  };
   $('#gtInput').onchange = async e => { await importGT([...e.target.files]); e.target.value = ''; };
   $('#importInput').onchange = async e => { const f = e.target.files[0]; if (!f) return; await L.importJSON(await f.text(), log); renderMemory(); toast('Importiert – starte „Nachtrainieren“, um das Netz anzupassen.'); };
   $('#wipeBtn').onclick = async () => { if (confirm('Wirklich ALLES Gelernte löschen?')) { await L.wipe(); renderMemory(); log('Lernspeicher gelöscht.', 'warn'); } };

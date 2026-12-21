@@ -224,6 +224,15 @@
       <li><b>Laut lesen:</b> Alte Schreibweisen (Thal, seyn, Brodt, giebt) ergeben laut gelesen oft sofort Sinn.</li>
       <li><b>Zahlen:</b> Die 1 hat oft einen Aufstrich und ähnelt der 7, die 7 trägt manchmal einen Querstrich; die 5 kann wie ein s aussehen.</li>
     </ol>
+    <h3>📅 Festtage in Daten umrechnen</h3>
+    <p class="hint">Kirchenbücher datieren oft nach Sonntagen und Heiligentagen („Dom. Oculi 1789“, „3. p. Trin.“, „Martini“).
+      Im Reiter <i>Heutiges Deutsch</i> geschieht das automatisch – oder hier direkt:</p>
+    <div class="row">
+      <input id="kalLabel" placeholder="z. B. Oculi, Martini, 3. Sonntag nach Trinitatis" style="flex:1;min-width:12em">
+      <input id="kalYear" type="number" min="1400" max="2100" placeholder="Jahr" style="width:6em">
+      <button id="kalBtn" type="button">Umrechnen</button>
+    </div>
+    <p id="kalOut"></p>
   </div>
 </section>
 

@@ -1,6 +1,7 @@
 // Übertragung historischer Schreibweisen ins heutige Deutsch + Erklärungen.
 // Grundlage: Orthographische Konferenz 1901, typische Schreibungen des 18./19. Jh.,
 // Abkürzungen aus Kirchenbüchern und Standesamtsregistern.
+import { explainDates } from './kalender.js';
 
 // Ganze Wörter (Kleinschreibung als Schlüssel, Großschreibung wird übernommen)
 const WORDS = {
@@ -119,6 +120,7 @@ export function modernize(text, { abbr = true, dates = true, learned = {} } = {}
       if (re.test(out)) { out = out.replace(re, `$1${b}`); notes.add(`„${a}“ = ${b}`); }
     }
   }
+  if (dates) for (const n of explainDates(text)) notes.add(`📅 ${n}`);
   if (abbr) {
     for (const [a, b] of Object.entries(ABBR)) {
       const re = new RegExp(`(^|\\s)${escapeRe(a)}(?=\\s|$|,)`, 'g');
