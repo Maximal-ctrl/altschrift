@@ -1,0 +1,83 @@
+# Recherche: altdeutsche Schriften, Lesehilfen und vorhandene KI-Modelle
+
+Stand: Dezember 2026. Ergebnisse einer Internet-Recherche – und was davon in Altschrift-KI eingebaut wurde.
+
+## 1. Die Schriften
+
+| Schrift | Zeit | Kennzeichen |
+|---|---|---|
+| **Kurrent** (Deutsche Schreibschrift) | ca. 1500–1941 | spitzwinklige, stark geneigte Schreibschrift; regional und je Schreiber sehr verschieden; im 16.–17. Jh. als *Kanzleikurrent* mit vielen Schnörkeln |
+| **Sütterlin** | 1915–1941 (Schulschrift) | von Ludwig Sütterlin vereinfachte, senkrechte Form der Kurrent; runder und gleichmäßiger |
+| **Fraktur** und andere gebrochene Druckschriften (Schwabacher, Textura) | ca. 1500–1941 | Druckschrift; langes ſ, Ligaturen (ch, ck, tz, ß) |
+
+1941 verbot der „Normalschrifterlass“ die gebrochenen Schriften; seitdem wird lateinisch geschrieben.
+Darum können heute nur noch wenige Menschen Briefe, Kirchenbücher und Akten vor 1941 lesen.
+
+## 2. Wie Menschen Kurrent lesen lernen – und was die App daraus macht
+
+Tipps aus Leitfäden von Archiven und Universitäten (Staatsarchiv Bremen, Uni Bern, Uni Mainz, Wikibooks „Sütterlinschrift“):
+
+* **Buchstabieren statt raten**: bekannte Buchstaben zuerst, unsichere offen lassen und später aus anderen Stellen derselben Hand erschließen.
+  → Die App markiert unsichere Zeichen farbig und lernt aus jeder korrigierten Zeile das „Alphabet“ genau dieses Schreibers.
+* **Typische Verwechslungen**: e sieht aus wie lateinisches n, n wie u (der **u-Bogen** unterscheidet sie), r ähnelt e/n/v, ſ ähnelt h und f.
+  → Schrifttafel mit Verwechslungs-Hinweisen und Lese-Training (Reiter *Schrifttafel*).
+* **Im Zusammenhang lesen**: erst die ganze Seite überfliegen, häufige Wörter und Namen suchen.
+  → **Neu: Zeichen-Sprachmodell** (siehe 5.) – die KI liest jetzt ebenfalls „im Zusammenhang“.
+* **Datumsangaben**: Kirchenbücher datieren nach Sonntagen des Kirchenjahres und Heiligentagen
+  („Dom. Oculi 1789“, „3. p. Trin.“, „Martini“), Monate oft lateinisch abgekürzt (7bris = September, 8bris = Oktober, 9bris = November, Xbris = Dezember).
+  Protestantische Gebiete rechneten bis 1700 noch julianisch (alter Stil).
+  → **Neu: Datumshelfer** (siehe 5.).
+
+## 3. Vorhandene KI-Modelle (Auswahl)
+
+| Modell | Art | Genauigkeit (laut Anbieter) | Hinweis |
+|---|---|---|---|
+| Transkribus „German Kurrent and Sütterlin 17th–20th c.“ | PyLaia, Cloud | ≈ 5,4 % CER | kostenpflichtig ab gewisser Menge, Daten in der Cloud |
+| Transkribus „German Handwriting M1“ | Cloud | ≈ 4,7 % CER | wie oben |
+| dh-unibe/trocr-kurrent (Uni Bern) | TrOCR, ~293.000 Zeilen 19. Jh. | ≈ 2,7 % CER | sehr genau, aber ≈ 1,3 GB – zu groß für den Browser |
+| dh-unibe/trocr-kurrent-XVI-XVII | TrOCR, 16.–18. Jh. | – | wie oben |
+| naeyn/de-htr-web-v2 | 10 MB ONNX im Browser | ≈ 8 % CER | nur **moderne** Handschrift, Kurrent/Sütterlin ausdrücklich nicht |
+| Tesseract `deu_latf` | Druckschrift | gut bei sauberem Fraktur-Druck | in der App für Fraktur eingebaut |
+
+**Einordnung von Altschrift-KI:** Das eigene Netz ist klein (≈ 5 MB), läuft vollständig offline im Browser und lernt
+aus Korrekturen nach. Auf echten zurückgehaltenen Zeilen liegt es bei 2–4 % (Herrnhuter Kurrent) bis ≈ 15 % (Schweizer
+Protokolle, frühe Bozener Hände) – mit Sprachmodell deutlich darunter (siehe 5.). Die großen Cloud-/Transformer-Modelle sind
+genauer, aber nicht lokal, nicht lernend oder nicht frei.
+
+## 4. Frei nutzbare Trainingsdaten
+
+| Datensatz | Umfang | Lizenz | Status |
+|---|---|---|---|
+| Schweizer Bundesratsprotokolle 1848–1903 (Hodel et al.) | ≈ 2.700 Zeilen | CC BY 4.0 | im Training |
+| Ratsprotokolle Bozen 1470–1805 (READ/ICFHR 2016) | ≈ 9.300 Zeilen | CC BY 4.0 | im Training |
+| Herrnhuter Gemein-Nachrichten 1765–1806 (mkn-kurrent-gt) | ≈ 19.400 Zeilen | CC BY-SA 4.0 / PD | im Training |
+| **Tübinger Senatsprotokolle 1799–1847** (UB Tübingen, github.com/ubtue/Ground-Truth) | **≈ 7.250 Zeilen** | **CC0** | **neu im Training** |
+| **Dresdner Hofdiarium 1653–56 und 1673** (Zenodo 15303398, 15303243) | **≈ 620 Zeilen** | **CC BY 4.0** | **neu im Training** |
+| Kurrent 19. Jh. (Zenodo 17252677, 9.317 Zeilen) | 7,7 GB Download | CC BY 4.0 | überwiegend dieselben Senatsprotokolle – nicht zusätzlich geladen |
+| Bullinger-Briefwechsel 1523–1575 | ≈ 165.000 Zeilen | CC BY-SA 4.0 | mehrere GB; Kandidat für später |
+| Königsfelden 1308–1662 | ≈ 60.000 Zeilen | CC BY 4.0 | spätmittelalterlich, Kandidat für später |
+| ScaDS.AI German Handwriting (moderne Schrift) | ≈ 5.800 Zeilen | CC BY 4.0 | nicht Kurrent – nicht verwendet |
+| StABS Ratsbücher, Dresdner Hofdiarium 1665 | – | CC BY-NC-SA | nicht-kommerziell – bewusst nicht verwendet |
+| Tagebücher Edwin Hennig (UB Tübingen) | ≈ 400 Seiten | keine Lizenzangabe, Autor † 1977 | rechtlich unklar – nicht verwendet |
+
+## 5. Was daraus in die App eingebaut wurde
+
+1. **Mehr echte Handschrift**: ≈ 7.900 neue Zeilen (Senatsprotokolle, Hofdiarium) → Trainingsrunden p9–p11.
+   `training/prepare_real.py` liest jetzt auch **ALTO-XML** (Export aus eScriptorium/Kraken), nicht nur PAGE-XML.
+2. **Zeichen-Sprachmodell** (`training/charlm.py` → `models/charlm.json`, `js/charlm.js`): 6-Gramm-Modell aus
+   historischen Transkriptionen und dem Textkorpus, in der Strahlsuche mit dem Netz kombiniert.
+   Gemessen auf zurückgehaltenen Zeilen: Schweizer Protokolle 15,7 → 11,4 %, Herrnhuter 3,7 → 2,1 %, Bozen 11,1 → 9,0 %;
+   auf ganzen Testseiten 16,7 → 15,1 % (Testseiten-Texte sind dabei aus dem Sprachmodell ausgeschlossen).
+3. **Datumshelfer** (`js/kalender.js`): rechnet Sonntage des Kirchenjahres (Septuagesimae … Trinitatis + n, Advent),
+   bewegliche Feste und ≈ 50 Heiligentage für jedes Jahr in ein heutiges Datum mit Wochentag um – mit Hinweis auf den
+   alten (julianischen) Stil vor 1700. Automatisch im Reiter *Heutiges Deutsch* und als Rechner in der Schrifttafel.
+4. **Stärkere Daten-Variation im Training** (Schräglage, Strichdicke, Verschiebung) für robustere Erkennung echter Seiten.
+
+## Quellen
+
+* Transkribus-Modelle: [German Kurrent and Sütterlin 17th–20th c.](https://www.transkribus.org/models/german-kurrent-and-sutterlin-17th-20th-century), [German Handwriting M1](https://www.transkribus.org/models/transkribus-german-handwriting-m1), [Kurrent-Transkription](https://readcoop.eu/kurrent-transcription)
+* Uni Bern: [trocr-kurrent](https://huggingface.co/dh-unibe/trocr-kurrent), [trocr-kurrent-XVI-XVII](https://huggingface.co/dh-unibe/trocr-kurrent-XVI-XVII); Hodel et al. 2021, [doi:10.5334/johd.46](https://doi.org/10.5334/johd.46)
+* [DE·HTR v2 (Browser, moderne Handschrift)](https://huggingface.co/naeyn/de-htr-web-v2)
+* Daten: [UB Tübingen Ground-Truth](https://github.com/ubtue/Ground-Truth), [Zenodo 15303243](https://zenodo.org/records/15303243), [Zenodo 15303398](https://zenodo.org/records/15303398), [Zenodo 17252677](https://zenodo.org/records/17252677), [Zenodo 18301532 (ScaDS.AI)](https://zenodo.org/records/18301532), [HTR-United-Katalog](https://htr-united.github.io/catalog.html), [Bullinger HTR](https://github.com/pstroe/bullinger-htr)
+* Lesehilfen: [GenWiki – Lesen von Kirchenbuchdaten](https://wiki.genealogy.net/Lesen_von_Kirchenbuchdaten), [Staatsarchiv Bremen – Leitfaden Paläographie](https://www.staatsarchiv.bremen.de/sixcms/media.php/13/StAB_Leitfaden%2BPal%25C3%25A4ographie_2026-07-31.pdf), [Wikibooks Sütterlinschrift](https://de.wikibooks.org/wiki/S%C3%BCtterlinschrift), [BYU Script Tutorial – Abkürzungen](https://script.byu.edu/german-handwriting/tools/symbols-and-abbreviations), [BYU – Festtage](https://script.byu.edu/german-handwriting/tools/genealogical-vocabulary/feast-days)
+* Kirchenjahr/Ostern: [Feast days dependent on Easter (Uni Utrecht)](https://webspace.science.uu.nl/~gent0113/easter/easter_text2b.htm), [Wikibooks – Osterdatum](https://de.wikibooks.org/wiki/Quadriviale_Kuriosit%C3%A4ten/_Osterdatum)

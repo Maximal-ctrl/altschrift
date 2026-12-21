@@ -144,6 +144,10 @@ Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei
 
 Echte Kurrent-Handschriften sind sehr individuell. Das Grundmodell liefert einen Startpunkt; **je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente**. Für sehr schwierige Stellen kann zusätzlich Claude Vision genutzt werden.
 
+## Recherche
+
+Was es an Modellen, Daten und Lesehilfen gibt – und was davon eingebaut wurde: [RECHERCHE.md](RECHERCHE.md).
+
 ## Lizenzen & Quellen
 
 Siehe [DATA.md](DATA.md). Code: MIT.
