@@ -1,0 +1,38 @@
+Gewichte geladen aus checkpoints/phase1.pt
+echte Zeilen 'swiss': 2707
+echte Zeilen 'bozen_train': 8320
+schritt 100 loss 2.394 lr 2.02e-04 0.59s/schritt
+schritt 200 loss 1.598 lr 4.02e-04 0.67s/schritt
+schritt 300 loss 1.283 lr 6.00e-04 0.64s/schritt
+schritt 400 loss 1.134 lr 6.00e-04 0.63s/schritt
+schritt 500 loss 1.045 lr 6.00e-04 0.67s/schritt
+schritt 600 loss 0.950 lr 5.99e-04 0.70s/schritt
+schritt 700 loss 0.924 lr 5.99e-04 0.59s/schritt
+schritt 800 loss 0.872 lr 5.99e-04 0.61s/schritt
+schritt 900 loss 0.816 lr 5.99e-04 0.58s/schritt
+schritt 1000 loss 0.799 lr 5.98e-04 0.60s/schritt
+schritt 1100 loss 0.796 lr 5.98e-04 0.56s/schritt
+schritt 1200 loss 0.737 lr 5.97e-04 0.58s/schritt
+schritt 1300 loss 0.751 lr 5.97e-04 0.55s/schritt
+schritt 1400 loss 0.741 lr 5.96e-04 0.58s/schritt
+schritt 1500 loss 0.700 lr 5.96e-04 0.59s/schritt
+schritt 1600 loss 0.690 lr 5.95e-04 0.52s/schritt
+schritt 1700 loss 0.662 lr 5.95e-04 0.54s/schritt
+schritt 1800 loss 0.652 lr 5.94e-04 0.52s/schritt
+schritt 1900 loss 0.640 lr 5.94e-04 0.55s/schritt
+schritt 2000 loss 0.659 lr 5.93e-04 0.60s/schritt
+== VAL schritt 2000: kurrent 3.93%  fraktur 4.93%  swiss 39.03%  bozen_val 29.04%
+   -> neues bestes Modell gespeichert
+schritt 2100 loss 0.602 lr 5.92e-04 1.13s/schritt
+schritt 2200 loss 0.581 lr 5.91e-04 1.13s/schritt
+schritt 2300 loss 0.628 lr 5.91e-04 0.61s/schritt
+schritt 2400 loss 0.584 lr 5.90e-04 0.54s/schritt
+schritt 2500 loss 0.578 lr 5.89e-04 0.54s/schritt
+schritt 2600 loss 0.581 lr 5.88e-04 0.53s/schritt
+schritt 2700 loss 0.586 lr 5.87e-04 0.53s/schritt
+schritt 2800 loss 0.562 lr 5.86e-04 0.56s/schritt
+schritt 2900 loss 0.560 lr 5.85e-04 0.55s/schritt
+schritt 3000 loss 0.524 lr 5.84e-04 0.51s/schritt
+schritt 3100 loss 0.551 lr 5.83e-04 0.48s/schritt
+schritt 3200 loss 0.511 lr 5.82e-04 0.52s/schritt
+schritt 3300 loss 0.499 lr 5.81e-04 0.59s/schritt

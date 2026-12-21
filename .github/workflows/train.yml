@@ -1,0 +1,57 @@
+name: Modell weitertrainieren
+
+# Startet man unter „Actions → Modell weitertrainieren → Run workflow“.
+# Trainiert das aktuelle Modell mit allen echten Daten + training/corrections/*.json weiter
+# und übernimmt es nur, wenn es auf den Prüfzeilen besser ist.
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Trainingsschritte (ca. 0,6 s pro Schritt; max. ~30000 wegen 6-h-Grenze)"
+        default: "6000"
+      lr:
+        description: "Lernrate"
+        default: "1.5e-4"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: train
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Abhängigkeiten (PyTorch für CPU)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy pillow fonttools onnx onnxscript onnxruntime
+      - name: Training
+        env:
+          STEPS: ${{ inputs.steps }}
+          LR: ${{ inputs.lr }}
+          THREADS: "4"
+        run: sh training/weiter_trainieren.sh
+      - name: Verbessertes Modell speichern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add training/checkpoints/model.pt models training/train_neu.log
+          if git diff --cached --quiet -- training/checkpoints/model.pt; then
+            echo "Kein besseres Modell – nichts zu speichern."
+          else
+            git commit -m "Modell weitertrainiert (${{ inputs.steps }} Schritte, GitHub Actions)"
+            git push
+            gh workflow run pages.yml
+          fi

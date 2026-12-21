@@ -1,0 +1,45 @@
+schritt 100 loss 8.308 lr 1.01e-04 0.46s/schritt
+schritt 200 loss 4.204 lr 2.01e-04 0.49s/schritt
+schritt 300 loss 3.596 lr 3.01e-04 0.50s/schritt
+schritt 400 loss 3.452 lr 4.01e-04 0.50s/schritt
+schritt 500 loss 3.227 lr 5.01e-04 0.50s/schritt
+schritt 600 loss 2.832 lr 6.01e-04 0.46s/schritt
+schritt 700 loss 2.506 lr 7.00e-04 0.45s/schritt
+schritt 800 loss 2.169 lr 8.00e-04 0.45s/schritt
+schritt 900 loss 1.634 lr 9.00e-04 0.49s/schritt
+schritt 1000 loss 1.172 lr 9.98e-04 0.44s/schritt
+schritt 1100 loss 0.850 lr 9.98e-04 0.46s/schritt
+schritt 1200 loss 0.684 lr 9.97e-04 0.46s/schritt
+schritt 1300 loss 0.586 lr 9.97e-04 0.47s/schritt
+schritt 1400 loss 0.507 lr 9.96e-04 0.47s/schritt
+schritt 1500 loss 0.455 lr 9.96e-04 0.45s/schritt
+schritt 1600 loss 0.411 lr 9.95e-04 0.45s/schritt
+schritt 1700 loss 0.356 lr 9.95e-04 0.39s/schritt
+schritt 1800 loss 0.342 lr 9.94e-04 0.41s/schritt
+schritt 1900 loss 0.316 lr 9.93e-04 0.39s/schritt
+schritt 2000 loss 0.236 lr 9.93e-04 0.41s/schritt
+== VAL schritt 2000: CER Kurrent 4.879%  Fraktur 5.998%
+   -> neues bestes Modell gespeichert
+schritt 2100 loss 0.253 lr 9.92e-04 0.45s/schritt
+schritt 2200 loss 0.247 lr 9.91e-04 0.85s/schritt
+schritt 2300 loss 0.216 lr 9.90e-04 1.56s/schritt
+schritt 2400 loss 0.207 lr 9.90e-04 1.59s/schritt
+schritt 2500 loss 0.221 lr 9.89e-04 1.51s/schritt
+schritt 2600 loss 0.215 lr 9.88e-04 0.53s/schritt
+schritt 2700 loss 0.175 lr 9.87e-04 0.48s/schritt
+schritt 2800 loss 0.180 lr 9.86e-04 0.50s/schritt
+schritt 2900 loss 0.166 lr 9.85e-04 0.46s/schritt
+schritt 3000 loss 0.171 lr 9.84e-04 0.48s/schritt
+schritt 3100 loss 0.157 lr 9.83e-04 0.46s/schritt
+schritt 3200 loss 0.131 lr 9.82e-04 0.55s/schritt
+schritt 3300 loss 0.143 lr 9.80e-04 0.57s/schritt
+schritt 3400 loss 0.137 lr 9.79e-04 0.50s/schritt
+schritt 3500 loss 0.120 lr 9.78e-04 0.52s/schritt
+schritt 3600 loss 0.138 lr 9.77e-04 0.45s/schritt
+schritt 3700 loss 0.129 lr 9.75e-04 0.48s/schritt
+schritt 3800 loss 0.115 lr 9.74e-04 0.45s/schritt
+schritt 3900 loss 0.103 lr 9.73e-04 0.47s/schritt
+schritt 4000 loss 0.133 lr 9.71e-04 0.46s/schritt
+== VAL schritt 4000: CER Kurrent 3.006%  Fraktur 3.157%
+   -> neues bestes Modell gespeichert
+schritt 4100 loss 0.129 lr 9.70e-04 0.50s/schritt

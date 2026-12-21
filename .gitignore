@@ -1,12 +1,12 @@
-training/checkpoints/
-training/corpus/g*.txt
-training/sample_sheet.png
-training/train.log
+# Zwischenstände des Trainings – nur das aktuelle Modell (model.pt) gehört ins Repository
+training/checkpoints/*
+!training/checkpoints/model.pt
+# ungeteilte Original-Dateien (> 50 MB) – im Repo liegen die Teile *.partN.npz
+training/real/bozen_train.npz
+training/real/mkn.npz
 training/__pycache__/
 tests/*.png
 node_modules/
 .venv/
 *.pyc
-training/real/
-tests/data/
-training/train*.log
+__pycache__

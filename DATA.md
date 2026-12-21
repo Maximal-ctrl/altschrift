@@ -10,7 +10,10 @@
 | **Project Gutenberg** (Goethe, Schiller, Kant, Fontane, Mann, Kafka, Hesse, Dehio u. a.) | Texte für synthetische Zeilen und den Wortschatz | gemeinfrei |
 | Eigene Brief-/Kirchenbuch-Formulierungen (`training/corpus/extra_briefe_kirchenbuch.txt`) | typische Wendungen in Briefen und Registern | MIT |
 
-Die Rohdaten sind nicht im Repository enthalten; `training/prepare_real.py` bereitet sie nach dem Herunterladen auf.
+Die **aufbereiteten Zeilen** (Graustufen, 40 px hoch, mit Transkription) liegen in `training/real/*.npz`; große Dateien sind in `*.partN.npz` geteilt.
+Die Rohdaten (Seitenbilder, ≈ 1,6 GB) sind wegen der Größe nicht enthalten; `training/prepare_real.py` erzeugt die Zeilen daraus neu.
+Die Testseiten in `tests/data/` stammen aus denselben Quellen (`m*.jpg`: Herrnhuter Gemein-Nachrichten/SLUB, `Seite*.jpg`: Ratsprotokolle Bozen) und stehen unter deren Lizenzen.
+Wer die Zeilen weitergibt, nennt die Quellen wie in der Tabelle; die mkn-Transkriptionen stehen unter CC BY-SA 4.0 (Weitergabe unter gleichen Bedingungen).
 `models/anchor.json` enthält nur abgeleitete Merkmalsvektoren synthetischer Zeilen (für das Rehearsal beim Lernen im Browser).
 
 ## Schriften (für synthetische Daten und die Darstellung)

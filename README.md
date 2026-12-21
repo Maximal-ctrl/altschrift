@@ -19,7 +19,7 @@ Läuft komplett im Browser (auch als installierbare App/PWA), deine Dokumente bl
 | 📚 **Transkribierte Seiten lernen** | Bild + PAGE-XML (z. B. aus Transkribus) im Lernspeicher importieren – die KI trainiert sich gezielt auf diese Handschrift. |
 | 🗂 **PAGE-XML-Export** | Zeilen mit Koordinaten und Text im Standardformat – weiterverwendbar in Transkribus, eScriptorium, OCR-D. |
 | ✂ **Ausschnitt** | Nur den Textbereich lesen (Ränder, Stempel, Fotos weglassen). |
-| 📦 **Wissen teilen** | Lernspeicher exportieren/importieren; mit `training/train.py --corrections` fließt er ins Grundmodell ein. |
+| 📦 **Wissen teilen** | Lernspeicher exportieren/importieren; in `training/corrections/` abgelegt, fließt er beim Weitertrainieren ins Grundmodell ein. |
 
 ## Starten
 
@@ -33,7 +33,7 @@ python3 -m http.server 8765
 
 ### Auf GitHub veröffentlichen (GitHub Pages)
 
-1. Repository auf GitHub anlegen und diesen Ordner pushen.
+1. Repository auf GitHub anlegen und diesen Ordner pushen (erledigt: github.com/Maximal-ctrl/altschrift).
 2. In den Repository-Einstellungen → *Pages* → *Source: GitHub Actions* wählen.
 3. Der Workflow `.github/workflows/pages.yml` veröffentlicht die App automatisch bei jedem Push auf `main`.
 
@@ -55,24 +55,53 @@ Bild ─► Graustufen ─► Sauvola-Binarisierung ─► Schräglage ─► Hi
 * `js/modernize.js` – historische → heutige Schreibweise
 * `training/` – Python-Code für Datenerzeugung, Training und Export
 
-## Das Grundmodell selbst trainieren
+## Weitertrainieren – alles ist im Repository
+
+Im Repository liegt alles, was zum Training nötig ist:
+
+| Was | Wo |
+|---|---|
+| aktuelles Modell (PyTorch, Startpunkt fürs Weitertrainieren) | `training/checkpoints/model.pt` |
+| ≈ 31.500 echte, von Menschen transkribierte Kurrent-Zeilen (aufbereitet, je Datei < 55 MB) | `training/real/*.npz` |
+| Textkorpus (Project Gutenberg) + Brief-/Kirchenbuch-Wendungen | `training/corpus/` |
+| Schriften für synthetische Zeilen | `fonts/` |
+| Testseiten mit Transkription (PAGE-XML) + Test-PDF | `tests/data/` |
+| Trainingsprotokolle aller bisherigen Runden | `training/train*.log` |
+| deine Korrekturen aus der App (Lernspeicher-Export) | `training/corrections/*.json` |
+
+**Auf dem eigenen Rechner** (ca. 1 Stunde für 4000 Schritte auf einer normalen CPU):
 
 ```bash
 cd training
 pip install -r requirements.txt
-./get_corpus.sh                                    # gemeinfreie Texte (Project Gutenberg)
+./weiter_trainieren.sh                     # oder: STEPS=16000 LR=3e-4 ./weiter_trainieren.sh
+```
+
+Das Skript trainiert vom aktuellen Modell weiter, mischt alle Korrekturen aus `training/corrections/` bei,
+vergleicht das Ergebnis mit `evaluate.py` auf denselben zurückgehaltenen Prüfzeilen und übernimmt es **nur, wenn es besser ist**
+(dann wird es automatisch nach `models/` exportiert – die App nutzt es sofort).
+
+**Ohne eigenen Rechner – direkt auf GitHub:** *Actions → „Modell weitertrainieren“ → Run workflow*.
+GitHub trainiert dann (kostenlos für öffentliche Repositories, max. 6 Stunden), speichert ein besseres Modell
+automatisch im Repository und veröffentlicht die App neu.
+
+**Korrekturen dauerhaft einfließen lassen:** in der App *Lernspeicher → Exportieren*, die JSON-Datei nach
+`training/corrections/` legen, committen, Training starten.
+
+### Von Grund auf neu trainieren
+
+```bash
+cd training
 python make_lexicon.py                             # Wortschatz für die Dekodierung
-python train.py --steps 36000                      # Phase 1: synthetische Zeilen
-# echte Daten (siehe DATA.md) herunterladen und vorbereiten:
-python prepare_real.py <ordner> swiss
-python prepare_real.py <ordner>/Training bozen_train
-python prepare_real.py <ordner>/Validation bozen_val
-python prepare_real.py mkn-kurrent-gt/data mkn     # Bilder vorher von der SLUB laden (siehe DATA.md)
+python train.py --steps 36000                      # Phase 1: nur synthetische Zeilen
 python train.py --init checkpoints/last.pt --real swiss,bozen_train,mkn --steps 27000 --lr 6e-4 --tag p2_   # Phase 2
+python evaluate.py checkpoints/p2_best.pt          # Prüfzeilen
 python export.py checkpoints/p2_best.pt            # -> models/
 ```
 
-Nutzer-Korrekturen einbeziehen: Lernspeicher in der App exportieren und `--corrections datei.json` anhängen.
+Neue echte Daten hinzufügen: PAGE-XML + Bilder mit `python prepare_real.py <ordner> <name>` aufbereiten,
+mit `python shard_real.py` in Stücke < 50 MB teilen (GitHub-Grenze) und `--real …,<name>` angeben.
+Die Rohdaten-Quellen stehen in [DATA.md](DATA.md).
 
 ## Tests
 
@@ -81,6 +110,7 @@ python3 -m http.server 8765 &
 node tests/e2e.mjs        # Kurrent-Beispiel: erkennen, korrigieren, lernen
 node tests/fraktur.mjs    # Fraktur-Beispiel: Automatik wählt Tesseract
 node tests/page.mjs bild.jpg   # beliebige echte Seite
+node tests/pagecer.mjs    # Zeichenfehler auf den 8 Testseiten in tests/data/
 ```
 
 ## Messergebnisse (Grundmodell, Dezember 2026)

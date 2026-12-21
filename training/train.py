@@ -8,6 +8,7 @@ Alle Eingaben werden genau wie im Browser normiert (synth.norm_gray == lineTenso
 """
 import argparse
 import base64
+import glob
 import io
 import json
 import math
@@ -18,7 +19,7 @@ import time
 import numpy as np
 import torch
 import torch.nn as nn
-from PIL import Image
+from PIL import Image, ImageFilter
 from torch.utils.data import DataLoader, IterableDataset
 
 from model import CRNN
@@ -35,20 +36,43 @@ def encode(label):
     return [IDX[c] for c in label if c in IDX]
 
 
+def npz_files(name):
+    """real/NAME.npz oder die Teile real/NAME.part0.npz, .part1.npz … (siehe shard_real.py)."""
+    whole = os.path.join(REAL, name + ".npz")
+    if os.path.exists(whole):
+        return [whole]
+    parts = sorted(glob.glob(os.path.join(REAL, name + ".part*.npz")),
+                   key=lambda p: int(p.rsplit(".part", 1)[1][:-4]))
+    if not parts:
+        raise FileNotFoundError(f"keine Daten für '{name}' in {REAL}")
+    return parts
+
+
 def load_npz(name):
-    d = np.load(os.path.join(REAL, name + ".npz"))
-    flat, widths, texts = d["flat"], d["widths"], d["texts"]
-    out, off = [], 0
-    for w, t in zip(widths, texts):
-        if w <= 1600:  # Schutz vor entarteten, extrem breiten Zeilen (Speicher)
-            out.append((flat[off:off + H * w].reshape(H, w), str(t)))
-        off += H * w
+    out = []
+    for path in npz_files(name):
+        d = np.load(path)
+        flat, widths, texts = d["flat"], d["widths"], d["texts"]
+        off = 0
+        for w, t in zip(widths, texts):
+            if w <= 1600:  # Schutz vor entarteten, extrem breiten Zeilen (Speicher)
+                out.append((flat[off:off + H * w].reshape(H, w), str(t)))
+            off += H * w
     return out
 
 
-def load_corrections(path):
-    if not path or not os.path.exists(path):
-        return []
+def load_corrections(spec):
+    """Lernspeicher-Exporte der Web-App: Datei(en), kommagetrennt, oder ein Ordner mit *.json."""
+    paths = []
+    for p in filter(None, (spec or "").split(",")):
+        paths += sorted(glob.glob(os.path.join(p, "*.json"))) if os.path.isdir(p) else [p] if os.path.exists(p) else []
+    out = []
+    for path in paths:
+        out += _load_correction_file(path)
+    return out
+
+
+def _load_correction_file(path):
     data = json.load(open(path, encoding="utf-8"))
     out = []
     for item in data.get("lines", []):
@@ -63,7 +87,20 @@ def load_corrections(path):
 def augment_real(img, rnd):
     """Leichte Variation echter Zeilen: Breite, Kontrast, Rauschen."""
     w = max(8, int(img.shape[1] * rnd.uniform(0.85, 1.15) / 4) * 4)
-    a = np.asarray(Image.fromarray(img).resize((w, H), Image.BILINEAR), dtype=np.float32)
+    im = Image.fromarray(img).resize((w, H), Image.BILINEAR)
+    if rnd.random() < 0.5:  # Schräglage (Kursivität) variieren
+        sh = rnd.uniform(-0.3, 0.3)
+        pad = int(abs(sh) * H) + 1
+        big = Image.new("L", (w + 2 * pad, H), 0)
+        big.paste(im, (pad, 0))
+        im = big.transform(big.size, Image.AFFINE, (1, sh, -sh * H / 2, 0, 1, 0), Image.BILINEAR)
+        im = im.resize((w, H), Image.BILINEAR)
+    if rnd.random() < 0.3:  # Strichdicke: dünner/dicker
+        im = im.filter(ImageFilter.MaxFilter(3) if rnd.random() < 0.5 else ImageFilter.MinFilter(3))
+    if rnd.random() < 0.3:  # leichte vertikale Verschiebung
+        dy = rnd.randint(-3, 3)
+        im = im.transform(im.size, Image.AFFINE, (1, 0, 0, 0, 1, dy), Image.BILINEAR)
+    a = np.asarray(im, dtype=np.float32)
     a = a * rnd.uniform(0.85, 1.1) + rnd.uniform(-12, 12) + np.random.randn(*a.shape) * rnd.uniform(0, 8)
     return np.clip(a, 0, 255).astype(np.uint8)
 
@@ -152,6 +189,27 @@ def evaluate(model, val):
     return res
 
 
+def load_real(names):
+    """Echte Zeilen laden; 10 % je Quelle (bzw. *_val) bleiben als Prüfzeilen zurück – immer dieselben."""
+    real, real_val = [], {}
+    for name in filter(None, names.split(",")):
+        items = load_npz(name)
+        rnd = random.Random(7)
+        rnd.shuffle(items)
+        if name.endswith("_train"):
+            real += items
+        else:  # 10 % als echte Prüfzeilen zurückhalten
+            k = max(50, len(items) // 10)
+            real_val[name] = items[:k]
+            real += items[k:]
+        print(f"echte Zeilen '{name}': {len(items)}", flush=True)
+    for name in filter(None, names.split(",")):
+        vname = name.replace("_train", "_val")
+        if name.endswith("_train") and glob.glob(os.path.join(REAL, vname + "*.npz")):
+            real_val[vname] = load_npz(vname)[:300]
+    return real, real_val
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=36000)
@@ -189,22 +247,7 @@ def main():
     for _ in range(step):
         sched.step()
 
-    real, real_val = [], {}
-    for name in filter(None, args.real.split(",")):
-        items = load_npz(name)
-        rnd = random.Random(7)
-        rnd.shuffle(items)
-        if name.endswith("_train"):
-            real += items
-        else:  # 10 % als echte Prüfzeilen zurückhalten
-            k = max(50, len(items) // 10)
-            real_val[name] = items[:k]
-            real += items[k:]
-        print(f"echte Zeilen '{name}': {len(items)}", flush=True)
-    for name in filter(None, args.real.split(",")):
-        vname = name.replace("_train", "_val")
-        if name.endswith("_train") and os.path.exists(os.path.join(REAL, vname + ".npz")):
-            real_val[vname] = load_npz(vname)[:300]
+    real, real_val = load_real(args.real)
     corr = load_corrections(args.corrections)
     if corr:
         print(f"{len(corr)} Nutzer-Korrekturen werden beigemischt", flush=True)
