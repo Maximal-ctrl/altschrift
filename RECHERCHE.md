@@ -128,3 +128,14 @@ Eine einfache Regel greift, wenn das Netz viele Zeichen pro Merkmalsspalte erken
 Ergebnis auf den Prüfzeilen: Zeichenfehler 14,7 → 13,2 % (Tübingen 27,4 → 23,6 %, Dresden 18,5 → 16,0 %).
 Auf den Testseiten mit automatischer Zeilenfindung bleibt es neutral (14,8 %), weil die Zeilenrahmen dort mehr Rand haben und die Dichte darum seltener die Schwelle erreicht.
 Eingebaut als `ADAPT` in `js/htr.js`. Außerdem streckt das Training echte Zeilen jetzt zufällig bis ×1,35 statt bis ×1,15.
+
+## 7. Runde 3: Fremde Modelle und gelernter Zeilenfinder (Dezember 2026)
+
+* **Ehrlicher Test:** Die alten Testseiten m1–m5 waren zu ~90 % Trainingszeilen. Neuer Test: 10 nie trainierte Bozener Seiten (`tests/honest/`) + 6 bayerische Seiten (nur lokal, NC-Lizenz). Ausgangswert: **42,0 %** Seitenfehler.
+* **TrOCR-Kurrent** (dh-unibe, MIT, 1,3 GB): auf unseren Zeilen deutlich schlechter (16,3 % vs. 5,7 %), zu groß für den Browser. Verworfen.
+* **Kraken-Kurrent-Modell** (Tydning-ONNX, Zenodo 21747522): Mittel 37,7 % vs. unser ≈ 20 %. Verworfen.
+* **Transkribus-Modelle:** nur auf der Plattform nutzbar.
+* **Kraken blla** (Zeilenfinder, Apache 2.0, ONNX von Tydning): Entscheidend war die Vorverarbeitung wie in Kraken (RGB 0..1, **invertiert**, Höhe 1800). Danach Grundlinien schwellen (0,3), Bruchstücke verbinden, Zeile entlang der Grundlinie begradigen (0,9 Abstand hoch, 0,4 runter). Ergebnis: **42,0 → 27,0 %**.
+* **Netz auf diesen Zuschnitt nachtrainiert** (`prepare_bl.py`, Modell p15): Zeilenfehler Formularbuch 29,6 → 25,6 %, Briefe 28,9 → 27,0 %; Seiten 26,9 %.
+* Obergrenze mit perfekten Zeilen (Grundwahrheit): ≈ 21 %. Der Rest liegt an der Erkennung schwieriger Hände (z. B. Heroldenamt 1894: ≈ 53 %).
+* Negativ: Vertrauensfilter für Zeilen (verwirft auf schweren Seiten echte Zeilen), Bandzuschnitt nach dem Ausschnitt (neutral).
