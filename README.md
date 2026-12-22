@@ -111,6 +111,7 @@ node tests/e2e.mjs        # Kurrent-Beispiel: erkennen, korrigieren, lernen
 node tests/fraktur.mjs    # Fraktur-Beispiel: Automatik wählt Tesseract
 node tests/page.mjs bild.jpg   # beliebige echte Seite
 node tests/pagecer.mjs    # Zeichenfehler auf den 8 Testseiten in tests/data/
+PAGEDIR=tests/honest node tests/pagecer.mjs   # ehrlicher Test: 10 nie trainierte Bozener Seiten
 ```
 
 ## Messergebnisse (Grundmodell, Dezember 2026)
@@ -128,11 +129,13 @@ Zeichenfehlerrate (CER) – je kleiner, desto besser. Zeilenwerte ohne Sprachmod
 | Bairische Kanzleischrift, Formularbuch Friedrichs III., 1480er (zurückgehaltene Zeilen) | 29,6 % |
 | Briefe und Tagebücher 1829–1880, Deutsches Textarchiv (zurückgehaltene Zeilen) | 28,9 % |
 | Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 15,6 % |
-| Ganze echte Seiten inkl. Zeilenfindung und Sprachmodell (8 Testseiten) | 14,3 % |
+| Ganze echte Seiten, 8 Testseiten in `tests/data/` (m1–m5 teils trainiert, daher zu gut) | 6,3 % |
+| **Ganze ungesehene Seiten** (10 Bozen + 6 Bayern 1806–1894), inkl. Zeilenfindung und Sprachmodell | **27,0 %** (vorher 42,0 %) |
 | Beispielbrief Kurrent / Fraktur-Beispiel (Tesseract) | 0 % / ≈ 0 % |
 
-Ehrlich: Bei Seiten mit schrägen, eng verschachtelten Zeilen (Bozen 16. Jh.) ist die **Zeilenfindung** der Engpass
-(ganze Seite ≈ 40 % Fehler, obwohl einzelne Zeilen nur ≈ 17 % haben). Mit der Option „Zeilen eng/schräg“ (Bildvorbereitung) sinkt das auf ≈ 24–32 %; die App schlägt sie automatisch vor. Sonst helfen „▭ Zeile markieren“ oder „✂ Ausschnitt“.
+Zeilenfindung: Seit Dezember 2026 findet ein **gelerntes Netz** (Kraken „blla“, Apache 2.0, als ONNX im Browser) die Grundlinien jeder Zeile,
+auch schräg, gebogen oder eng. Jede Zeile wird entlang ihrer Grundlinie begradigt ausgeschnitten. Auf 16 nie gesehenen Seiten sank der Fehler
+dadurch von 42 % auf 27 %. Die alte Zeilenfindung (Projektionsprofil) ist abschaltbar unter „Bildvorbereitung → Gelernter Zeilenfinder“.
 
 Lerneffekt im Browser (gemessen mit `tests/adapt.mjs`): bei einer Handschrift, die das Netz nicht kannte, senkten 10 korrigierte
 Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei bereits gut bekannten Schriften ist der Effekt klein.
@@ -142,7 +145,7 @@ Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei
 * **Mehr echte Daten:** Der [Bullinger-Datensatz](https://github.com/pstroe/bullinger-htr) (≈ 165.000 Zeilen, 16. Jh., CC BY-SA 4.0) würde frühe Handschriften deutlich verbessern – mehrere GB, daher noch nicht eingebaut.
   Der Basler Datensatz „StABS Ratsbücher“ ist nur nicht-kommerziell lizenziert (CC BY-NC-SA) und wurde bewusst nicht verwendet.
 * **Größeres Netz** (z. B. TrOCR-ähnlich) als optionaler Download – heute zu groß für den Browser.
-* **Zeilenfindung** für schräge, eng verschachtelte Seiten (Begradigung ist vorbereitet: `SEG.straighten` in `js/preprocess.js`).
+* **Netz auf den neuen Zuschnitt trainieren:** `training/prepare_bl.py` schneidet Trainingszeilen genau wie der Zeilenfinder aus.
 
 ## Ehrliche Grenzen
 

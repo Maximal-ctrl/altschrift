@@ -207,6 +207,12 @@ def load_real(names):
         vname = name.replace("_train", "_val")
         if name.endswith("_train") and glob.glob(os.path.join(REAL, vname + "*.npz")):
             real_val[vname] = load_npz(vname)[:300]
+    # Keine Prüfzeile darf (z. B. in anderem Zuschnitt) im Training vorkommen
+    vt = {t for items in real_val.values() for _, t in items}
+    n0 = len(real)
+    real = [it for it in real if it[1] not in vt]
+    if n0 - len(real):
+        print(f"{n0 - len(real)} Trainingszeilen entfernt (gleicher Text wie eine Prüfzeile)", flush=True)
     return real, real_val
 
 
