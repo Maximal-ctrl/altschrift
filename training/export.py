@@ -68,7 +68,7 @@ def anchor_set(model, n=48):
             out.append({"text": label, "style": style, "T": int(f.shape[0]), "q": base64.b64encode(q.tobytes()).decode()})
         # Echte Handschriftzeilen, damit das Nachlernen im Browser echte Schrift nicht verlernt
         rng = np.random.default_rng(7)
-        for name, k in [("mkn", 10), ("swiss", 8), ("bozen_val", 6)]:
+        for name, k in [("mkn", 10), ("swiss", 8), ("bozen_val", 6), ("senat", 4)]:
             try:
                 lines = load_npz(name)
             except FileNotFoundError:

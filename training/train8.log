@@ -1,0 +1,178 @@
+Gewichte geladen aus checkpoints/p6_best.pt
+echte Zeilen 'swiss': 2712
+echte Zeilen 'bozen_train': 8320
+echte Zeilen 'mkn': 19453
+schritt 100 loss 0.442 lr 1.01e-04 0.75s/schritt
+schritt 200 loss 0.431 lr 2.01e-04 0.72s/schritt
+schritt 300 loss 0.390 lr 3.00e-04 1.57s/schritt
+schritt 400 loss 0.411 lr 3.00e-04 0.69s/schritt
+schritt 500 loss 0.391 lr 2.99e-04 0.78s/schritt
+schritt 600 loss 0.402 lr 2.99e-04 1.11s/schritt
+schritt 700 loss 0.395 lr 2.99e-04 2.06s/schritt
+schritt 800 loss 0.420 lr 2.98e-04 0.62s/schritt
+schritt 900 loss 0.373 lr 2.98e-04 0.63s/schritt
+schritt 1000 loss 0.376 lr 2.97e-04 0.69s/schritt
+schritt 1100 loss 0.373 lr 2.97e-04 0.67s/schritt
+schritt 1200 loss 0.369 lr 2.96e-04 0.71s/schritt
+schritt 1300 loss 0.365 lr 2.95e-04 0.68s/schritt
+schritt 1400 loss 0.363 lr 2.95e-04 0.63s/schritt
+schritt 1500 loss 0.358 lr 2.94e-04 0.59s/schritt
+schritt 1600 loss 0.378 lr 2.93e-04 0.61s/schritt
+schritt 1700 loss 0.379 lr 2.92e-04 0.65s/schritt
+schritt 1800 loss 0.361 lr 2.91e-04 0.57s/schritt
+schritt 1900 loss 0.362 lr 2.90e-04 0.61s/schritt
+schritt 2000 loss 0.384 lr 2.89e-04 0.65s/schritt
+== VAL schritt 2000: kurrent 2.83%  fraktur 2.32%  swiss 17.26%  mkn 4.85%  bozen_val 17.01%
+   -> neues bestes Modell gespeichert
+schritt 2100 loss 0.404 lr 2.88e-04 1.08s/schritt
+schritt 2200 loss 0.360 lr 2.87e-04 0.73s/schritt
+schritt 2300 loss 0.367 lr 2.86e-04 0.73s/schritt
+schritt 2400 loss 0.361 lr 2.84e-04 0.69s/schritt
+schritt 2500 loss 0.341 lr 2.83e-04 0.68s/schritt
+schritt 2600 loss 0.350 lr 2.82e-04 0.64s/schritt
+schritt 2700 loss 0.343 lr 2.80e-04 0.68s/schritt
+schritt 2800 loss 0.341 lr 2.79e-04 0.60s/schritt
+schritt 2900 loss 0.367 lr 2.78e-04 0.61s/schritt
+schritt 3000 loss 0.352 lr 2.76e-04 0.58s/schritt
+schritt 3100 loss 0.350 lr 2.74e-04 0.60s/schritt
+schritt 3200 loss 0.345 lr 2.73e-04 0.65s/schritt
+schritt 3300 loss 0.341 lr 2.71e-04 0.66s/schritt
+schritt 3400 loss 0.352 lr 2.69e-04 0.71s/schritt
+schritt 3500 loss 0.336 lr 2.68e-04 0.68s/schritt
+schritt 3600 loss 0.340 lr 2.66e-04 0.66s/schritt
+schritt 3700 loss 0.356 lr 2.64e-04 0.64s/schritt
+schritt 3800 loss 0.339 lr 2.62e-04 0.64s/schritt
+schritt 3900 loss 0.342 lr 2.60e-04 0.66s/schritt
+schritt 4000 loss 0.352 lr 2.58e-04 0.67s/schritt
+== VAL schritt 4000: kurrent 2.81%  fraktur 2.14%  swiss 17.68%  mkn 4.69%  bozen_val 17.45%
+schritt 4100 loss 0.336 lr 2.56e-04 1.03s/schritt
+schritt 4200 loss 0.339 lr 2.54e-04 0.69s/schritt
+schritt 4300 loss 0.328 lr 2.52e-04 0.66s/schritt
+schritt 4400 loss 0.339 lr 2.50e-04 0.69s/schritt
+schritt 4500 loss 0.351 lr 2.48e-04 0.69s/schritt
+schritt 4600 loss 0.345 lr 2.46e-04 0.65s/schritt
+schritt 4700 loss 0.363 lr 2.44e-04 0.60s/schritt
+schritt 4800 loss 0.338 lr 2.41e-04 0.63s/schritt
+schritt 4900 loss 0.349 lr 2.39e-04 0.62s/schritt
+schritt 5000 loss 0.338 lr 2.37e-04 0.63s/schritt
+schritt 5100 loss 0.330 lr 2.34e-04 0.58s/schritt
+schritt 5200 loss 0.327 lr 2.32e-04 0.51s/schritt
+schritt 5300 loss 0.347 lr 2.30e-04 0.48s/schritt
+schritt 5400 loss 0.328 lr 2.27e-04 0.50s/schritt
+schritt 5500 loss 0.335 lr 2.25e-04 0.52s/schritt
+schritt 5600 loss 0.317 lr 2.22e-04 0.46s/schritt
+schritt 5700 loss 0.308 lr 2.20e-04 0.49s/schritt
+schritt 5800 loss 0.345 lr 2.17e-04 0.50s/schritt
+schritt 5900 loss 0.340 lr 2.15e-04 0.56s/schritt
+schritt 6000 loss 0.328 lr 2.12e-04 0.52s/schritt
+== VAL schritt 6000: kurrent 2.37%  fraktur 2.02%  swiss 16.82%  mkn 4.61%  bozen_val 17.07%
+   -> neues bestes Modell gespeichert
+schritt 6100 loss 0.332 lr 2.09e-04 0.89s/schritt
+schritt 6200 loss 0.324 lr 2.07e-04 0.56s/schritt
+schritt 6300 loss 0.331 lr 2.04e-04 0.52s/schritt
+schritt 6400 loss 0.327 lr 2.02e-04 0.52s/schritt
+schritt 6500 loss 0.317 lr 1.99e-04 0.58s/schritt
+schritt 6600 loss 0.318 lr 1.96e-04 0.56s/schritt
+schritt 6700 loss 0.317 lr 1.93e-04 0.56s/schritt
+schritt 6800 loss 0.326 lr 1.91e-04 0.61s/schritt
+schritt 6900 loss 0.334 lr 1.88e-04 0.63s/schritt
+schritt 7000 loss 0.320 lr 1.85e-04 0.67s/schritt
+schritt 7100 loss 0.306 lr 1.83e-04 0.68s/schritt
+schritt 7200 loss 0.305 lr 1.80e-04 0.71s/schritt
+schritt 7300 loss 0.311 lr 1.77e-04 0.66s/schritt
+schritt 7400 loss 0.322 lr 1.74e-04 0.64s/schritt
+schritt 7500 loss 0.304 lr 1.71e-04 0.62s/schritt
+schritt 7600 loss 0.318 lr 1.69e-04 0.68s/schritt
+schritt 7700 loss 0.320 lr 1.66e-04 0.70s/schritt
+schritt 7800 loss 0.303 lr 1.63e-04 0.58s/schritt
+schritt 7900 loss 0.302 lr 1.60e-04 0.59s/schritt
+schritt 8000 loss 0.300 lr 1.57e-04 0.55s/schritt
+== VAL schritt 8000: kurrent 2.46%  fraktur 1.85%  swiss 16.45%  mkn 4.46%  bozen_val 15.90%
+   -> neues bestes Modell gespeichert
+schritt 8100 loss 0.308 lr 1.55e-04 0.82s/schritt
+schritt 8200 loss 0.305 lr 1.52e-04 0.57s/schritt
+schritt 8300 loss 0.312 lr 1.49e-04 0.54s/schritt
+schritt 8400 loss 0.301 lr 1.46e-04 0.65s/schritt
+schritt 8500 loss 0.297 lr 1.44e-04 0.59s/schritt
+schritt 8600 loss 0.349 lr 1.41e-04 0.66s/schritt
+schritt 8700 loss 0.301 lr 1.38e-04 0.67s/schritt
+schritt 8800 loss 0.317 lr 1.35e-04 0.65s/schritt
+schritt 8900 loss 0.310 lr 1.32e-04 0.66s/schritt
+schritt 9000 loss 0.322 lr 1.30e-04 0.64s/schritt
+schritt 9100 loss 0.299 lr 1.27e-04 0.58s/schritt
+schritt 9200 loss 0.307 lr 1.24e-04 0.56s/schritt
+schritt 9300 loss 0.304 lr 1.22e-04 0.55s/schritt
+schritt 9400 loss 0.303 lr 1.19e-04 0.56s/schritt
+schritt 9500 loss 0.317 lr 1.16e-04 0.64s/schritt
+schritt 9600 loss 0.306 lr 1.13e-04 0.70s/schritt
+schritt 9700 loss 0.291 lr 1.11e-04 0.67s/schritt
+schritt 9800 loss 0.289 lr 1.08e-04 0.59s/schritt
+schritt 9900 loss 0.299 lr 1.06e-04 0.59s/schritt
+schritt 10000 loss 0.305 lr 1.03e-04 0.63s/schritt
+== VAL schritt 10000: kurrent 2.37%  fraktur 1.88%  swiss 16.13%  mkn 4.23%  bozen_val 15.90%
+   -> neues bestes Modell gespeichert
+schritt 10100 loss 0.316 lr 1.00e-04 0.90s/schritt
+schritt 10200 loss 0.312 lr 9.78e-05 0.60s/schritt
+schritt 10300 loss 0.314 lr 9.53e-05 0.65s/schritt
+schritt 10400 loss 0.305 lr 9.28e-05 0.62s/schritt
+schritt 10500 loss 0.301 lr 9.03e-05 0.55s/schritt
+schritt 10600 loss 0.303 lr 8.79e-05 0.52s/schritt
+schritt 10700 loss 0.298 lr 8.54e-05 0.58s/schritt
+schritt 10800 loss 0.278 lr 8.30e-05 0.51s/schritt
+schritt 10900 loss 0.297 lr 8.07e-05 0.52s/schritt
+schritt 11000 loss 0.293 lr 7.83e-05 0.50s/schritt
+schritt 11100 loss 0.297 lr 7.60e-05 0.52s/schritt
+schritt 11200 loss 0.297 lr 7.37e-05 0.57s/schritt
+schritt 11300 loss 0.282 lr 7.15e-05 0.56s/schritt
+schritt 11400 loss 0.296 lr 6.93e-05 0.66s/schritt
+schritt 11500 loss 0.314 lr 6.71e-05 0.65s/schritt
+schritt 11600 loss 0.290 lr 6.50e-05 0.68s/schritt
+schritt 11700 loss 0.299 lr 6.28e-05 0.75s/schritt
+schritt 11800 loss 0.281 lr 6.08e-05 0.74s/schritt
+schritt 11900 loss 0.287 lr 5.87e-05 0.77s/schritt
+schritt 12000 loss 0.324 lr 5.67e-05 0.74s/schritt
+== VAL schritt 12000: kurrent 2.43%  fraktur 1.70%  swiss 15.87%  mkn 4.17%  bozen_val 15.73%
+   -> neues bestes Modell gespeichert
+schritt 12100 loss 0.288 lr 5.48e-05 0.91s/schritt
+schritt 12200 loss 0.286 lr 5.29e-05 0.66s/schritt
+schritt 12300 loss 0.286 lr 5.10e-05 0.65s/schritt
+schritt 12400 loss 0.283 lr 4.91e-05 0.61s/schritt
+schritt 12500 loss 0.291 lr 4.73e-05 0.60s/schritt
+schritt 12600 loss 0.277 lr 4.56e-05 0.52s/schritt
+schritt 12700 loss 0.259 lr 4.39e-05 0.54s/schritt
+schritt 12800 loss 0.276 lr 4.22e-05 0.53s/schritt
+schritt 12900 loss 0.277 lr 4.06e-05 0.55s/schritt
+schritt 13000 loss 0.286 lr 3.90e-05 0.56s/schritt
+schritt 13100 loss 0.275 lr 3.75e-05 0.63s/schritt
+schritt 13200 loss 0.289 lr 3.60e-05 0.68s/schritt
+schritt 13300 loss 0.282 lr 3.46e-05 0.55s/schritt
+schritt 13400 loss 0.280 lr 3.32e-05 0.52s/schritt
+schritt 13500 loss 0.286 lr 3.18e-05 0.54s/schritt
+schritt 13600 loss 0.272 lr 3.05e-05 0.59s/schritt
+schritt 13700 loss 0.277 lr 2.93e-05 0.63s/schritt
+schritt 13800 loss 0.274 lr 2.81e-05 0.68s/schritt
+schritt 13900 loss 0.287 lr 2.69e-05 0.68s/schritt
+schritt 14000 loss 0.282 lr 2.58e-05 0.67s/schritt
+== VAL schritt 14000: kurrent 2.26%  fraktur 1.49%  swiss 15.45%  mkn 4.04%  bozen_val 15.22%
+   -> neues bestes Modell gespeichert
+schritt 14100 loss 0.287 lr 2.48e-05 0.96s/schritt
+schritt 14200 loss 0.302 lr 2.38e-05 0.57s/schritt
+schritt 14300 loss 0.291 lr 2.29e-05 0.61s/schritt
+schritt 14400 loss 0.275 lr 2.20e-05 0.64s/schritt
+schritt 14500 loss 0.285 lr 2.11e-05 0.64s/schritt
+schritt 14600 loss 0.279 lr 2.04e-05 0.69s/schritt
+schritt 14700 loss 0.275 lr 1.96e-05 0.67s/schritt
+schritt 14800 loss 0.274 lr 1.89e-05 0.61s/schritt
+schritt 14900 loss 0.299 lr 1.83e-05 0.65s/schritt
+schritt 15000 loss 0.303 lr 1.77e-05 0.62s/schritt
+schritt 15100 loss 0.273 lr 1.72e-05 0.63s/schritt
+schritt 15200 loss 0.285 lr 1.68e-05 0.57s/schritt
+schritt 15300 loss 0.280 lr 1.63e-05 0.67s/schritt
+schritt 15400 loss 0.284 lr 1.60e-05 0.60s/schritt
+schritt 15500 loss 0.277 lr 1.57e-05 0.62s/schritt
+schritt 15600 loss 0.287 lr 1.54e-05 0.58s/schritt
+schritt 15700 loss 0.281 lr 1.52e-05 0.58s/schritt
+schritt 15800 loss 0.292 lr 1.51e-05 0.60s/schritt
+schritt 15900 loss 0.295 lr 1.50e-05 0.58s/schritt
+schritt 16000 loss 0.301 lr 1.50e-05 0.55s/schritt
+== VAL schritt 16000: kurrent 2.26%  fraktur 1.52%  swiss 15.27%  mkn 4.02%  bozen_val 15.48%

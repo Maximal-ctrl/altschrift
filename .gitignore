@@ -10,10 +10,3 @@ node_modules/
 .venv/
 *.pyc
 __pycache__
-# laufende Trainingsrunden – werden nach Abschluss eingecheckt
-training/train8.log
-training/train9.log
-training/train10.log
-training/kette.log
-training/train11.log
-training/train12.log

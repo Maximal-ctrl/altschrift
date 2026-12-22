@@ -1,0 +1,48 @@
+echte Zeilen 'swiss': 2712
+echte Zeilen 'bozen_train': 8320
+echte Zeilen 'mkn': 19453
+echte Zeilen 'senat': 7252
+echte Zeilen 'dresden': 622
+checkpoints/model.pt: Mittel echt 20.01%  kurrent 2.34%  fraktur 1.28%  swiss 15.31%  mkn 3.93%  senat 43.08%  dresden 22.20%  bozen_val 15.55%
+checkpoints/p8_best.pt: Mittel echt 19.85%  kurrent 2.26%  fraktur 1.49%  swiss 15.45%  mkn 4.04%  senat 42.52%  dresden 22.02%  bozen_val 15.22%
+BESTER checkpoints/p8_best.pt
+p9 startet von checkpoints/p8_best.pt
+echte Zeilen 'swiss': 2712
+echte Zeilen 'bozen_train': 8320
+echte Zeilen 'mkn': 19453
+echte Zeilen 'senat': 7252
+echte Zeilen 'dresden': 622
+checkpoints/p8_best.pt: Mittel echt 19.85%  kurrent 2.26%  fraktur 1.49%  swiss 15.45%  mkn 4.04%  senat 42.52%  dresden 22.02%  bozen_val 15.22%
+checkpoints/p9_best.pt: Mittel echt 16.75%  kurrent 2.29%  fraktur 1.67%  swiss 14.75%  mkn 4.07%  senat 29.11%  dresden 20.00%  bozen_val 15.83%
+BESTER checkpoints/p9_best.pt
+p10 startet von checkpoints/p9_best.pt
+echte Zeilen 'swiss': 2712
+echte Zeilen 'bozen_train': 8320
+echte Zeilen 'mkn': 19453
+echte Zeilen 'senat': 7252
+echte Zeilen 'dresden': 622
+checkpoints/p9_best.pt: Mittel echt 16.75%  kurrent 2.29%  fraktur 1.67%  swiss 14.75%  mkn 4.07%  senat 29.11%  dresden 20.00%  bozen_val 15.83%
+checkpoints/p10_best.pt: Mittel echt 16.45%  kurrent 2.17%  fraktur 1.46%  swiss 14.70%  mkn 4.03%  senat 28.09%  dresden 19.56%  bozen_val 15.85%
+BESTER checkpoints/p10_best.pt
+FERTIG bestes: checkpoints/p10_best.pt
+p11 startet von checkpoints/p10_best.pt
+p11 fortgesetzt nach Neustart
+echte Zeilen 'swiss': 2712
+echte Zeilen 'bozen_train': 8320
+echte Zeilen 'mkn': 19453
+echte Zeilen 'senat': 7252
+echte Zeilen 'dresden': 622
+checkpoints/p10_best.pt: Mittel echt 16.45%  kurrent 2.17%  fraktur 1.46%  swiss 14.70%  mkn 4.03%  senat 28.09%  dresden 19.56%  bozen_val 15.85%
+checkpoints/p11_best.pt: Mittel echt 15.85%  kurrent 2.31%  fraktur 1.73%  swiss 14.51%  mkn 3.91%  senat 27.07%  dresden 18.51%  bozen_val 15.27%
+BESTER checkpoints/p11_best.pt
+ENDE bestes: checkpoints/p11_best.pt
+p12 startet von checkpoints/p11_best.pt mit 2700 Schritten
+echte Zeilen 'swiss': 2712
+echte Zeilen 'bozen_train': 8320
+echte Zeilen 'mkn': 19453
+echte Zeilen 'senat': 7252
+echte Zeilen 'dresden': 622
+checkpoints/p11_best.pt: Mittel echt 15.85%  kurrent 2.31%  fraktur 1.73%  swiss 14.51%  mkn 3.91%  senat 27.07%  dresden 18.51%  bozen_val 15.27%
+checkpoints/p12_best.pt: Mittel echt 15.97%  kurrent 2.23%  fraktur 1.52%  swiss 14.38%  mkn 3.94%  senat 26.91%  dresden 19.03%  bozen_val 15.62%
+BESTER checkpoints/p11_best.pt
+SCHLUSS bestes: checkpoints/p11_best.pt

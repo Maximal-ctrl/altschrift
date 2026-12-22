@@ -1,0 +1,33 @@
+Gewichte geladen aus checkpoints/p11_best.pt
+echte Zeilen 'swiss': 2712
+echte Zeilen 'bozen_train': 8320
+echte Zeilen 'mkn': 19453
+echte Zeilen 'senat': 7252
+echte Zeilen 'dresden': 622
+schritt 100 loss 0.430 lr 1.68e-05 0.63s/schritt
+schritt 200 loss 0.455 lr 3.31e-05 0.64s/schritt
+schritt 300 loss 0.443 lr 4.86e-05 0.63s/schritt
+schritt 400 loss 0.456 lr 4.75e-05 0.59s/schritt
+schritt 500 loss 0.444 lr 4.61e-05 0.59s/schritt
+schritt 600 loss 0.434 lr 4.44e-05 0.53s/schritt
+schritt 700 loss 0.433 lr 4.25e-05 0.52s/schritt
+schritt 800 loss 0.441 lr 4.04e-05 0.47s/schritt
+schritt 900 loss 0.444 lr 3.81e-05 0.51s/schritt
+schritt 1000 loss 0.422 lr 3.57e-05 0.58s/schritt
+schritt 1100 loss 0.439 lr 3.31e-05 0.61s/schritt
+schritt 1200 loss 0.441 lr 3.04e-05 0.63s/schritt
+schritt 1300 loss 0.435 lr 2.76e-05 0.63s/schritt
+schritt 1400 loss 0.426 lr 2.49e-05 0.62s/schritt
+schritt 1500 loss 0.425 lr 2.21e-05 0.62s/schritt
+schritt 1600 loss 0.431 lr 1.94e-05 0.59s/schritt
+schritt 1700 loss 0.448 lr 1.68e-05 0.58s/schritt
+schritt 1800 loss 0.431 lr 1.44e-05 0.56s/schritt
+schritt 1900 loss 0.440 lr 1.21e-05 0.59s/schritt
+schritt 2000 loss 0.442 lr 9.95e-06 0.63s/schritt
+== VAL schritt 2000: kurrent 2.23%  fraktur 1.52%  swiss 14.38%  mkn 3.94%  senat 26.91%  dresden 19.03%  bozen_val 15.62%
+   -> neues bestes Modell gespeichert
+schritt 2100 loss 0.440 lr 8.06e-06 1.11s/schritt
+schritt 2200 loss 0.431 lr 6.41e-06 0.64s/schritt
+schritt 2300 loss 0.431 lr 5.03e-06 0.60s/schritt
+schritt 2400 loss 0.447 lr 3.93e-06 0.67s/schritt
+schritt 2500 loss 0.425 lr 3.14e-06 0.62s/schritt

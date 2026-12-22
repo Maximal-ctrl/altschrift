@@ -115,16 +115,18 @@ node tests/pagecer.mjs    # Zeichenfehler auf den 8 Testseiten in tests/data/
 
 ## Messergebnisse (Grundmodell, Dezember 2026)
 
-Zeichenfehlerrate (CER) – je kleiner, desto besser:
+Zeichenfehlerrate (CER) – je kleiner, desto besser. Zeilenwerte ohne Sprachmodell (reines Netz); das Sprachmodell senkt sie um rund ein Viertel:
 
 | Testmaterial | Fehler |
 |---|---|
 | Synthetische Kurrent-Zeilen | 2,3 % |
-| Synthetische Fraktur-Zeilen (Netz) | 1,3 % |
+| Synthetische Fraktur-Zeilen (Netz) | 1,7 % |
 | Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 3,9 % |
-| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 15,3 % |
-| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 15,5 % |
-| Ganze echte Seiten inkl. Zeilenfindung (8 Testseiten) | 16,7 % |
+| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 14,5 % |
+| Echte Kurrent-Zeilen, Tübinger Senatsprotokolle 1799–1847 (zurückgehaltene Zeilen) | 27,1 % |
+| Echte Kanzleikurrent, Dresdner Hofdiarium 1653–73 (zurückgehaltene Zeilen) | 18,5 % |
+| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 15,3 % |
+| Ganze echte Seiten inkl. Zeilenfindung und Sprachmodell (8 Testseiten) | 14,6 % |
 | Beispielbrief Kurrent / Fraktur-Beispiel (Tesseract) | 0 % / ≈ 0 % |
 
 Ehrlich: Bei Seiten mit schrägen, eng verschachtelten Zeilen (Bozen 16. Jh.) ist die **Zeilenfindung** der Engpass
