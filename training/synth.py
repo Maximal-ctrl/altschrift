@@ -27,12 +27,15 @@ CHARSET = (
 
 FONTS = [
     # (Datei, Stil, Gewicht beim Ziehen)
-    ("Ottilie-Kurrent.ttf", "kurrent", 0.44),
-    ("GreifswalderDeutscheSchrift.ttf", "kurrent", 0.18),
-    ("UnifrakturMaguntia.ttf", "fraktur", 0.14),
-    ("UnifrakturCook.ttf", "fraktur", 0.10),
-    ("GrenzeGotisch.ttf", "fraktur", 0.07),
-    ("PirataOne.ttf", "fraktur", 0.07),
+    ("Ottilie-Kurrent.ttf", "kurrent", 0.34),
+    ("GreifswalderDeutscheSchrift.ttf", "kurrent", 0.14),
+    ("WiegelKurrent.ttf", "kurrent", 0.12),
+    ("VolkRedis.ttf", "kurrent", 0.10),          # Sütterlin-Schulschrift
+    ("GruenewaldVA.ttf", "kurrent", 0.04),       # lateinische Schreibschrift (Namen, Orte, Fremdwörter)
+    ("UnifrakturMaguntia.ttf", "fraktur", 0.10),
+    ("UnifrakturCook.ttf", "fraktur", 0.07),
+    ("GrenzeGotisch.ttf", "fraktur", 0.05),
+    ("PirataOne.ttf", "fraktur", 0.04),
 ]
 
 _NORMALIZE = {
@@ -143,6 +146,9 @@ class Synth:
         size = r.randint(44, 64)
         font = self._font(path, size)
         stroke = r.choice([0, 0, 0, 1]) if style == "kurrent" else 0
+        thin = "Wiegel" in path  # Haarstrich-Schrift: braucht Mindeststrichstärke
+        if thin:
+            stroke = r.choice([1, 1, 2])
         l, t, rr, b = font.getbbox(text, stroke_width=stroke)
         w, h = rr - l + 40, b - t + 40
         ink = r.randint(0, 90)
@@ -167,7 +173,7 @@ class Synth:
         k = r.random()
         if k < 0.2:
             pil = pil.filter(ImageFilter.MinFilter(3))  # dicker
-        elif k < 0.35:
+        elif k < 0.35 and not thin:
             pil = pil.filter(ImageFilter.MaxFilter(3))  # dünner
         pil = pil.rotate(r.uniform(-2.5, 2.5), resample=Image.BILINEAR, expand=True, fillcolor=255)
         arr = np.asarray(pil).astype(np.float32) / 255.0
