@@ -53,6 +53,7 @@ for (const f of pages) {
   const conf = await p.evaluate(() => [...document.querySelectorAll('#log li')].map(l => l.textContent).filter(t => t.includes('Durchschnittliche Sicherheit')).pop());
   console.log(conf);
   console.log(`${f.padEnd(14)} Zeichenfehler ${(100 * e / truth.length).toFixed(1)} %  (${truth.length} Zeichen)`);
+  if (process.env.SHOTDIR) await p.screenshot({ path: process.env.SHOTDIR + '/' + f + '.png', fullPage: true });
   if (process.env.SHOW) console.log('  KI:  ' + hyp.slice(0, 300) + '\n  Echt: ' + truth.slice(0, 300));
 }
 console.log(`GESAMT Zeichenfehler ${(100 * E / N).toFixed(1)} %`);
