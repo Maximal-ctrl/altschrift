@@ -1,4 +1,5 @@
 @font-face { font-family: "Kurrent"; src: url("../fonts/Ottilie-Kurrent.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Suetterlin"; src: url("../fonts/VolkRedis.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Fraktur"; src: url("../fonts/UnifrakturMaguntia.ttf") format("truetype"); font-display: swap; }
 
 :root {
@@ -15,6 +16,7 @@
 html, body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .kurrent { font-family: "Kurrent", cursive; }
 .fraktur { font-family: "Fraktur", serif; }
+.suetterlin { font-family: "Suetterlin", cursive; }
 h1 { font-size: 1.35rem; margin: 0; letter-spacing: .02em; }
 h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
 h2 small, h3 small { font-weight: 400; color: var(--ink2); }

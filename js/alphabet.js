@@ -39,6 +39,20 @@ export const TIPS = {
   },
 };
 
+// Sütterlin ist eine vereinfachte, senkrechte Kurrent – dieselben Fallen, plus ein paar eigene
+TIPS.suetterlin = {
+  ...TIPS.kurrent,
+  e: 'Sütterlin-e: zwei schmale, senkrechte Abstriche – wie ein lateinisches n. Häufigster Lesefehler!',
+  n: 'Sütterlin-n: sieht aus wie ein lateinisches u – nur der u-Bogen unterscheidet n und u.',
+  h: 'Das h hat oben eine Schleife und unten eine Schlinge unter die Grundlinie.',
+  s: 'Rundes s am Wortende: wie eine kleine, geschlossene 6.',
+  r: 'Sütterlin-r: kurzer Abstrich mit kleinem Bogen – leicht mit e oder v zu verwechseln.',
+  x: 'Das x sieht aus wie ein r mit Unterlänge.',
+  D: 'Das große D ähnelt einem lateinischen O mit Schleife.',
+  G: 'Das große G ähnelt einem lateinischen G, aber mit Unterschleife.',
+  S: 'Das große S ähnelt einem lateinischen G.',
+};
+
 export function longS(text) {
   let out = '';
   for (let i = 0; i < text.length; i++) {
