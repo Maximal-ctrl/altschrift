@@ -22,6 +22,8 @@ export const ABOUT_HTML = `
   Tintenstärke, Neigung) aus deutschen Texten des 18.–20. Jahrhunderts, Briefen und Kirchenbuch-Formulierungen.</li>
   <li><b>Zeichen-Sprachmodell</b> (6-Gramm aus historischen Transkriptionen): die Strahlsuche bevorzugt Lesarten, die wie
   echtes (altes) Deutsch aussehen – so wie ein Mensch im Zusammenhang liest. Senkt die Fehler auf echten Zeilen um rund ein Viertel.</li>
+  <li><b>Anpassung an enge Schrift</b>: Erkennt das Netz sehr viele Zeichen auf engem Raum, streckt es die Zeile und liest sie ein zweites Mal
+  (auf Prüfzeilen −1,5 Prozentpunkte Fehler).</li>
   <li><b>Wörterbuch-gestützte Dekodierung</b>: unsichere Wörter werden gegen einen Wortschatz geprüft – aber nur ersetzt,
   wenn das Netz das Wörterbuchwort im Bild (fast) genauso gut „sieht“.</li>
   <li><b>Automatische Schriftart-Erkennung</b>: ein zusätzlicher Klassifikator unterscheidet Handschrift von Frakturdruck
@@ -55,14 +57,17 @@ export const ABOUT_HTML = `
 
 <h3>5. Übertragung ins heutige Deutsch</h3>
 <p>Regeln der Rechtschreibreformen 1901 und 1996 (th → t, ß → ss, -iren → -ieren, C → K/Z …), über 150 historische Wörter,
-Abkürzungen aus Kirchenbüchern und Militärakten sowie alte Monatsnamen (7bris = September, Hornung = Februar).</p>
+Abkürzungen aus Kirchenbüchern, Briefen, Amts- und Militärakten sowie alte Monatsnamen (7bris = September, Hornung = Februar).
+Ein <b>Glossar</b> erklärt alte Berufe (Büttner, Hafner, Bader), ländliche Stände (Häusler, Söldner, Inwohner), Verwandtschaft (Eidam, Gevatter),
+Todesursachen aus Sterbebüchern (Schwindsucht, Gichter) sowie Münzen und Maße (Gulden = 60 Kreuzer, Elle, Scheffel, Tagwerk).
+Ein <b>Kalender</b> rechnet Festtagsdatierungen wie „Montag nach Oculi 1789“ in ein Datum um (mit julianischem Kalender vor 1700).</p>
 
 <h3>Ehrliche Grenzen</h3>
 <ul>
   <li><b>Gemessene Zeichenfehler</b> des Grundmodells auf zurückgehaltenen echten Zeilen: Herrnhuter Kurrent 1765–1806 ≈ 4 %,
   Schweizer Bundesratsprotokolle 1848–1903 ≈ 15 %, Tübinger Senatsprotokolle 1799–1847 ≈ 27 %, Bozener Ratsprotokolle 1470–1805 ≈ 16 %; ganze Testseiten inkl. Zeilenfindung ≈ 15 % (mit Sprachmodell).</li>
-  <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 39.000 echten Kurrent-Zeilen (Bozener Ratsprotokolle 1470–1805, Dresdner Hofdiarium 1653–73, Herrnhuter Gemein-Nachrichten 1765–1806,
-  Tübinger Senatsprotokolle 1799–1847, Schweizer Bundesratsprotokolle 1848–1903) trainiert. Echte Kurrent-Handschriften sind aber sehr
+  <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 42.000 echten Zeilen trainiert: Formularbuch Kaiser Friedrichs III. (1480er), Bozener Ratsprotokolle 1470–1805, Dresdner Hofdiarium 1653–73, Herrnhuter Gemein-Nachrichten 1765–1806,
+  Tübinger Senatsprotokolle 1799–1847, Schweizer Bundesratsprotokolle 1848–1903 sowie Briefe und Tagebücher 1829–1880 aus dem Deutschen Textarchiv trainiert. Echte Kurrent-Handschriften sind aber sehr
   individuell – <b>je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente</b>.</li>
   <li>Stark beschädigte oder sehr enge Schriften: Zeilen ggf. manuell markieren.</li>
   <li>Lateinische Passagen, Zahlen in Tabellen und Unterschriften sind schwierig.</li>
