@@ -111,3 +111,14 @@ Quellen: [Wiegel Kurrent](https://www.fontspace.com/wiegel-kurrent-font-f7856), 
 [Bayerische Hofformen](https://sites.google.com/site/auswanderer20/types-of-farms-in-germany), [Alte Maße (Wikipedia)](https://www.Wikipedia.org/wiki/German_unit),
 [Alte Maße Preußen](https://de-academic.com/dic.nsf/dewiki/62840), [Kreuzer](https://en.wikipedia.org/wiki/Kreuzer), [Süddeutscher Gulden](https://Www.wikipedia.org/wiki/South_German_gulden),
 [Survey Zeilensegmentierung](https://arxiv.org/pdf/0704.1267), [Labeling, Cutting, Grouping](https://arxiv.org/pdf/1906.11894), [EPFL Text Line Extraction](https://www.epfl.ch/labs/ivrl/research/handwriting-recognition/text-line-extraction)
+
+**Neue echte Trainingsdaten (Runde 2).**
+- *Formularbuch Friedrichs III.* (Regesta Imperii/BBAW, 1480er, CC BY 4.0): 1.969 Zeilen bairische Kanzleischrift.
+  Die diplomatische Umschrift wird vereinfacht (ſ→s, ꝛ→r, ʒ→z; Kürzungsstriche und `*` fallen weg; Zeilen mit `#` = unlesbar werden verworfen).
+- *Kurrent 19. Jh.* ([Zenodo 17252677](https://zenodo.org/records/17252677)): nur die Teile aus dem Deutschen Textarchiv (CC BY 4.0).
+  Das sind 671 Zeilen aus Hufelands Humboldt-Mitschrift 1829, Erbkams Reisetagebuch 1842, Auerbachs Briefen 1869/1880 und Libelt, also vier verschiedene private Hände.
+  Das Archiv ist 7,7 GB groß. Per HTTP-Range-Anfragen (ZIP-Inhaltsverzeichnis lesen, nur gewünschte Einträge holen) wurden nur ≈ 160 MB geladen.
+  Die bayerischen Teile (Transkriptionen CC BY-NC-SA) wurden bewusst ausgelassen.
+- HTR-United-Katalog durchgesehen. *Bullinger* (165.000 Zeilen, 16. Jh.) und *StABS Ratsbücher* stehen unter CC BY-SA.
+  Das Weitergabe-Gebot würde auf das Modell durchschlagen, deshalb nicht verwendet.
+  NZZ-Fraktur und die Shakespeare/Scott-Übersetzungen sind Druckschrift; Fraktur erkennt die App schon gut (1,7 %).

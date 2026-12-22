@@ -11,3 +11,4 @@ node_modules/
 *.pyc
 __pycache__
 training/train13.log
+training/train14.log
