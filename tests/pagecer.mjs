@@ -5,9 +5,9 @@ import fs from 'fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const dir = new URL('./data/', import.meta.url).pathname;
+const dir = process.env.PAGEDIR ? process.env.PAGEDIR.replace(/\/?$/, '/') : new URL('./data/', import.meta.url).pathname;
 const pat = process.argv[2] || '';
-const pages = fs.readdirSync(dir).filter(f => f.endsWith('.jpg') && f.includes(pat)).sort();
+const pages = fs.readdirSync(dir).filter(f => /\.(jpg|png)$/.test(f) && f.includes(pat)).sort();
 
 const MAP = { 'ſ': 's', 'ꝛ': 'r', 'ÿ': 'y', '¬': '-', '⸗': '-', '=': '-', '„': '"', '“': '"', '”': '"' };
 const norm = t => [...(t || '').normalize('NFC')].map(c => MAP[c] ?? c).join('').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
@@ -43,7 +43,7 @@ if (process.env.NOLM) await p.evaluate(async () => { const H = await import('/js
 if (process.env.NOLEX) await p.evaluate(() => localStorage.setItem('ak_lexicon', '0'));
 let E = 0, N = 0;
 for (const f of pages) {
-  const truth = norm(gtText(fs.readFileSync(dir + f.replace('.jpg', '.xml'), 'utf8')).join(' '));
+  const truth = norm(gtText(fs.readFileSync(dir + f.replace(/\.(jpg|png)$/, '.xml'), 'utf8')).join(' '));
   await p.setInputFiles('#fileInput', dir + f);
   await p.waitForTimeout(800);
   await p.selectOption('#engineSel', 'htr');

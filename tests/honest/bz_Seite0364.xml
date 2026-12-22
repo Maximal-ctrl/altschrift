@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2014-09-25T12:35:47.397+02:00</Created>
+        <LastChange>2018-06-11T15:02:44.275+02:00</LastChange>
+    </Metadata>
+    <Page imageFilename="bz_Seite0364.jpg" imageWidth="2464" imageHeight="3511">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1528722164334" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_c26f9e5e-1fe3-446a-9745-f22595e11b28"/>
+                <RegionRefIndexed index="1" regionRef="region_bc3f7e3f-d262-42f3-ab80-4d8a8fcce073"/>
+                <RegionRefIndexed index="2" regionRef="region_24d151a7-fffd-4f11-9111-0d28a5349357"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion type="page-number" id="region_c26f9e5e-1fe3-446a-9745-f22595e11b28" custom="readingOrder {index:0;} structure {type:page-number;}">
+            <Coords points="92,113 228,113 228,226 92,226"/>
+            <TextLine id="line_946ff63c-ac63-4d84-878b-055ae7d2f79f" custom="readingOrder {index:0;} structure {type:page-number;}">
+                <Coords points="215,141 99,144 99,218 215,215"/>
+                <Baseline points="99,215 215,212"/>
+                <TextEquiv>
+                    <Unicode>182</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>182</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_bc3f7e3f-d262-42f3-ab80-4d8a8fcce073" custom="readingOrder {index:1;} structure {type:paragraph;}">
+            <Coords points="622,318 1929,318 1929,2811 622,2811"/>
+            <TextLine id="line_303f0147-4569-4a39-9bb1-4b6558967890" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1827,371 1234,380 719,364 719,537 1234,553 1827,544"/>
+                <Baseline points="719,508 1234,524 1827,515"/>
+                <TextEquiv>
+                    <Unicode>Küepach selbsten aūf seinen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_19532dc6-506c-4efd-86df-d6ba87d785e8" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1811,556 1445,560 786,534 786,644 1445,670 1811,666"/>
+                <Baseline points="786,616 1445,642 1811,638"/>
+                <TextEquiv>
+                    <Unicode>vncosten Richten. Volgends</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_da0a8b45-a631-4b07-889f-bace58ed1220" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1882,650 1681,677 1547,675 1377,659 794,637 794,767 1377,789 1547,805 1681,807 1882,780"/>
+                <Baseline points="794,717 1377,739 1547,755 1681,757 1882,730"/>
+                <TextEquiv>
+                    <Unicode>den Aūgenschein Einzenemen.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_14d91a05-a2fe-4a0e-9c93-4356e41a553a" custom="readingOrder {index:3;} structure {type:paragraph;}">
+                <Coords points="1756,805 1405,817 650,809 650,974 1405,982 1756,970"/>
+                <Baseline points="650,949 1405,957 1756,945"/>
+                <TextEquiv>
+                    <Unicode>Jezt Volgen die Taūff</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_abf2ffc0-8b3d-4cc5-90c1-afc92c6575aa" custom="readingOrder {index:4;} structure {type:paragraph;}">
+                <Coords points="1650,988 1240,984 786,981 786,1079 1240,1082 1650,1086"/>
+                <Baseline points="786,1053 1240,1056 1650,1060"/>
+                <TextEquiv>
+                    <Unicode>vnd Zūenämen. der </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1f364d34-b76a-4a49-9f27-c2dd7eab25a2" custom="readingOrder {index:5;} structure {type:paragraph;} abbrev {offset:0; length:3;expansion:Rōmischen;} abbrev {offset:4; length:4;expansion:Kaȳserlichen;} abbrev {offset:9; length:3;expansion:Mayesthät;}">
+                <Coords points="1808,1079 1411,1092 747,1085 747,1186 1411,1193 1808,1180"/>
+                <Baseline points="747,1159 1411,1166 1808,1153"/>
+                <TextEquiv>
+                    <Unicode>Rō: Kaȳ: Mht etc. wider¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_91fd20a0-608f-49e9-b5b1-a00d59b27709" custom="readingOrder {index:6;} structure {type:paragraph;}">
+                <Coords points="1794,1193 1440,1199 788,1184 788,1283 1440,1298 1794,1292"/>
+                <Baseline points="788,1259 1440,1274 1794,1268"/>
+                <TextEquiv>
+                    <Unicode>tail dero Rebelln deß¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_8fa7f0d1-e6ee-43f3-8d6d-647a2043f957" custom="readingOrder {index:7;} structure {type:paragraph;} abbrev {offset:12; length:4;expansion:Kaȳserliche;} textStyle {offset:17; length:2;monospace:true;}">
+                <Coords points="1768,1304 1358,1300 778,1288 778,1382 1358,1394 1768,1398"/>
+                <Baseline points="778,1356 1358,1368 1768,1372"/>
+                <TextEquiv>
+                    <Unicode>wegen offne Kaȳ: de¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_4b0ad9cd-ea96-4ca8-91ff-c0344043f960" custom="readingOrder {index:8;} structure {type:paragraph;} textStyle {offset:0; length:18;monospace:true;}">
+                <Coords points="1772,1404 1196,1402 784,1402 784,1498 1196,1498 1772,1500"/>
+                <Baseline points="784,1475 1196,1475 1772,1477"/>
+                <TextEquiv>
+                    <Unicode>clarations Mandata</Unicode>
+                </TextEquiv>
+                <TextStyle monospace="true"/>
+            </TextLine>
+            <TextLine id="line_c6409ece-99bb-4f30-98ad-fad18fdaa840" custom="readingOrder {index:9;} structure {type:paragraph;}">
+                <Coords points="1306,1501 787,1505 787,1617 1306,1613"/>
+                <Baseline points="787,1570 1306,1566"/>
+                <TextEquiv>
+                    <Unicode>Aūsganngen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_2b0f3017-4c19-4f01-aed1-579bc19c44ea" custom="readingOrder {index:10;} structure {type:paragraph;}">
+                <Coords points="1578,1627 1374,1624 700,1620 700,1790 1374,1794 1578,1797"/>
+                <Baseline points="700,1751 1374,1755 1578,1758"/>
+                <TextEquiv>
+                    <Unicode>Im Ersten Mandat.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_e909f735-acf2-41d0-acc5-9f13d242edd5" custom="readingOrder {index:11;} structure {type:paragraph;}">
+                <Coords points="1834,1806 1417,1803 774,1803 774,1936 1417,1936 1834,1939"/>
+                <Baseline points="774,1913 1417,1913 1834,1916"/>
+                <TextEquiv>
+                    <Unicode>Hainrich Matheüs von </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_321f2ded-7b2c-42df-b0dc-9af3a23367d8" custom="readingOrder {index:12;} structure {type:paragraph;}">
+                <Coords points="1082,1944 752,1944 752,2066 1082,2066"/>
+                <Baseline points="752,2009 1082,2009"/>
+                <TextEquiv>
+                    <Unicode>Thūrn.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_d1f594f6-9fe5-49ea-abbc-8d99b1cf7309" custom="readingOrder {index:13;} structure {type:paragraph;}">
+                <Coords points="1773,2074 1304,2078 735,2062 735,2245 1304,2261 1773,2257"/>
+                <Baseline points="735,2222 1304,2238 1773,2234"/>
+                <TextEquiv>
+                    <Unicode>Geōrg Anndre von Hof¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_56f49331-121e-49e5-8198-19204366ed5a" custom="readingOrder {index:14;} structure {type:paragraph;}">
+                <Coords points="1149,2257 792,2267 792,2384 1149,2374"/>
+                <Baseline points="792,2333 1149,2323"/>
+                <TextEquiv>
+                    <Unicode>khirchen.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_ab461f69-eeec-4ea4-b3c6-0dc3f4848488" custom="readingOrder {index:15;} structure {type:paragraph;}">
+                <Coords points="1738,2396 1165,2385 683,2374 683,2561 1165,2572 1738,2583"/>
+                <Baseline points="683,2518 1165,2529 1738,2540"/>
+                <TextEquiv>
+                    <Unicode>Lūdwig von Starnberg.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_a5928e30-7a60-4518-b244-ac39556542c9" custom="readingOrder {index:16;} structure {type:paragraph;}">
+                <Coords points="1713,2592 1212,2588 702,2570 702,2715 1212,2733 1713,2737"/>
+                <Baseline points="702,2690 1212,2708 1713,2712"/>
+                <TextEquiv>
+                    <Unicode>Mert von Starnberg.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Küepach selbsten aūf seinen
+vncosten Richten. Volgends
+den Aūgenschein Einzenemen.
+Jezt Volgen die Taūff
+vnd Zūenämen. der 
+Rō: Kaȳ: Mht etc. wider¬
+tail dero Rebelln deß¬
+wegen offne Kaȳ: de¬
+clarations Mandata
+Aūsganngen
+Im Ersten Mandat.
+Hainrich Matheüs von 
+Thūrn.
+Geōrg Anndre von Hof¬
+khirchen.
+Lūdwig von Starnberg.
+Mert von Starnberg.</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_24d151a7-fffd-4f11-9111-0d28a5349357" custom="readingOrder {index:2;} structure {type:marginalia;}">
+            <Coords points="71,850 578,850 578,1084 71,1084"/>
+            <TextLine id="line_8e0a9983-1365-4b62-ba02-da7588246d25" custom="readingOrder {index:0;} structure {type:marginalia;}">
+                <Coords points="567,882 142,886 142,992 567,988"/>
+                <Baseline points="142,968 567,964"/>
+                <TextEquiv>
+                    <Unicode>Rebelln</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_6e455294-8c1e-4f50-8a8c-9dc2f325bf19" custom="readingOrder {index:1;} structure {type:marginalia;}">
+                <Coords points="480,993 164,997 164,1069 480,1065"/>
+                <Baseline points="164,1064 480,1060"/>
+                <TextEquiv>
+                    <Unicode>Nämen.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Rebelln
+Nämen.</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

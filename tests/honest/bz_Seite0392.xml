@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2014-09-25T12:35:48.366+02:00</Created>
+        <LastChange>2018-06-11T15:12:02.922+02:00</LastChange>
+    </Metadata>
+    <Page imageFilename="bz_Seite0392.jpg" imageWidth="2464" imageHeight="3511">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1528722722981" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_f030f79d-0f8b-46a2-907c-aba3b954a3e8"/>
+                <RegionRefIndexed index="1" regionRef="region_d27bc1bf-505e-469a-a469-dfa9bcca70cd"/>
+                <RegionRefIndexed index="2" regionRef="region_cae1928c-16bb-4177-bc79-4ae58c478b3d"/>
+                <RegionRefIndexed index="3" regionRef="region_18a27db6-9562-4b42-a9f5-eeb6f0098a94"/>
+                <RegionRefIndexed index="4" regionRef="region_0f9bdae8-c99d-4c3a-8c75-f7248744bdfb"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion type="page-number" id="region_f030f79d-0f8b-46a2-907c-aba3b954a3e8" custom="readingOrder {index:0;} structure {type:page-number;}">
+            <Coords points="152,134 296,134 296,283 152,283"/>
+            <TextLine id="line_bab9c932-6272-4e47-aec4-332b9ab397e1" custom="readingOrder {index:0;} structure {type:page-number;}">
+                <Coords points="279,175 168,141 168,239 279,273"/>
+                <Baseline points="168,236 279,270"/>
+                <TextEquiv>
+                    <Unicode>197</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>197</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_d27bc1bf-505e-469a-a469-dfa9bcca70cd" custom="readingOrder {index:1;} structure {type:paragraph;}">
+            <Coords points="737,329 1881,329 1872,1226 728,1226"/>
+            <TextLine id="line_2b8fa4bb-9aac-431a-bd0d-2847c99e172a" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1746,318 1420,325 764,347 764,571 1420,549 1746,542"/>
+                <Baseline points="764,546 1420,524 1746,517"/>
+                <TextEquiv>
+                    <Unicode>Den Mūsicandten vnd</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_83604d56-5ecf-4ef6-a5b3-a282f41df679" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1763,560 1417,570 780,577 780,673 1417,666 1763,656"/>
+                <Baseline points="780,647 1417,640 1763,630"/>
+                <TextEquiv>
+                    <Unicode>Khirchen dienern. die</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_b3581a76-e258-404b-b22c-e823016069e6" custom="readingOrder {index:2;} structure {type:paragraph;} abbrev {offset:12; length:9;expansion:firzehalten;}">
+                <Coords points="1824,680 1457,673 784,660 784,760 1457,773 1824,780"/>
+                <Baseline points="784,734 1457,747 1824,754"/>
+                <TextEquiv>
+                    <Unicode>Instrūction firzehalt.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_666c6b9d-154b-4347-90db-989e71b33ddb" custom="readingOrder {index:3;} structure {type:paragraph;}">
+                <Coords points="1760,782 1410,786 805,780 805,879 1410,885 1760,881"/>
+                <Baseline points="805,854 1410,860 1760,856"/>
+                <TextEquiv>
+                    <Unicode>vnd dem Lateinischen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_f7cd89ad-8012-441e-9361-2c4587068bc5" custom="readingOrder {index:4;} structure {type:paragraph;}">
+                <Coords points="1641,890 1401,887 764,879 764,976 1401,984 1641,987"/>
+                <Baseline points="764,949 1401,957 1641,960"/>
+                <TextEquiv>
+                    <Unicode>Schūelmaister. die</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_e601b9fa-834d-452f-8ae3-129259dcaa64" custom="readingOrder {index:5;} structure {type:paragraph;}">
+                <Coords points="1831,981 1426,994 784,965 784,1067 1426,1096 1831,1083"/>
+                <Baseline points="784,1042 1426,1071 1831,1058"/>
+                <TextEquiv>
+                    <Unicode>Pflicht aūf wolhalten</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_b9112a86-6f5b-4bc5-abd1-581957f97c29" custom="readingOrder {index:6;} structure {type:paragraph;}">
+                <Coords points="1218,1101 819,1087 819,1171 1218,1185"/>
+                <Baseline points="819,1157 1218,1171"/>
+                <TextEquiv>
+                    <Unicode>Zūgeben. </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Den Mūsicandten vnd
+Khirchen dienern. die
+Instrūction firzehalt.
+vnd dem Lateinischen
+Schūelmaister. die
+Pflicht aūf wolhalten
+Zūgeben. </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_cae1928c-16bb-4177-bc79-4ae58c478b3d" custom="readingOrder {index:2;} structure {type:marginalia;}">
+            <Coords points="94,425 720,425 720,659 94,659"/>
+            <TextLine id="line_beb92703-bd84-4b94-991d-6c84b4cb5d41" custom="readingOrder {index:0;} structure {type:marginalia;} abbrev {offset:0; length:8;expansion:Mūsicanten;}">
+                <Coords points="686,462 130,468 130,590 686,584"/>
+                <Baseline points="130,567 686,561"/>
+                <TextEquiv>
+                    <Unicode>Mūsicant</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Mūsicant</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_18a27db6-9562-4b42-a9f5-eeb6f0098a94" custom="readingOrder {index:3;} structure {type:paragraph;}">
+            <Coords points="741,1315 2018,1315 2018,2715 741,2715"/>
+            <TextLine id="line_da726853-5f78-436c-93bc-864ef65c6165" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1809,1374 1379,1378 754,1358 754,1525 1379,1545 1809,1541"/>
+                <Baseline points="754,1503 1379,1523 1809,1519"/>
+                <TextEquiv>
+                    <Unicode>Der wiert am Creüz</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_391cf22d-876b-4a09-83fc-0b7e3ee58249" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1777,1548 1409,1551 779,1541 779,1634 1409,1644 1777,1641"/>
+                <Baseline points="779,1604 1409,1614 1777,1611"/>
+                <TextEquiv>
+                    <Unicode>Felix FeigenPūz hat</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_fdcfcd02-dc3a-4f7f-903e-f51030de764c" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1751,1650 1557,1639 789,1633 789,1740 1557,1746 1751,1757"/>
+                <Baseline points="789,1717 1557,1723 1751,1734"/>
+                <TextEquiv>
+                    <Unicode>in haltūng Geörg</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_d5a3a4a5-d9f6-457f-915a-dea939942052" custom="readingOrder {index:3;} structure {type:paragraph;}">
+                <Coords points="1830,1762 1550,1762 828,1748 828,1843 1550,1857 1830,1857"/>
+                <Baseline points="828,1813 1550,1827 1830,1827"/>
+                <TextEquiv>
+                    <Unicode>Wilden Peckhen hoch¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_517c9a04-5686-4e5c-9330-27c755db894d" custom="readingOrder {index:4;} structure {type:paragraph;}">
+                <Coords points="1928,1864 1528,1847 794,1832 794,1940 1528,1955 1928,1972"/>
+                <Baseline points="794,1917 1528,1932 1928,1949"/>
+                <TextEquiv>
+                    <Unicode>zeit. Siben Tisch volckhs</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_4f4c7a81-0d4e-4c11-be92-01514eb50a7c" custom="readingOrder {index:5;} structure {type:paragraph;}">
+                <Coords points="1706,1974 801,1977 801,2071 1706,2068"/>
+                <Baseline points="801,2041 1706,2038"/>
+                <TextEquiv>
+                    <Unicode>gespeist. vnd Also</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_bb6aa794-efbb-4d3c-8716-4634e590be96" custom="readingOrder {index:6;} structure {type:paragraph;}">
+                <Coords points="1741,2077 817,2072 817,2184 1741,2189"/>
+                <Baseline points="817,2156 1741,2161"/>
+                <TextEquiv>
+                    <Unicode>v̈ber die ordnūng</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_a5a8b8ed-adbf-45dd-b1aa-2cd7463fa3a5" custom="readingOrder {index:7;} structure {type:paragraph;}">
+                <Coords points="1861,2191 1466,2185 800,2195 800,2302 1466,2292 1861,2298"/>
+                <Baseline points="800,2274 1466,2264 1861,2270"/>
+                <TextEquiv>
+                    <Unicode>treten, Ist Ainmals</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_0ade8980-d52d-4d3d-8169-522a40c6efb4" custom="readingOrder {index:8;} structure {type:paragraph;}">
+                <Coords points="1752,2308 1458,2304 805,2302 805,2407 1458,2409 1752,2413"/>
+                <Baseline points="805,2380 1458,2382 1752,2386"/>
+                <TextEquiv>
+                    <Unicode>dūrch herrn Statt¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_e1e51727-c008-4a51-8b5c-8ee622a8e2f4" custom="readingOrder {index:9;} structure {type:paragraph;}">
+                <Coords points="1811,2415 1551,2419 796,2410 796,2517 1551,2526 1811,2522"/>
+                <Baseline points="796,2487 1551,2496 1811,2492"/>
+                <TextEquiv>
+                    <Unicode>vnd Lanndtrichter Per</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_a01c8586-7b93-44e7-880e-4de2c3f761dd" custom="readingOrder {index:10;} structure {type:paragraph;} abbrev {offset:3; length:2;expansion:florin;} abbrev {offset:15; length:4;expansion:worden;}">
+                <Coords points="1886,2521 1468,2532 808,2533 808,2641 1468,2640 1886,2629"/>
+                <Baseline points="808,2617 1468,2616 1886,2605"/>
+                <TextEquiv>
+                    <Unicode>10 fl gestraff word. </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Der wiert am Creüz
+Felix FeigenPūz hat
+in haltūng Geörg
+Wilden Peckhen hoch¬
+zeit. Siben Tisch volckhs
+gespeist. vnd Also
+v̈ber die ordnūng
+treten, Ist Ainmals
+dūrch herrn Statt¬
+vnd Lanndtrichter Per
+10 fl gestraff word. </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_0f9bdae8-c99d-4c3a-8c75-f7248744bdfb" custom="readingOrder {index:4;} structure {type:marginalia;}">
+            <Coords points="99,1497 740,1497 740,1842 99,1842"/>
+            <TextLine id="line_4798b53c-8a4d-4063-b80f-78f612f4f43f" custom="readingOrder {index:0;} structure {type:marginalia;}">
+                <Coords points="674,1531 110,1523 110,1622 674,1630"/>
+                <Baseline points="110,1600 674,1608"/>
+                <TextEquiv>
+                    <Unicode>Wirts am</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_03ef1c65-3d46-41b6-a188-4bc0b9fbe42d" custom="readingOrder {index:1;} structure {type:marginalia;}">
+                <Coords points="714,1629 129,1635 129,1728 714,1722"/>
+                <Baseline points="129,1697 714,1691"/>
+                <TextEquiv>
+                    <Unicode>Creiz Straff</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1b0634ca-9974-4ee7-9e22-355d52e9c903" custom="readingOrder {index:2;} structure {type:marginalia;} abbrev {offset:6; length:3;expansion:florin;}">
+                <Coords points="583,1726 99,1735 99,1827 583,1818"/>
+                <Baseline points="99,1822 583,1813"/>
+                <TextEquiv>
+                    <Unicode>—: 10 fl.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Wirts am
+Creiz Straff
+—: 10 fl.</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

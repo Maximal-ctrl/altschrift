@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2014-09-25T12:35:47.991+02:00</Created>
+        <LastChange>2018-06-11T15:08:29.672+02:00</LastChange>
+    </Metadata>
+    <Page imageFilename="bz_Seite0381.jpg" imageWidth="2338" imageHeight="3511">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1528722509728" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_47ca9819-ea5f-479b-9bd2-da2507f9c24a"/>
+                <RegionRefIndexed index="1" regionRef="region_21e7a0ef-5d02-41be-95b2-015f2d0823fb"/>
+                <RegionRefIndexed index="2" regionRef="region_21a36a7d-8e3c-4a7d-88a5-60ab4aed3ac0"/>
+                <RegionRefIndexed index="3" regionRef="region_274a07fc-a333-4cbf-85e5-354baffba0f9"/>
+                <RegionRefIndexed index="4" regionRef="region_e02a8008-3448-42c2-b25a-084440df83a2"/>
+                <RegionRefIndexed index="5" regionRef="region_820c4acd-a3c3-404f-a7b7-99946827e897"/>
+                <RegionRefIndexed index="6" regionRef="region_f388a41a-b54a-4253-976a-1336f2143ddc"/>
+                <RegionRefIndexed index="7" regionRef="region_b4d352ba-bf6d-447f-bd1a-0da06cd68117"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion type="page-number" id="region_47ca9819-ea5f-479b-9bd2-da2507f9c24a" custom="readingOrder {index:0;} structure {type:page-number;}">
+            <Coords points="1679,128 1876,128 1876,256 1679,256"/>
+            <TextLine id="line_d6f93b87-88b8-4ac7-8ee2-8152c1a33958" custom="readingOrder {index:0;} structure {type:page-number;}">
+                <Coords points="1857,157 1693,141 1693,214 1857,230"/>
+                <Baseline points="1693,206 1857,222"/>
+                <TextEquiv>
+                    <Unicode>191</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>191</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_21e7a0ef-5d02-41be-95b2-015f2d0823fb" custom="readingOrder {index:1;} structure {type:paragraph;}">
+            <Coords points="629,375 1720,375 1720,764 629,764"/>
+            <TextLine id="line_e2655662-6bae-4c6f-a0cb-bf459e8bc55f" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1683,415 1326,401 638,413 638,532 1326,520 1683,534"/>
+                <Baseline points="638,505 1326,493 1683,507"/>
+                <TextEquiv>
+                    <Unicode>Als well man seiner aūf</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_ce779083-b3f3-486a-9af8-4f1aaae5f8ae" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1681,538 1297,525 688,540 688,643 1297,628 1681,641"/>
+                <Baseline points="688,615 1297,600 1681,613"/>
+                <TextEquiv>
+                    <Unicode>khonnfftige veränderūng</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_7cb5b940-9605-47d0-b894-553342320989" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1312,634 1036,640 670,649 670,737 1036,728 1312,722"/>
+                <Baseline points="670,728 1036,719 1312,713"/>
+                <TextEquiv>
+                    <Unicode>Ingedenckh sein. </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Als well man seiner aūf
+khonnfftige veränderūng
+Ingedenckh sein. </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_21a36a7d-8e3c-4a7d-88a5-60ab4aed3ac0" custom="readingOrder {index:2;} structure {type:paragraph;}">
+            <Coords points="550,924 1763,924 1763,1476 550,1476"/>
+            <TextLine id="line_0331085c-07d5-417c-af3a-04fc3033f210" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1754,1004 1277,992 625,995 625,1207 1277,1204 1754,1216"/>
+                <Baseline points="625,1181 1277,1178 1754,1190"/>
+                <TextEquiv>
+                    <Unicode>Cristoff Gūstātscher Pinter</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_7052d154-6dbd-401a-8062-51730ab90638" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1671,1222 1296,1215 687,1222 687,1326 1296,1319 1671,1326"/>
+                <Baseline points="687,1294 1296,1287 1671,1294"/>
+                <TextEquiv>
+                    <Unicode>ob Vels. Pitet vmb die In¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_4688a139-3bc4-4bfc-86f0-0150a9bf4255" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1734,1333 1295,1308 685,1304 685,1406 1295,1410 1734,1435"/>
+                <Baseline points="685,1393 1295,1397 1734,1422"/>
+                <TextEquiv>
+                    <Unicode>wonūng, ist Abgschlagen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Cristoff Gūstātscher Pinter
+ob Vels. Pitet vmb die In¬
+wonūng, ist Abgschlagen</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_274a07fc-a333-4cbf-85e5-354baffba0f9" custom="readingOrder {index:3;} structure {type:marginalia;}">
+            <Coords points="110,1103 541,1103 541,1386 110,1386"/>
+            <TextLine id="line_9bf014e1-998e-43ec-8671-ad34e621f189" custom="readingOrder {index:0;} structure {type:marginalia;}">
+                <Coords points="468,1137 121,1139 121,1243 468,1241"/>
+                <Baseline points="121,1220 468,1218"/>
+                <TextEquiv>
+                    <Unicode>Cristoff</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1e978b38-010c-4aad-a2c2-026e1592bb5d" custom="readingOrder {index:1;} structure {type:marginalia;} abbrev {offset:0; length:9;expansion:Gūstātscher;}">
+                <Coords points="519,1244 153,1248 153,1330 519,1326"/>
+                <Baseline points="153,1312 519,1308"/>
+                <TextEquiv>
+                    <Unicode>Gūstātsch. </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Cristoff
+Gūstātsch. </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_e02a8008-3448-42c2-b25a-084440df83a2" custom="readingOrder {index:4;} structure {type:paragraph;}">
+            <Coords points="632,1488 2033,1488 2033,2255 632,2255"/>
+            <TextLine id="line_4030023b-34ca-4cad-b4c1-bbc267231650" custom="readingOrder {index:0;} structure {type:paragraph;} abbrev {offset:12; length:8;expansion:Tagwercher;}">
+                <Coords points="1806,1576 1518,1554 1340,1539 695,1524 695,1753 1340,1768 1518,1783 1806,1805"/>
+                <Baseline points="695,1729 1340,1744 1518,1759 1806,1781"/>
+                <TextEquiv>
+                    <Unicode>Hans hūeber Tagwerch</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_f1c6d7e0-23e0-43f3-8073-5e2722d80b31" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1802,1811 1285,1779 691,1761 691,1853 1285,1871 1802,1903"/>
+                <Baseline points="691,1828 1285,1846 1802,1878"/>
+                <TextEquiv>
+                    <Unicode>Pitet vmb die Inwonūng</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_4651ca1c-07d2-4424-92cd-f7864e625394" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1881,1909 1414,1874 700,1856 700,1956 1414,1974 1881,2009"/>
+                <Baseline points="700,1927 1414,1945 1881,1980"/>
+                <TextEquiv>
+                    <Unicode>Hat Sibtsal. vnd von seiner</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_5371ad64-b7a6-43cd-9d92-52040d9eaf22" custom="readingOrder {index:3;} structure {type:paragraph;}">
+                <Coords points="2005,2016 1500,1966 690,1951 690,2055 1500,2070 2005,2120"/>
+                <Baseline points="690,2034 1500,2049 2005,2099"/>
+                <TextEquiv>
+                    <Unicode>obrigkhait seines verhaltens</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_fa15be9d-8c2f-4316-914c-d91f2912f27c" custom="readingOrder {index:4;} structure {type:paragraph;}">
+                <Coords points="1860,2126 1386,2086 711,2067 711,2138 1386,2157 1860,2197"/>
+                <Baseline points="711,2127 1386,2146 1860,2186"/>
+                <TextEquiv>
+                    <Unicode>Abschid, ist aūf wolhalten</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_17037a41-30c3-464d-a831-1209c4439ef0" custom="readingOrder {index:5;} structure {type:paragraph;}">
+                <Coords points="1157,2200 687,2188 687,2224 1157,2236"/>
+                <Baseline points="687,2218 1157,2230"/>
+                <TextEquiv>
+                    <Unicode>gewilligt. </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Hans hūeber Tagwerch
+Pitet vmb die Inwonūng
+Hat Sibtsal. vnd von seiner
+obrigkhait seines verhaltens
+Abschid, ist aūf wolhalten
+gewilligt. </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_820c4acd-a3c3-404f-a7b7-99946827e897" custom="readingOrder {index:5;} structure {type:marginalia;}">
+            <Coords points="80,1664 620,1664 620,1886 80,1886"/>
+            <TextLine id="line_782db9b4-d854-4444-a566-5cb7d4ca7bec" custom="readingOrder {index:0;} structure {type:marginalia;} abbrev {offset:5; length:4;expansion:hūeber;}">
+                <Coords points="592,1703 94,1709 94,1831 592,1825"/>
+                <Baseline points="94,1813 592,1807"/>
+                <TextEquiv>
+                    <Unicode>Hans hūeb.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Hans hūeb.</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_f388a41a-b54a-4253-976a-1336f2143ddc" custom="readingOrder {index:6;} structure {type:paragraph;}">
+            <Coords points="640,2310 1941,2310 1941,2691 640,2691"/>
+            <TextLine id="line_9d843d32-dd1b-47a4-8c39-bfe563c77048" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1903,2370 1381,2333 647,2334 647,2499 1381,2498 1903,2535"/>
+                <Baseline points="647,2472 1381,2471 1903,2508"/>
+                <TextEquiv>
+                    <Unicode>hans Knob Statfronbot Pitet</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_8f93c0df-b8e6-4006-9102-5dfb5053cc17" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1937,2541 1370,2504 685,2504 685,2599 1370,2599 1937,2636"/>
+                <Baseline points="685,2581 1370,2581 1937,2618"/>
+                <TextEquiv>
+                    <Unicode>vmb ain Ergezlichhait, wegen </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>hans Knob Statfronbot Pitet
+vmb ain Ergezlichhait, wegen </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_b4d352ba-bf6d-447f-bd1a-0da06cd68117" custom="readingOrder {index:7;} structure {type:marginalia;}">
+            <Coords points="74,2345 629,2345 629,2505 74,2505"/>
+            <TextLine id="line_d9fb3780-85d9-48f7-8aef-00a8d47a5284" custom="readingOrder {index:0;} structure {type:marginalia;}">
+                <Coords points="616,2378 111,2390 111,2497 616,2485"/>
+                <Baseline points="111,2494 616,2482"/>
+                <TextEquiv>
+                    <Unicode>Statfronbot</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Statfronbot</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

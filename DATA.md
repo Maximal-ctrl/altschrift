@@ -16,7 +16,9 @@
 
 Die **aufbereiteten Zeilen** (Graustufen, 40 px hoch, mit Transkription) liegen in `training/real/*.npz`; große Dateien sind in `*.partN.npz` geteilt.
 Die Rohdaten (Seitenbilder, ≈ 1,6 GB) sind wegen der Größe nicht enthalten; `training/prepare_real.py` erzeugt die Zeilen daraus neu.
-Die Testseiten in `tests/data/` stammen aus denselben Quellen (`m*.jpg`: Herrnhuter Gemein-Nachrichten/SLUB, `Seite*.jpg`: Ratsprotokolle Bozen) und stehen unter deren Lizenzen.
+Die Testseiten in `tests/data/` stammen aus denselben Quellen (`m*.jpg`: Herrnhuter Gemein-Nachrichten/SLUB, `Seite*.jpg`: Ratsprotokolle Bozen) und stehen unter deren Lizenzen. Achtung: Die Zeilen von `m*.jpg` sind zu ~90 % auch Trainingszeilen – diese Seiten messen also nicht ehrlich.
+
+**Ehrlicher Seitentest** `tests/honest/`: 10 Seiten aus dem Prüfteil der Bozener Ratsprotokolle (nie trainiert), auf den transkribierten Bereich zugeschnitten. Lokal zusätzlich 6 bayerische Seiten 1806–1894 aus [doi:10.5281/zenodo.17252677](https://doi.org/10.5281/zenodo.17252677) (Transkriptionen CC BY-NC-SA, deshalb nicht im Repository).
 Wer die Zeilen weitergibt, nennt die Quellen wie in der Tabelle; die mkn-Transkriptionen stehen unter CC BY-SA 4.0 (Weitergabe unter gleichen Bedingungen).
 `models/anchor.json` enthält nur abgeleitete Merkmalsvektoren synthetischer Zeilen (für das Rehearsal beim Lernen im Browser).
 
@@ -33,6 +35,7 @@ Wer die Zeilen weitergibt, nennt die Quellen wie in der Tabelle; die mkn-Transkr
 
 ## Fremd-Software und -Modelle
 
+* **Kraken blla** (Standard-Zeilenfinder von Kraken, B. Kiessling) – Apache 2.0; ONNX-Export von [bremerbjoern/tydning-models](https://huggingface.co/bremerbjoern/tydning-models) (`models/blla.onnx`)
 * **Tesseract** + `tessdata_fast/deu_latf` (Fraktur) – Apache 2.0 (`models/tess/LICENSE-tessdata.txt`), geladen über tesseract.js (Apache 2.0)
 * **ONNX Runtime Web** – MIT
 * **Anthropic SDK** (optional, für Claude) – MIT

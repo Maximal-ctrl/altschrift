@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2014-09-25T12:35:47.616+02:00</Created>
+        <LastChange>2018-06-11T15:05:22.073+02:00</LastChange>
+    </Metadata>
+    <Page imageFilename="bz_Seite0370.jpg" imageWidth="2464" imageHeight="3511">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1528722322137" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_0fd0ef7d-7249-499a-92b3-fc3d193aaddf"/>
+                <RegionRefIndexed index="1" regionRef="region_04e47465-42b6-4504-8eeb-9609ec045b55"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion type="page-number" id="region_0fd0ef7d-7249-499a-92b3-fc3d193aaddf" custom="readingOrder {index:0;} structure {type:page-number;}">
+            <Coords points="90,107 224,107 224,241 90,241"/>
+            <TextLine id="line_0528ec2a-6f2c-4985-a257-3f43531b89cd" custom="readingOrder {index:0;} structure {type:page-number;}">
+                <Coords points="224,141 99,141 99,224 224,224"/>
+                <Baseline points="99,219 224,219"/>
+                <TextEquiv>
+                    <Unicode>186</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>186</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_04e47465-42b6-4504-8eeb-9609ec045b55" custom="readingOrder {index:1;} structure {type:paragraph;}">
+            <Coords points="623,316 1760,313 1766,2752 629,2755"/>
+            <TextLine id="line_16d009d4-8402-47e7-8cd3-345bc56066dc" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1719,333 1328,333 703,328 703,550 1328,555 1719,555"/>
+                <Baseline points="703,475 1328,480 1719,480"/>
+                <TextEquiv>
+                    <Unicode>Joachim Bockhshorner.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_f62ee50f-ee6b-42a7-b525-4cb5867c4ac2" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1512,571 777,571 777,859 1512,859"/>
+                <Baseline points="777,783 1512,783"/>
+                <TextEquiv>
+                    <Unicode>Melchior Khein.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_fec0673f-4400-41e0-a921-71b4af6c45d6" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1606,875 1215,868 725,868 725,1159 1215,1159 1606,1166"/>
+                <Baseline points="725,1082 1215,1082 1606,1089"/>
+                <TextEquiv>
+                    <Unicode>Jonas HillePranndt.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_265514d1-f08f-4eae-9fe7-7be58dd65021" custom="readingOrder {index:3;} structure {type:paragraph;}">
+                <Coords points="1676,1180 1153,1173 724,1182 724,1492 1153,1483 1676,1490"/>
+                <Baseline points="724,1399 1153,1390 1676,1397"/>
+                <TextEquiv>
+                    <Unicode>Ernreich Ernreüter</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_bc84a73c-f394-4d0a-aad7-05ff289f6aac" custom="readingOrder {index:4;} structure {type:paragraph;}">
+                <Coords points="1651,1503 1289,1505 712,1511 712,1858 1289,1852 1651,1850"/>
+                <Baseline points="712,1772 1289,1766 1651,1764"/>
+                <TextEquiv>
+                    <Unicode>Joachim Ernreūter</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_f9cb55a0-0246-49d5-a786-a799a6801d12" custom="readingOrder {index:5;} structure {type:paragraph;}">
+                <Coords points="1369,1876 1124,1868 699,1857 699,2166 1124,2177 1369,2185"/>
+                <Baseline points="699,2098 1124,2109 1369,2117"/>
+                <TextEquiv>
+                    <Unicode>Adam Polain</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_fb65ee31-be2f-4f30-b7f3-8c2d72001d29" custom="readingOrder {index:6;} structure {type:paragraph;}">
+                <Coords points="1728,2194 1155,2200 653,2194 653,2455 1155,2461 1728,2455"/>
+                <Baseline points="653,2385 1155,2391 1728,2385"/>
+                <TextEquiv>
+                    <Unicode>Otto Fridrich Geȳer.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_a29cf75f-152f-4a04-b457-d30aba3f7d30" custom="readingOrder {index:7;} structure {type:paragraph;}">
+                <Coords points="1406,2467 740,2475 740,2691 1406,2683"/>
+                <Baseline points="740,2671 1406,2663"/>
+                <TextEquiv>
+                    <Unicode>Vlrich Leisster.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Joachim Bockhshorner.
+Melchior Khein.
+Jonas HillePranndt.
+Ernreich Ernreüter
+Joachim Ernreūter
+Adam Polain
+Otto Fridrich Geȳer.
+Vlrich Leisster.</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

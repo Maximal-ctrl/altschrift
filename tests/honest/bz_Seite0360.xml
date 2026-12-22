@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2014-09-25T12:35:47.257+02:00</Created>
+        <LastChange>2018-06-11T15:01:55.426+02:00</LastChange>
+    </Metadata>
+    <Page imageFilename="bz_Seite0360.jpg" imageWidth="2464" imageHeight="3511">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1528722115488" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_513721d2-277d-47d1-8868-94c80e376913"/>
+                <RegionRefIndexed index="1" regionRef="region_545d1158-ba8a-457c-9f5c-d3440e45ef68"/>
+                <RegionRefIndexed index="2" regionRef="region_e6bf3f54-ce1a-4524-8929-f35e757a4f4b"/>
+                <RegionRefIndexed index="3" regionRef="region_4907e483-9f87-417c-81d7-f310de8a90e1"/>
+                <RegionRefIndexed index="4" regionRef="region_8556fff1-58c2-4f3b-9452-afd703253149"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion type="page-number" id="region_513721d2-277d-47d1-8868-94c80e376913" custom="readingOrder {index:0;} structure {type:page-number;}">
+            <Coords points="126,116 295,116 295,265 126,265"/>
+            <TextLine id="line_a7498435-1eb8-44d7-9b78-0a590f6b834b" custom="readingOrder {index:0;} structure {type:page-number;}">
+                <Coords points="260,141 134,154 134,246 260,233"/>
+                <Baseline points="134,240 260,227"/>
+                <TextEquiv>
+                    <Unicode>180</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>180</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_545d1158-ba8a-457c-9f5c-d3440e45ef68" custom="readingOrder {index:1;} structure {type:paragraph;}">
+            <Coords points="646,375 1915,375 1915,2243 646,2243"/>
+            <TextLine id="line_8ca3dcb3-6063-4475-b9a0-a87cc000a1b2" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1702,422 1257,422 756,419 756,556 1257,559 1702,559"/>
+                <Baseline points="756,528 1257,531 1702,531"/>
+                <TextEquiv>
+                    <Unicode>vnd Aūsgeben Zūūerhalt</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_8d2c36a0-3b94-44f5-ba74-790ee4adbddd" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1758,565 1300,557 780,544 780,647 1300,660 1758,668"/>
+                <Baseline points="780,623 1300,636 1758,644"/>
+                <TextEquiv>
+                    <Unicode>habe. Abgehört, ist Also</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_2688bd36-3862-464c-9330-8a7e8cd66b06" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1288,674 763,672 763,804 1288,806"/>
+                <Baseline points="763,739 1288,741"/>
+                <TextEquiv>
+                    <Unicode>Zūiberschickh.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_a5363b22-1641-4b81-bae9-d1a5bc9b5aa0" custom="readingOrder {index:3;} structure {type:paragraph;} abbrev {offset:20; length:2;expansion:Gnaden;}">
+                <Coords points="1832,818 1410,820 735,815 735,1020 1410,1025 1832,1023"/>
+                <Baseline points="735,997 1410,1002 1832,1000"/>
+                <TextEquiv>
+                    <Unicode>Aber Ain CoPȳ an Ir G:</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_e14df655-0846-4b65-aef3-e8436bf43980" custom="readingOrder {index:4;} structure {type:paragraph;}">
+                <Coords points="1776,1016 1417,1031 745,1026 745,1118 1417,1123 1776,1108"/>
+                <Baseline points="745,1091 1417,1096 1776,1081"/>
+                <TextEquiv>
+                    <Unicode>Herr Lanndthaūbtmann</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_4437bddb-afc6-4212-9846-a8df81d41e89" custom="readingOrder {index:5;} structure {type:paragraph;}">
+                <Coords points="1865,1097 1403,1129 801,1125 801,1225 1403,1229 1865,1197"/>
+                <Baseline points="801,1200 1403,1204 1865,1172"/>
+                <TextEquiv>
+                    <Unicode>den Cristoffen Grūsstner</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_bf3881f0-0aaf-43f8-ad5a-737068aa77e7" custom="readingOrder {index:6;} structure {type:paragraph;}">
+                <Coords points="1844,1209 1322,1232 774,1235 774,1335 1322,1332 1844,1309"/>
+                <Baseline points="774,1307 1322,1304 1844,1281"/>
+                <TextEquiv>
+                    <Unicode>Betreffent. Abgehōrdt.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_8803d358-3776-418b-9150-0a8ec9247f7e" custom="readingOrder {index:7;} structure {type:paragraph;}">
+                <Coords points="1801,1321 1370,1334 762,1341 762,1443 1370,1436 1801,1423"/>
+                <Baseline points="762,1419 1370,1412 1801,1399"/>
+                <TextEquiv>
+                    <Unicode>hat dabei Zūverbleiben.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_04a8558a-ee9c-4b76-992e-efecba2f9aad" custom="readingOrder {index:8;} structure {type:paragraph;}">
+                <Coords points="1813,1435 1411,1448 777,1449 777,1544 1411,1543 1813,1530"/>
+                <Baseline points="777,1517 1411,1516 1813,1503"/>
+                <TextEquiv>
+                    <Unicode>soll Also Aūsgefertigt:</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_7f672855-1e0b-41f3-af35-25f3e14b8a15" custom="readingOrder {index:9;} structure {type:paragraph;}">
+                <Coords points="1761,1545 1398,1549 787,1550 787,1653 1398,1652 1761,1648"/>
+                <Baseline points="787,1627 1398,1626 1761,1622"/>
+                <TextEquiv>
+                    <Unicode>v̄berschickht: Allain die </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_13f199a6-3be8-4b5a-992d-d6cd1a590607" custom="readingOrder {index:10;} structure {type:paragraph;}">
+                <Coords points="1787,1645 1366,1659 779,1655 779,1755 1366,1759 1787,1745"/>
+                <Baseline points="779,1728 1366,1732 1787,1718"/>
+                <TextEquiv>
+                    <Unicode>vnndterschreibūng Also:</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_54f02264-62e0-4107-a0a7-4acc51cfbfa3" custom="readingOrder {index:11;} structure {type:paragraph;}">
+                <Coords points="1768,1752 1253,1755 747,1765 747,1866 1253,1856 1768,1853"/>
+                <Baseline points="747,1841 1253,1831 1768,1828"/>
+                <TextEquiv>
+                    <Unicode>N. Būrgermaisster: vnd</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_be19c32a-7f1f-41d4-97d3-2094aa99a96d" custom="readingOrder {index:12;} structure {type:paragraph;}">
+                <Coords points="1754,1868 1315,1872 764,1872 764,1969 1315,1969 1754,1965"/>
+                <Baseline points="764,1942 1315,1942 1754,1938"/>
+                <TextEquiv>
+                    <Unicode>gannzer Adelich. vnd Er¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_a79c9e26-bb2f-4ca6-a651-ae69bf890256" custom="readingOrder {index:13;} structure {type:paragraph;}">
+                <Coords points="1775,1965 1440,1975 783,1976 783,2081 1440,2080 1775,2070"/>
+                <Baseline points="783,2053 1440,2052 1775,2042"/>
+                <TextEquiv>
+                    <Unicode>samer Rath der Statt</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_526cf38a-057e-4514-a7fc-1234d2b4fb0a" custom="readingOrder {index:14;} structure {type:paragraph;} abbrev {offset:15; length:4;expansion:werden;}">
+                <Coords points="1795,2062 1366,2080 753,2087 753,2185 1366,2178 1795,2160"/>
+                <Baseline points="753,2166 1366,2159 1795,2141"/>
+                <TextEquiv>
+                    <Unicode>Bozen, gericht werd. </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>vnd Aūsgeben Zūūerhalt
+habe. Abgehört, ist Also
+Zūiberschickh.
+Aber Ain CoPȳ an Ir G:
+Herr Lanndthaūbtmann
+den Cristoffen Grūsstner
+Betreffent. Abgehōrdt.
+hat dabei Zūverbleiben.
+soll Also Aūsgefertigt:
+v̄berschickht: Allain die 
+vnndterschreibūng Also:
+N. Būrgermaisster: vnd
+gannzer Adelich. vnd Er¬
+samer Rath der Statt
+Bozen, gericht werd. </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_e6bf3f54-ce1a-4524-8929-f35e757a4f4b" custom="readingOrder {index:2;} structure {type:marginalia;}">
+            <Coords points="71,912 636,912 636,1084 71,1084"/>
+            <TextLine id="line_7df05f04-88af-4f07-8653-49bced11954b" custom="readingOrder {index:0;} structure {type:marginalia;}">
+                <Coords points="621,946 99,952 99,1054 621,1048"/>
+                <Baseline points="99,1044 621,1038"/>
+                <TextEquiv>
+                    <Unicode>Grūsstner</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Grūsstner</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_4907e483-9f87-417c-81d7-f310de8a90e1" custom="readingOrder {index:3;} structure {type:paragraph;}">
+            <Coords points="683,2293 1881,2293 1881,2720 683,2720"/>
+            <TextLine id="line_4fc778ff-154d-4491-8e0b-64a15bd908f3" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1830,2339 1472,2346 721,2339 721,2487 1472,2494 1830,2487"/>
+                <Baseline points="721,2462 1472,2469 1830,2462"/>
+                <TextEquiv>
+                    <Unicode>Widerūmben Zween Regi¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_9a61f243-9d5c-4ab7-a0ee-2c1327fff417" custom="readingOrder {index:1;} structure {type:paragraph;}">
+                <Coords points="1786,2500 1317,2494 800,2492 800,2588 1317,2590 1786,2596"/>
+                <Baseline points="800,2563 1317,2565 1786,2571"/>
+                <TextEquiv>
+                    <Unicode>ments beūelch. vom: 16.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_b1fb342f-de5a-475c-ad2c-114b2f3a1042" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1817,2594 1345,2602 797,2601 797,2683 1345,2684 1817,2676"/>
+                <Baseline points="797,2671 1345,2672 1817,2664"/>
+                <TextEquiv>
+                    <Unicode>vnd. 30. Octobris dis </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Widerūmben Zween Regi¬
+ments beūelch. vom: 16.
+vnd. 30. Octobris dis </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_8556fff1-58c2-4f3b-9452-afd703253149" custom="readingOrder {index:4;} structure {type:marginalia;}">
+            <Coords points="68,2371 676,2371 676,2719 68,2719"/>
+            <TextLine id="line_29fbde84-d9b6-491b-a7d1-5e123aba8fd9" custom="readingOrder {index:0;} structure {type:marginalia;}">
+                <Coords points="611,2371 430,2374 113,2408 113,2507 430,2473 611,2463"/>
+                <Baseline points="113,2492 430,2458 611,2448"/>
+                <TextEquiv>
+                    <Unicode>Rebelln</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_328ee9ce-9e97-4eb4-b8b1-d511bb462a40" custom="readingOrder {index:1;} structure {type:marginalia;}">
+                <Coords points="576,2491 359,2506 142,2510 142,2571 359,2567 576,2552"/>
+                <Baseline points="142,2552 359,2548 576,2533"/>
+                <TextEquiv>
+                    <Unicode>vnd versich¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_804fb1ed-345a-4947-be25-955ef922a5d1" custom="readingOrder {index:2;} structure {type:marginalia;}">
+                <Coords points="598,2550 141,2575 141,2648 598,2623"/>
+                <Baseline points="141,2628 598,2603"/>
+                <TextEquiv>
+                    <Unicode>erūng des</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_c221242b-9d8d-44b0-a4bf-685d47a04f92" custom="readingOrder {index:3;} structure {type:marginalia;} abbrev {offset:7; length:4;expansion:betreffent;}">
+                <Coords points="611,2636 473,2636 119,2653 119,2712 473,2695 611,2695"/>
+                <Baseline points="119,2710 473,2693 611,2693"/>
+                <TextEquiv>
+                    <Unicode>Landts bet:</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Rebelln
+vnd versich¬
+erūng des
+Landts bet:</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

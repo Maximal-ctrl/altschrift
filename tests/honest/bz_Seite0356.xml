@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>TRP</Creator>
+        <Created>2014-09-25T12:35:47.147+02:00</Created>
+        <LastChange>2018-06-13T09:56:00.706+02:00</LastChange>
+    </Metadata>
+    <Page imageFilename="bz_Seite0356.jpg" imageWidth="2464" imageHeight="3511">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1528876560770" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="region_7b4bf17b-3dde-4a48-ab5c-e1e3a557b17e"/>
+                <RegionRefIndexed index="1" regionRef="region_0c506a2c-3cb0-4881-9933-105a3d16f15c"/>
+                <RegionRefIndexed index="2" regionRef="region_e4badab9-096d-48a1-b529-0189c18e7e0c"/>
+                <RegionRefIndexed index="3" regionRef="region_c1725c23-3aec-4bfd-aaf7-eb909d34bc99"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion type="page-number" id="region_7b4bf17b-3dde-4a48-ab5c-e1e3a557b17e" custom="readingOrder {index:0;} structure {type:page-number;}">
+            <Coords points="86,119 231,119 231,280 86,280"/>
+            <TextLine id="line_aa37c43d-fe7a-4b01-b533-b51da713c11d" custom="readingOrder {index:0;} structure {type:page-number;}">
+                <Coords points="99,153 231,141 231,230 99,242"/>
+                <Baseline points="99,230 231,218"/>
+                <TextEquiv>
+                    <Unicode>178</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>178</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_0c506a2c-3cb0-4881-9933-105a3d16f15c" custom="readingOrder {index:1;} structure {type:paragraph;}">
+            <Coords points="732,379 1921,379 1921,1197 732,1197"/>
+            <TextLine id="line_c2dec3a1-f67d-4503-a44c-38aa9eb6d03b" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1661,543 1282,541 748,543 748,420 1282,418 1661,420"/>
+                <Baseline points="748,515 1282,513 1661,515"/>
+                <TextEquiv>
+                    <Unicode>Als Ir Gnaden herrn</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_8eb45796-2060-43d5-bb16-c08f6e0ae94c" custom="readingOrder {index:1;} structure {type:paragraph;} abbrev {offset:16; length:3;expansion:Freyherrn;}">
+                <Coords points="1775,656 1279,646 772,639 772,533 1279,540 1775,550"/>
+                <Baseline points="772,613 1279,620 1775,630"/>
+                <TextEquiv>
+                    <Unicode>Jacoben Khūeen. Fhn etc.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_5cc5c8b3-560d-43f6-8d96-9707c7b6ac4c" custom="readingOrder {index:2;} structure {type:paragraph;}">
+                <Coords points="1842,763 1413,760 791,739 791,639 1413,660 1842,663"/>
+                <Baseline points="791,713 1413,734 1842,737"/>
+                <TextEquiv>
+                    <Unicode>Anndreen Rottenbūecher,</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_155fd313-84ce-4e80-a102-bb84c9e69d1a" custom="readingOrder {index:3;} structure {type:paragraph;}">
+                <Coords points="793,745 1572,769 1572,866 793,842"/>
+                <Baseline points="793,818 1572,842"/>
+                <TextEquiv>
+                    <Unicode>Daūiden Waffner.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_8e5bc076-0b69-413e-94cf-e882936c19db" custom="readingOrder {index:4;} structure {type:paragraph;}">
+                <Coords points="1892,965 1368,965 793,944 793,851 1368,872 1892,872"/>
+                <Baseline points="793,918 1368,939 1892,939"/>
+                <TextEquiv>
+                    <Unicode>Hannsen Schgrafer. Cristoff</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_0aebcac4-2814-47bd-be12-5a4c3bd19733" custom="readingOrder {index:5;} structure {type:paragraph;}">
+                <Coords points="808,950 1701,971 1701,1074 808,1053"/>
+                <Baseline points="808,1023 1701,1044"/>
+                <TextEquiv>
+                    <Unicode>Haimen. vnd Hannsen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_1413c40a-9d65-4603-9dc3-54cfb44afd0c" custom="readingOrder {index:6;} structure {type:paragraph;} abbrev {offset:14; length:6;expansion:gehalten;}">
+                <Coords points="1774,1172 1291,1145 781,1122 781,1030 1291,1053 1774,1080"/>
+                <Baseline points="781,1114 1291,1137 1774,1164"/>
+                <TextEquiv>
+                    <Unicode>Locheman Rath gehalt. </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Als Ir Gnaden herrn
+Jacoben Khūeen. Fhn etc.
+Anndreen Rottenbūecher,
+Daūiden Waffner.
+Hannsen Schgrafer. Cristoff
+Haimen. vnd Hannsen
+Locheman Rath gehalt. </Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="paragraph" id="region_e4badab9-096d-48a1-b529-0189c18e7e0c" custom="readingOrder {index:2;} structure {type:paragraph;}">
+            <Coords points="688,1225 1884,1285 1969,2659 761,2636"/>
+            <TextLine id="line_030a61ac-367b-44fd-ac76-3c9b04b21080" custom="readingOrder {index:0;} structure {type:paragraph;}">
+                <Coords points="1744,1443 1418,1436 763,1426 763,1263 1418,1273 1744,1280"/>
+                <Baseline points="763,1398 1418,1408 1744,1415"/>
+                <TextEquiv>
+                    <Unicode>Erstens die CoPÿ den</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_c16d8e2d-1bc3-42b9-9b37-6209433ca980" custom="readingOrder {index:1;} structure {type:paragraph;} abbrev {offset:14; length:4;expansion:betreffend;}">
+                <Coords points="1758,1553 1451,1541 793,1524 793,1420 1451,1437 1758,1449"/>
+                <Baseline points="793,1498 1451,1515 1758,1527"/>
+                <TextEquiv>
+                    <Unicode>Doctor Carara bet:</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_d35fe1cd-1137-48fd-894c-af5f985ec89f" custom="readingOrder {index:2;} structure {type:paragraph;} abbrev {offset:18; length:3;expansion:hochlöblichen;}">
+                <Coords points="1780,1658 1415,1648 758,1636 758,1537 1415,1549 1780,1559"/>
+                <Baseline points="758,1610 1415,1622 1780,1632"/>
+                <TextEquiv>
+                    <Unicode>Abgehördt. An die hln</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_81fe3920-6552-40ee-bae5-3e49528c9a5c" custom="readingOrder {index:3;} structure {type:paragraph;} abbrev {offset:13; length:6;expansion:Abgangen;}">
+                <Coords points="1742,1763 1399,1763 791,1744 791,1645 1399,1664 1742,1664"/>
+                <Baseline points="791,1717 1399,1736 1729,1739"/>
+                <TextEquiv>
+                    <Unicode>gehaimen Rāt Abgang.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_928582ef-96b7-4c84-98e0-d521781572f0" custom="readingOrder {index:4;} structure {type:paragraph;}">
+                <Coords points="1750,1874 1340,1864 768,1852 768,1747 1340,1759 1750,1769"/>
+                <Baseline points="768,1824 1340,1836 1750,1846"/>
+                <TextEquiv>
+                    <Unicode>Darinnen firnemblich</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_cc09fa7f-4c39-4130-8a8c-f6504c03fd11" custom="readingOrder {index:5;} structure {type:paragraph;} abbrev {offset:14; length:6;expansion:worumben;}">
+                <Coords points="1799,1987 1268,1963 789,1956 789,1850 1268,1857 1799,1881"/>
+                <Baseline points="789,1931 1268,1938 1799,1962"/>
+                <TextEquiv>
+                    <Unicode>dise Motiūen, worūmb</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_4f28e800-1c60-4f95-a251-a781d815149c" custom="readingOrder {index:6;} structure {type:paragraph;}">
+                <Coords points="1802,2089 1478,2075 813,2063 813,1966 1478,1978 1802,1992"/>
+                <Baseline points="813,2036 1478,2048 1802,2062"/>
+                <TextEquiv>
+                    <Unicode>Er Ainsmals Abgwisen</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_cafdf761-1941-43d0-afa0-a7a5b15d9ee9" custom="readingOrder {index:7;} structure {type:paragraph;}">
+                <Coords points="1775,2200 1554,2188 792,2172 792,2067 1554,2083 1775,2095"/>
+                <Baseline points="792,2143 1554,2159 1775,2171"/>
+                <TextEquiv>
+                    <Unicode>einkhomen, Das Er</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_ab699af7-8d98-47e7-9356-be69130374bb" custom="readingOrder {index:8;} structure {type:paragraph;}">
+                <Coords points="1835,2310 1378,2296 827,2286 827,2183 1378,2193 1835,2207"/>
+                <Baseline points="827,2264 1378,2274 1835,2288"/>
+                <TextEquiv>
+                    <Unicode>Carära Allainig welsche.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_19279aa6-aace-4044-b9e4-b925c81244f8" custom="readingOrder {index:9;} structure {type:paragraph;}">
+                <Coords points="1935,2408 1411,2396 806,2394 806,2301 1411,2303 1935,2315"/>
+                <Baseline points="806,2364 1411,2366 1935,2378"/>
+                <TextEquiv>
+                    <Unicode>vnd nit Tÿrolische Personen.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_df13af24-1bbc-4825-ae53-9e38a468f318" custom="readingOrder {index:10;} structure {type:paragraph;}">
+                <Coords points="1806,2524 1418,2510 806,2507 806,2398 1418,2401 1806,2415"/>
+                <Baseline points="806,2483 1418,2486 1806,2500"/>
+                <TextEquiv>
+                    <Unicode>wies sein Potenten ver¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_af1306b7-2254-4512-9721-7cdc39d8e4e1" custom="readingOrder {index:11;} structure {type:paragraph;}">
+                <Coords points="811,2520 1794,2530 1794,2613 811,2603"/>
+                <Baseline points="811,2588 1794,2598"/>
+                <TextEquiv>
+                    <Unicode>mag. Zū dienern hat.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Erstens die CoPÿ den
+Doctor Carara bet:
+Abgehördt. An die hln
+gehaimen Rāt Abgang.
+Darinnen firnemblich
+dise Motiūen, worūmb
+Er Ainsmals Abgwisen
+einkhomen, Das Er
+Carära Allainig welsche.
+vnd nit Tÿrolische Personen.
+wies sein Potenten ver¬
+mag. Zū dienern hat.</Unicode>
+            </TextEquiv>
+        </TextRegion>
+        <TextRegion type="marginalia" id="region_c1725c23-3aec-4bfd-aaf7-eb909d34bc99" custom="readingOrder {index:3;} structure {type:marginalia;}">
+            <Coords points="51,1308 650,1308 650,1555 95,1555"/>
+            <TextLine id="line_23e0d952-72bc-4158-8693-37a6671355f6" custom="readingOrder {index:0;} structure {type:marginalia;}">
+                <Coords points="146,1345 650,1329 650,1434 146,1450"/>
+                <Baseline points="146,1429 650,1413"/>
+                <TextEquiv>
+                    <Unicode>Doctor Car¬</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="line_8374bda4-2578-43b0-9009-5469a5afc958" custom="readingOrder {index:1;} structure {type:marginalia;} abbrev {offset:4; length:4;expansion:betreffend;}">
+                <Coords points="175,1455 574,1439 574,1508 175,1524"/>
+                <Baseline points="175,1514 574,1498"/>
+                <TextEquiv>
+                    <Unicode>ära bet:</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>Doctor Car¬
+ära bet:</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

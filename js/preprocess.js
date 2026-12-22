@@ -267,7 +267,24 @@ export function straighten(canvas, box) {
   return o;
 }
 
+// Zeile entlang ihrer Grundlinie (blla) begradigt ausschneiden: je Bildspalte ein Streifen [y − up, y + dn]
+export function baselineCanvas(canvas, box) {
+  const { bl, up, dn } = box, hh = up + dn;
+  const c = document.createElement('canvas');
+  c.width = box.w; c.height = hh;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  for (let k = 0; k < box.w; k++) {
+    const x = box.x + k;
+    const y0 = Math.round(pathY(bl, x) - up);
+    const a = Math.max(0, y0), b = Math.min(canvas.height, y0 + hh);
+    if (b > a) ctx.drawImage(canvas, x, a, 1, b - a, k, a - y0, 1, b - a);
+  }
+  return c;
+}
+
 export function lineTensor(canvas, box, H = 40) {
+  if (box.bl) { const c0 = baselineCanvas(canvas, box); return lineTensor(c0, { x: 0, y: 0, w: c0.width, h: c0.height }, H); }
   const st = straighten(canvas, box);
   if (st) return lineTensor(st, { x: 0, y: 0, w: st.width, h: st.height }, H);
   if (box.foreign) { const c0 = cleanCrop(canvas, box); return lineTensor(c0, { x: 0, y: 0, w: c0.width, h: c0.height }, H); }
@@ -294,6 +311,7 @@ export function lineTensor(canvas, box, H = 40) {
 }
 
 export function cropDataURL(canvas, box, maxH = 64) {
+  if (box.bl) { const c0 = baselineCanvas(canvas, box); return cropDataURL(c0, { x: 0, y: 0, w: c0.width, h: c0.height }, maxH); }
   const st = straighten(canvas, box);
   if (st) return cropDataURL(st, { x: 0, y: 0, w: st.width, h: st.height }, maxH);
   if (box.foreign) { const c0 = cleanCrop(canvas, box); return cropDataURL(c0, { x: 0, y: 0, w: c0.width, h: c0.height }, maxH); }

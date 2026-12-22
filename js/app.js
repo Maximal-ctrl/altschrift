@@ -7,6 +7,7 @@ import * as CL from './claude.js';
 import { modernize } from './modernize.js';
 import { resolve as resolveFeast } from './kalender.js';
 import { renderGrid, quiz, longS } from './alphabet.js';
+import * as BL from './blla.js';
 import { ABOUT_HTML } from './about.js';
 
 const $ = s => document.querySelector(s);
@@ -374,11 +375,17 @@ async function prepare() {
   step('Schritt 4: Zeilen finden (Projektionsprofil) …');
   const keepManual = state.lines.filter(l => l.manual);
   P.SEG.ry = $('#optTight').checked ? 0.35 : 0.5;  // gemessen: Bozen 1470–1805 42 % → 32 % Fehler, Herrnhut besser mit 0.5
-  const seg = P.segmentPage(gray, mask, parseFloat($('#optSens').value), log);
+  let seg = null;
+  if ($('#optBlla').checked) {
+    step('Schritt 4: Zeilen finden (gelernter Zeilenfinder) …');
+    seg = await BL.findLines(canvas, log);
+    if (seg && !seg.lines.length) seg = null;
+    if (seg) seg.lineHeight = seg.spacing;
+  }
+  if (!seg) { seg = P.segmentPage(gray, mask, parseFloat($('#optSens').value), log); state.mask = seg.mask; }
   const { lines, lineHeight } = seg;
-  state.mask = seg.mask;
   log(`${lines.length} Zeilen gefunden, typischer Zeilenabstand ${lineHeight} px.`);
-  if (!$('#optTight').checked) {
+  if (!$('#optTight').checked && !lines[0]?.bl) {
     let ov = 0;
     for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) {
       const a = lines[i], b = lines[j];
