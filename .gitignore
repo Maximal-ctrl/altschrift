@@ -10,5 +10,4 @@ node_modules/
 .venv/
 *.pyc
 __pycache__
-training/train13.log
 training/train14.log

@@ -1,5 +1,5 @@
 // Service Worker: App offline nutzbar machen (App-Dateien + Modelle + Bibliotheken cachen)
-const CACHE = 'altschrift-ki-v11';
+const CACHE = 'altschrift-ki-v12';
 const CORE = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg',
   'js/app.js', 'js/preprocess.js', 'js/htr.js', 'js/ctc.js', 'js/learn.js', 'js/db.js', 'js/tess.js', 'js/claude.js',

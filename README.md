@@ -119,14 +119,16 @@ Zeichenfehlerrate (CER) – je kleiner, desto besser. Zeilenwerte ohne Sprachmod
 
 | Testmaterial | Fehler |
 |---|---|
-| Synthetische Kurrent-Zeilen | 2,3 % |
+| Synthetische Kurrent-Zeilen (jetzt mit mehr Schriften, u. a. Sütterlin) | 6,4 % |
 | Synthetische Fraktur-Zeilen (Netz) | 1,7 % |
-| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 3,9 % |
+| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 4,1 % |
 | Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 14,5 % |
-| Echte Kurrent-Zeilen, Tübinger Senatsprotokolle 1799–1847 (zurückgehaltene Zeilen) | 27,1 % |
-| Echte Kanzleikurrent, Dresdner Hofdiarium 1653–73 (zurückgehaltene Zeilen) | 18,5 % |
-| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 15,3 % |
-| Ganze echte Seiten inkl. Zeilenfindung und Sprachmodell (8 Testseiten) | 14,6 % |
+| Echte Kurrent-Zeilen, Tübinger Senatsprotokolle 1799–1847 (zurückgehaltene Zeilen) | 26,8 % |
+| Echte Kanzleikurrent, Dresdner Hofdiarium 1653–73 (zurückgehaltene Zeilen) | 18,2 % |
+| Bairische Kanzleischrift, Formularbuch Friedrichs III., 1480er (zurückgehaltene Zeilen) | 29,6 % |
+| Briefe und Tagebücher 1829–1880, Deutsches Textarchiv (zurückgehaltene Zeilen) | 28,9 % |
+| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 15,6 % |
+| Ganze echte Seiten inkl. Zeilenfindung und Sprachmodell (8 Testseiten) | 14,3 % |
 | Beispielbrief Kurrent / Fraktur-Beispiel (Tesseract) | 0 % / ≈ 0 % |
 
 Ehrlich: Bei Seiten mit schrägen, eng verschachtelten Zeilen (Bozen 16. Jh.) ist die **Zeilenfindung** der Engpass
