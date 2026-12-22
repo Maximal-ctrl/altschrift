@@ -86,7 +86,7 @@ def _load_correction_file(path):
 
 def augment_real(img, rnd):
     """Leichte Variation echter Zeilen: Breite, Kontrast, Rauschen."""
-    w = max(8, int(img.shape[1] * rnd.uniform(0.85, 1.15) / 4) * 4)
+    w = max(8, int(img.shape[1] * rnd.uniform(0.85, 1.35) / 4) * 4)  # breiter: enge Schrift liest das Netz gestreckt besser
     im = Image.fromarray(img).resize((w, H), Image.BILINEAR)
     if rnd.random() < 0.5:  # Schräglage (Kursivität) variieren
         sh = rnd.uniform(-0.3, 0.3)

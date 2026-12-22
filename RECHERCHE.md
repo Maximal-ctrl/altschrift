@@ -122,3 +122,9 @@ Quellen: [Wiegel Kurrent](https://www.fontspace.com/wiegel-kurrent-font-f7856), 
 - HTR-United-Katalog durchgesehen. *Bullinger* (165.000 Zeilen, 16. Jh.) und *StABS Ratsbücher* stehen unter CC BY-SA.
   Das Weitergabe-Gebot würde auf das Modell durchschlagen, deshalb nicht verwendet.
   NZZ-Fraktur und die Shakespeare/Scott-Übersetzungen sind Druckschrift; Fraktur erkennt die App schon gut (1,7 %).
+
+**Zeichendichte.** Experiment auf 1.000 zurückgehaltenen echten Zeilen: Gestreckte Zeilenbilder (×1,15 bzw. ×1,3) liest das Netz bei enger Schrift deutlich besser.
+Eine einfache Regel greift, wenn das Netz viele Zeichen pro Merkmalsspalte erkennt (Greedy-Zeichen / Spalten ≥ 0,35): dann die Zeile gestreckt ein zweites Mal lesen.
+Ergebnis auf den Prüfzeilen: Zeichenfehler 14,7 → 13,2 % (Tübingen 27,4 → 23,6 %, Dresden 18,5 → 16,0 %).
+Auf den Testseiten mit automatischer Zeilenfindung bleibt es neutral (14,8 %), weil die Zeilenrahmen dort mehr Rand haben und die Dichte darum seltener die Schwelle erreicht.
+Eingebaut als `ADAPT` in `js/htr.js`. Außerdem streckt das Training echte Zeilen jetzt zufällig bis ×1,35 statt bis ×1,15.

@@ -37,6 +37,8 @@ await p.goto('http://localhost:8765/');
 await p.waitForFunction(() => document.querySelector('#log')?.textContent.includes('Bereit.'), null, { timeout: 60000 });
 if (process.env.TIGHT) await p.evaluate(() => { document.querySelector('#optTight').checked = true; });
 if (process.env.SEG) await p.evaluate(async o => { const P = await import('/js/preprocess.js'); Object.assign(P.SEG, o); }, JSON.parse(process.env.SEG));
+if (process.env.DENS) await p.evaluate(async () => { (await import('/js/htr.js')).ADAPT.debug = true; });
+if (process.env.ADAPT) await p.evaluate(async o => { const H = await import('/js/htr.js'); Object.assign(H.ADAPT, o); }, JSON.parse(process.env.ADAPT));
 if (process.env.NOLM) await p.evaluate(async () => { const H = await import('/js/htr.js'); H.model.useLM = false; });
 if (process.env.NOLEX) await p.evaluate(() => localStorage.setItem('ak_lexicon', '0'));
 let E = 0, N = 0;
@@ -52,6 +54,7 @@ for (const f of pages) {
   E += e; N += truth.length;
   const conf = await p.evaluate(() => [...document.querySelectorAll('#log li')].map(l => l.textContent).filter(t => t.includes('Durchschnittliche Sicherheit')).pop());
   console.log(conf);
+  if (process.env.DENS) console.log('dens', JSON.stringify(await p.evaluate(async () => { const H = await import('/js/htr.js'); const h = H.ADAPT.hist || []; H.ADAPT.hist = []; return h; })));
   console.log(`${f.padEnd(14)} Zeichenfehler ${(100 * e / truth.length).toFixed(1)} %  (${truth.length} Zeichen)`);
   if (process.env.SHOTDIR) await p.screenshot({ path: process.env.SHOTDIR + '/' + f + '.png', fullPage: true });
   if (process.env.SHOW) console.log('  KI:  ' + hyp.slice(0, 300) + '\n  Echt: ' + truth.slice(0, 300));
