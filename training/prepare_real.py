@@ -176,6 +176,10 @@ def main(src, name):
             continue
         page = Image.open(ip)
         page.load()
+        if page.mode in ("RGBA", "LA", "P"):  # transparente Ränder (ausgeschnittene Zeilen) auf Weiß legen
+            page = page.convert("RGBA")
+            bg = Image.new("RGBA", page.size, (255, 255, 255, 255))
+            page = Image.alpha_composite(bg, page).convert("RGB")
         for pts, text in lines:
             t = norm_text(text)
             if not t or "\0" in t or len(t) < 2:

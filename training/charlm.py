@@ -19,7 +19,7 @@ from synth import H, load_corpus, normalize
 from train import CLASSES, cer_counts, load_real
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REAL = "swiss,bozen_train,mkn,senat,dresden,regesta"
+REAL = "swiss,bozen_train,mkn,senat,dresden,regesta,kurrent19"
 N = 6
 BOS = "\x02"
 

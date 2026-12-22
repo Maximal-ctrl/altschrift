@@ -12,7 +12,7 @@ from model import CRNN
 from synth import H
 from train import CLASSES, evaluate, load_real, make_val
 
-REAL = "swiss,bozen_train,mkn,senat,dresden,regesta"
+REAL = "swiss,bozen_train,mkn,senat,dresden,regesta,kurrent19"
 
 
 def score(r):
