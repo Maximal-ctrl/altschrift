@@ -59,7 +59,16 @@ const ABBR = {
   // Kirchenbuch-Latein
   'bapt.': 'getauft (baptizatus/-a)', 'nat.': 'geboren (natus/-a)', 'ob.': 'gestorben (obiit)', 'sepult.': 'begraben (sepultus/-a)',
   'fil.': 'Sohn/Tochter (filius/filia)', 'leg.': 'ehelich (legitimus)', 'illeg.': 'unehelich (illegitimus)', 'vid.': 'verwitwet (viduus/vidua)',
-  'test.': 'Zeuge/Pate (testis)', 'patr.': 'Pate (patrinus)', 'conj.': 'Eheleute (coniuges)', 'pp.': 'und so weiter', 'weil.': 'weiland (verstorben)', '†': 'gestorben', '*': 'geboren', '⚭': 'verheiratet',
+  'test.': 'Zeuge/Pate (testis)', 'patr.': 'Pate (patrinus)', 'conj.': 'Eheleute (coniuges)', 'pp.': 'und so weiter', 'weil.': 'weiland (verstorben)', '†': 'gestorben',
+  // Briefe und Akten
+  'dergl.': 'dergleichen', 'desgl.': 'desgleichen', 'ejusd.': 'desselben (Monats/Jahres)', 'h. a.': 'dieses Jahres (huius anni)', 'a. p.': 'vorigen Jahres (anni praeteriti)',
+  'c. a.': 'mit Zubehör (cum annexis)', 's. v.': 'mit Verlaub (salva venia)', 'P. S.': 'Nachschrift', 'N. S.': 'Nachschrift', 'NB.': 'merke wohl (nota bene)',
+  'Ew. Hochw.': 'Euer Hochwürden', 'Hochw.': 'Hochwürden', 'Hochgeb.': 'Hochgeboren', 'Wohlgeb.': 'Wohlgeboren', 'Exc.': 'Exzellenz', 'Durchl.': 'Durchlaucht',
+  'gehors.': 'gehorsam(st)', 'ergeb.': 'ergeben(st)', 'unterth.': 'untertänig(st)', 'dienstl.': 'dienstlich', 'Hochl.': 'hochlöblich',
+  'Kgl.': 'Königlich', 'Königl.': 'Königlich', 'Kais.': 'Kaiserlich', 'Großh.': 'Großherzoglich', 'Hzgl.': 'Herzoglich', 'Fürstl.': 'Fürstlich',
+  'Reg.': 'Regierung', 'Dep.': 'Departement', 'Prot.': 'Protokoll', 'Rescr.': 'Erlass (Reskript)', 'Rel.': 'Bericht (Relation)',
+  'Fol.': 'Blatt (folio)', 'fol.': 'Blatt (folio)', 'pag.': 'Seite (pagina)', 'Cap.': 'Kapitel', 'Art.': 'Artikel', 'Beil.': 'Beilage', 'Anl.': 'Anlage',
+  'Kgl. Maj.': 'Königliche Majestät', 'Maj.': 'Majestät', 'Mstr.': 'Meister', 'Ksm.': 'Kaufmann', 'Wittw.': 'Witwe', '*': 'geboren', '⚭': 'verheiratet',
 };
 
 // Monats- und Datumsangaben
