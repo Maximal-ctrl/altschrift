@@ -270,6 +270,7 @@ export function straighten(canvas, box) {
 export function lineTensor(canvas, box, H = 40) {
   const st = straighten(canvas, box);
   if (st) return lineTensor(st, { x: 0, y: 0, w: st.width, h: st.height }, H);
+  if (box.foreign) { const c0 = cleanCrop(canvas, box); return lineTensor(c0, { x: 0, y: 0, w: c0.width, h: c0.height }, H); }
   const sc = H / box.h;
   const W = Math.max(8, Math.round(box.w * sc / 4) * 4);
   const c = document.createElement('canvas');
@@ -295,6 +296,7 @@ export function lineTensor(canvas, box, H = 40) {
 export function cropDataURL(canvas, box, maxH = 64) {
   const st = straighten(canvas, box);
   if (st) return cropDataURL(st, { x: 0, y: 0, w: st.width, h: st.height }, maxH);
+  if (box.foreign) { const c0 = cleanCrop(canvas, box); return cropDataURL(c0, { x: 0, y: 0, w: c0.width, h: c0.height }, maxH); }
   const s = Math.min(1, maxH / box.h);
   const c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(box.w * s)); c.height = Math.max(1, Math.round(box.h * s));
@@ -408,7 +410,7 @@ export function components(mask, w, h) {
 }
 
 // Stellschrauben der Zeilenfindung (per tests/seg.mjs abgestimmt)
-export const SEG = { mhf: 1.0, rx: 2.5, ry: 0.5, thr: 0.22, tolY: 0.45, gapX: 2.0, straighten: false };
+export const SEG = { mhf: 1.0, rx: 2.5, ry: 0.5, thr: 0.22, tolY: 0.45, gapX: 2.0, straighten: false, maskNeighbors: false, maskDist: 1.2 };
 
 export function segmentPage(gray, mask0, sens = 0.2, log) {
   const { w, h } = gray;
@@ -466,7 +468,55 @@ export function segmentPage(gray, mask0, sens = 0.2, log) {
     b.y = Math.max(0, y0 - py); b.h = Math.min(h, y1 + py) - b.y;
     b.x = Math.max(0, x0 - px); b.w = Math.min(w, x1 + px) - b.x;
   }
+  if (SEG.maskNeighbors) maskNeighbors(r.lines, lab, keep, stats, w, mh);
   return { lines: r.lines, lineHeight: r.lineHeight, mask: m };
+}
+
+// Jeden Schriftbestandteil der nächstgelegenen Zeilen-Mittellinie zuordnen; was in eine Zeilenbox hineinragt,
+// aber klar zu einer Nachbarzeile gehört (Ober-/Unterlängen), wird beim Ausschneiden weiß übermalt.
+function maskNeighbors(lines, lab, keep, stats, w, mh) {
+  const owner = new Map();
+  for (const k of keep) {
+    const s = stats.get(k);
+    const cx = (s.x0 + s.x1) / 2, cy = (s.y0 + s.y1) / 2;
+    let best = -1, bd = Infinity;
+    lines.forEach((b, i) => {
+      if (cx < b.x - mh || cx > b.x + b.w + mh) return;
+      const yc = b.knots?.length ? pathY(b.knots, cx) : b.yc;
+      const d = Math.abs(cy - yc);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best >= 0) owner.set(k, best);
+  }
+  lines.forEach((b, i) => {
+    const fm = new Uint8Array(b.w * b.h);
+    let n = 0;
+    for (const [k, o] of owner) {
+      if (o === i) continue;
+      const s = stats.get(k);
+      if (s.x1 < b.x || s.x0 >= b.x + b.w || s.y1 < b.y || s.y0 >= b.y + b.h) continue;
+      const cx = (s.x0 + s.x1) / 2, cy = (s.y0 + s.y1) / 2;
+      const yc = b.knots?.length ? pathY(b.knots, cx) : b.yc;
+      if (Math.abs(cy - yc) < mh * SEG.maskDist) continue; // nah an dieser Zeile: lieber behalten
+      for (let y = Math.max(b.y, s.y0); y <= Math.min(b.y + b.h - 1, s.y1); y++)
+        for (let x = Math.max(b.x, s.x0); x <= Math.min(b.x + b.w - 1, s.x1); x++)
+          if (lab[y * w + x] === k) { fm[(y - b.y) * b.w + (x - b.x)] = 1; n++; }
+    }
+    if (n) b.foreign = fm;
+  });
+}
+
+// Zeilenausschnitt in Originalauflösung, Nachbar-Tinte weiß
+function cleanCrop(canvas, box) {
+  const c = document.createElement('canvas');
+  c.width = box.w; c.height = box.h;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(canvas, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+  const id = ctx.getImageData(0, 0, box.w, box.h);
+  const fm = box.foreign;
+  for (let i = 0; i < fm.length; i++) if (fm[i]) { const j = i * 4; id.data[j] = id.data[j + 1] = id.data[j + 2] = 255; }
+  ctx.putImageData(id, 0, 0);
+  return c;
 }
 
 function boxBlurH(src, w, h, r) {
@@ -590,7 +640,7 @@ export function ridgeLines(m, w, h, mh) {
     // Geglättete Mittellinie (Stützpunkte); bei schrägen/gebogenen Zeilen wird das Zeilenbild später begradigt
     const knots = smoothPath(l.path, mh * 2);
     const ky = knots.map(k => k[1]);
-    const box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0, yc: l.yMed };
+    const box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0, yc: l.yMed, knots };
     if (SEG.straighten && knots.length >= 2 && Math.max(...ky) - Math.min(...ky) > mh * 0.8) {
       const upS = Math.min(spacing * 0.62, up * 1.0), dnS = Math.min(spacing * 0.55, dn * 1.0);
       box.path = knots; box.up = Math.round(Math.max(mh * 1.9, upS)); box.dn = Math.round(Math.max(mh * 1.5, dnS));

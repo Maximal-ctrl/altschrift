@@ -38,6 +38,7 @@ await p.waitForFunction(() => document.querySelector('#log')?.textContent.includ
 if (process.env.TIGHT) await p.evaluate(() => { document.querySelector('#optTight').checked = true; });
 if (process.env.SEG) await p.evaluate(async o => { const P = await import('/js/preprocess.js'); Object.assign(P.SEG, o); }, JSON.parse(process.env.SEG));
 if (process.env.NOLM) await p.evaluate(async () => { const H = await import('/js/htr.js'); H.model.useLM = false; });
+if (process.env.NOLEX) await p.evaluate(() => localStorage.setItem('ak_lexicon', '0'));
 let E = 0, N = 0;
 for (const f of pages) {
   const truth = norm(gtText(fs.readFileSync(dir + f.replace('.jpg', '.xml'), 'utf8')).join(' '));

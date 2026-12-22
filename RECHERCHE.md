@@ -81,3 +81,33 @@ genauer, aber nicht lokal, nicht lernend oder nicht frei.
 * Daten: [UB Tübingen Ground-Truth](https://github.com/ubtue/Ground-Truth), [Zenodo 15303243](https://zenodo.org/records/15303243), [Zenodo 15303398](https://zenodo.org/records/15303398), [Zenodo 17252677](https://zenodo.org/records/17252677), [Zenodo 18301532 (ScaDS.AI)](https://zenodo.org/records/18301532), [HTR-United-Katalog](https://htr-united.github.io/catalog.html), [Bullinger HTR](https://github.com/pstroe/bullinger-htr)
 * Lesehilfen: [GenWiki – Lesen von Kirchenbuchdaten](https://wiki.genealogy.net/Lesen_von_Kirchenbuchdaten), [Staatsarchiv Bremen – Leitfaden Paläographie](https://www.staatsarchiv.bremen.de/sixcms/media.php/13/StAB_Leitfaden%2BPal%25C3%25A4ographie_2026-07-31.pdf), [Wikibooks Sütterlinschrift](https://de.wikibooks.org/wiki/S%C3%BCtterlinschrift), [BYU Script Tutorial – Abkürzungen](https://script.byu.edu/german-handwriting/tools/symbols-and-abbreviations), [BYU – Festtage](https://script.byu.edu/german-handwriting/tools/genealogical-vocabulary/feast-days)
 * Kirchenjahr/Ostern: [Feast days dependent on Easter (Uni Utrecht)](https://webspace.science.uu.nl/~gent0113/easter/easter_text2b.htm), [Wikibooks – Osterdatum](https://de.wikibooks.org/wiki/Quadriviale_Kuriosit%C3%A4ten/_Osterdatum)
+
+## 6. Zweite Recherche-Runde
+
+**Schriften für synthetische Zeilen.** Bei Peter Wiegel gibt es drei weitere Schriften unter der SIL Open Font License:
+*Wiegel Kurrent* (Kurrent mit feinen Haarstrichen), *Volk Redis* (Sütterlin-Schulschrift) und *Gruenewald VA* (lateinische
+Schreibschrift). Alle drei sind jetzt im Training. Volk Redis zeigt außerdem die neue **Sütterlin-Schrifttafel** in der App.
+Für Wiegel Kurrent braucht der Zeilengenerator eine Mindeststrichstärke, sonst verschwinden die Haarstriche.
+
+**Glossar alter Wörter** (`js/glossar.js`): ≈ 70 Begriffe aus Kirchenbüchern und Akten mit kurzer Erklärung im Reiter
+*Heutiges Deutsch*. Dazu gehören Berufe (Büttner, Hafner, Bader …), ländliche Stände (Häusler, Kossat, Söldner, Inwohner),
+Verwandtschaft (Eidam, Schnur, Gevatter, Muhme) und Todesursachen (Schwindsucht, Gichter, Stickhusten, Nervenfieber).
+Außerdem Münzen und Maße (Gulden = 60 Kreuzer; Taler = 24 gute bzw. 30 Silbergroschen; Elle, Scheffel, Tagwerk, Lot …).
+Maße und Münzen schwankten stark nach Land und Zeit, deshalb nennt das Glossar Größenordnungen statt scheinbar genauer Werte.
+
+**Zeilenfindung.** Laut Literatur sind Seam Carving und A*-Pfadsuche bei alten Handschriften besser als reine Projektionsprofile.
+Am besten wirkt es, die Trennlinien auf den Bereich zwischen zwei Zeilen zu begrenzen. Getestet habe ich eine verwandte Idee:
+Jeder Tintenbestandteil wird seiner nächsten Zeile zugeordnet, und Ober- und Unterlängen der Nachbarzeilen werden weiß übermalt.
+**Ergebnis: schlechter** (14,6 → 16,0 %). Das Netz hat mit solchen Nachbar-Fragmenten trainiert und kommt mit ihnen besser zurecht.
+Die Option bleibt deshalb aus (`SEG.maskNeighbors` in `js/preprocess.js`). Sinnvoll wäre sie erst, wenn auch die Trainingszeilen so ausgeschnitten werden.
+
+**Feinabstimmung.** Die Gewichte des Sprachmodells (α 0,4 / β 1,2) bleiben die besten der getesteten Varianten.
+Das Wörterbuch hilft zusätzlich noch leicht (ganze Seiten 14,8 % ohne, 14,6 % mit).
+Mit Sprachmodell liegt das Modell p11 auf zurückgehaltenen Zeilen bei: Herrnhuter 1,9 % · Bozen 9,1 % · Schweizer Protokolle 11,3 % ·
+Dresdner Hofdiarium 14,1 % · Tübinger Senatsprotokolle 22,1 %.
+
+Quellen: [Wiegel Kurrent](https://www.fontspace.com/wiegel-kurrent-font-f7856), [1001fonts – Sütterlin](https://www.1001fonts.com/suetterlin-fonts.html),
+[Roland zu Dortmund – Historische Berufe](https://tng.rolandgen.de/documents/RzD-Forschungshilfen%20Heft%2015%20-%20Historische%20Berufe%20und%20Berufsbezeichnungen.pdf),
+[Bayerische Hofformen](https://sites.google.com/site/auswanderer20/types-of-farms-in-germany), [Alte Maße (Wikipedia)](https://www.Wikipedia.org/wiki/German_unit),
+[Alte Maße Preußen](https://de-academic.com/dic.nsf/dewiki/62840), [Kreuzer](https://en.wikipedia.org/wiki/Kreuzer), [Süddeutscher Gulden](https://Www.wikipedia.org/wiki/South_German_gulden),
+[Survey Zeilensegmentierung](https://arxiv.org/pdf/0704.1267), [Labeling, Cutting, Grouping](https://arxiv.org/pdf/1906.11894), [EPFL Text Line Extraction](https://www.epfl.ch/labs/ivrl/research/handwriting-recognition/text-line-extraction)

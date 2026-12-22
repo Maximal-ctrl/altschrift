@@ -174,7 +174,7 @@ def evaluate(ckpt, per_set=250):
             for img, label in items[:per_set]:
                 x = torch.from_numpy(img.astype(np.float32) / 255.0)[None, None]
                 data.append((name, model(x)[0].log_softmax(-1).numpy(), label))
-    settings = [(0.4, 1.2)]
+    settings = [tuple(map(float, x.split(":"))) for x in os.environ.get("LM_SETTINGS", "0.4:1.2").split(",")]
     for alpha, beta in settings:
         errs = collections.defaultdict(lambda: [0, 0])
         for name, lp, label in data:
