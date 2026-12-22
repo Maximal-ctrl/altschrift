@@ -61,7 +61,7 @@ async function init() {
     await HTR.loadLM(log);
     window.__htr = HTR;
     const v = HTR.model.meta.val || {};
-    const names = { kurrent: 'Kurrent (synthetisch)', fraktur: 'Fraktur (synthetisch)', swiss: 'echte Kurrent-Protokolle 1848–1903', bozen_val: 'echte Ratsprotokolle Bozen 1470–1805', mkn: 'echte Herrnhuter Gemein-Nachrichten 1765–1806', senat: 'echte Tübinger Senatsprotokolle 1799–1847', dresden: 'echtes Dresdner Hofdiarium 1653–73' };
+    const names = { kurrent: 'Kurrent (synthetisch)', fraktur: 'Fraktur (synthetisch)', swiss: 'echte Kurrent-Protokolle 1848–1903', bozen_val: 'echte Ratsprotokolle Bozen 1470–1805', mkn: 'echte Herrnhuter Gemein-Nachrichten 1765–1806', senat: 'echte Tübinger Senatsprotokolle 1799–1847', dresden: 'echtes Dresdner Hofdiarium 1653–73', regesta: 'echtes Formularbuch Friedrich III. (1480er)' };
     const parts = Object.entries(v).map(([k, c]) => `${names[k] || k}: ${(100 - c * 100).toFixed(1)} %`);
     if (parts.length) log(`Geprüfte Zeichen-Genauigkeit des Grundmodells – ${parts.join(' · ')}.`);
   } catch (e) {
