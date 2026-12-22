@@ -2,6 +2,7 @@
 // Grundlage: Orthographische Konferenz 1901, typische Schreibungen des 18./19. Jh.,
 // Abkürzungen aus Kirchenbüchern und Standesamtsregistern.
 import { explainDates } from './kalender.js';
+import { explainWords } from './glossar.js';
 
 // Ganze Wörter (Kleinschreibung als Schlüssel, Großschreibung wird übernommen)
 const WORDS = {
@@ -99,7 +100,7 @@ export function modernize(text, { abbr = true, dates = true, learned = {} } = {}
     }
     let m = w;
     // th -> t in alten Stämmen (nicht in Fremdwörtern wie Theater, Thema, Mathematik, Apotheke)
-    if (/th/i.test(m) && !/(theat|them|thek|thol|theo|thes|thron|rhyth|mathe|ethi|ortho|method|athlet|sympath|thomas|thüring|lothring|elisabeth|matthä|matth|bartholo|goethe|thomä|dorothe|theres|theod|thusnelda|esther|ruth|edith|judith|günther|walther|lothar|berthold|bertha|martha|agatha|katharina|catharina)/i.test(m)) {
+    if (/th/i.test(m) && !/(schulthei|gutheiß|guthei|theat|them|thek|thol|theo|thes|thron|rhyth|mathe|ethi|ortho|method|athlet|sympath|thomas|thüring|lothring|elisabeth|matthä|matth|bartholo|goethe|thomä|dorothe|theres|theod|thusnelda|esther|ruth|edith|judith|günther|walther|lothar|berthold|bertha|martha|agatha|katharina|catharina)/i.test(m)) {
       const before = m;
       m = m.replace(/(?<=[a-zäöü])th(?=[a-zäöü])|^Th(?=[aeiouäöüy])|^th(?=[aeiouäöü])|th$|th(?=e?s$)/g, s => s[0] === 'T' ? 'T' : 't');
       if (m !== before) notes.add(`„${before}“ → „${m}“ (th → t, Reform 1901)`);
@@ -121,6 +122,7 @@ export function modernize(text, { abbr = true, dates = true, learned = {} } = {}
     }
   }
   if (dates) for (const n of explainDates(text)) notes.add(`📅 ${n}`);
+  if (abbr) for (const n of explainWords(text)) notes.add(`📖 ${n}`);
   if (abbr) {
     for (const [a, b] of Object.entries(ABBR)) {
       const re = new RegExp(`(^|\\s)${escapeRe(a)}(?=\\s|$|,)`, 'g');
