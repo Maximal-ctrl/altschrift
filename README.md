@@ -120,17 +120,17 @@ Zeichenfehlerrate (CER) – je kleiner, desto besser. Zeilenwerte ohne Sprachmod
 
 | Testmaterial | Fehler |
 |---|---|
-| Synthetische Kurrent-Zeilen (jetzt mit mehr Schriften, u. a. Sütterlin) | 6,4 % |
+| Synthetische Kurrent-Zeilen (jetzt mit mehr Schriften, u. a. Sütterlin) | 5,7 % |
 | Synthetische Fraktur-Zeilen (Netz) | 1,7 % |
-| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 4,1 % |
-| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 14,5 % |
-| Echte Kurrent-Zeilen, Tübinger Senatsprotokolle 1799–1847 (zurückgehaltene Zeilen) | 26,8 % |
-| Echte Kanzleikurrent, Dresdner Hofdiarium 1653–73 (zurückgehaltene Zeilen) | 18,2 % |
-| Bairische Kanzleischrift, Formularbuch Friedrichs III., 1480er (zurückgehaltene Zeilen) | 29,6 % |
-| Briefe und Tagebücher 1829–1880, Deutsches Textarchiv (zurückgehaltene Zeilen) | 28,9 % |
-| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 15,6 % |
+| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 4,0 % |
+| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 15,2 % |
+| Echte Kurrent-Zeilen, Tübinger Senatsprotokolle 1799–1847 (zurückgehaltene Zeilen) | 26,7 % |
+| Echte Kanzleikurrent, Dresdner Hofdiarium 1653–73 (zurückgehaltene Zeilen) | 18,8 % |
+| Bairische Kanzleischrift, Formularbuch Friedrichs III., 1480er (zurückgehaltene Zeilen) | 25,6 % |
+| Briefe und Tagebücher 1829–1880, Deutsches Textarchiv (zurückgehaltene Zeilen) | 27,0 % |
+| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 16,2 % |
 | Ganze echte Seiten, 8 Testseiten in `tests/data/` (m1–m5 teils trainiert, daher zu gut) | 6,3 % |
-| **Ganze ungesehene Seiten** (10 Bozen + 6 Bayern 1806–1894), inkl. Zeilenfindung und Sprachmodell | **27,0 %** (vorher 42,0 %) |
+| **Ganze ungesehene Seiten** (10 Bozen + 6 Bayern 1806–1894), inkl. Zeilenfindung und Sprachmodell | **26,9 %** (vorher 42,0 %) |
 | Beispielbrief Kurrent / Fraktur-Beispiel (Tesseract) | 0 % / ≈ 0 % |
 
 Zeilenfindung: Seit Dezember 2026 findet ein **gelerntes Netz** (Kraken „blla“, Apache 2.0, als ONNX im Browser) die Grundlinien jeder Zeile,
@@ -145,7 +145,7 @@ Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei
 * **Mehr echte Daten:** Der [Bullinger-Datensatz](https://github.com/pstroe/bullinger-htr) (≈ 165.000 Zeilen, 16. Jh., CC BY-SA 4.0) würde frühe Handschriften deutlich verbessern – mehrere GB, daher noch nicht eingebaut.
   Der Basler Datensatz „StABS Ratsbücher“ ist nur nicht-kommerziell lizenziert (CC BY-NC-SA) und wurde bewusst nicht verwendet.
 * **Größeres Netz** (z. B. TrOCR-ähnlich) als optionaler Download – heute zu groß für den Browser.
-* **Netz auf den neuen Zuschnitt trainieren:** `training/prepare_bl.py` schneidet Trainingszeilen genau wie der Zeilenfinder aus.
+* **Zuschnitt des Zeilenfinders:** `training/prepare_bl.py <PAGE-Ordner> <name>` schneidet Trainingszeilen genau wie die App aus (Modell p15 ist damit trainiert). Die so erzeugten `*_bl.npz` (≈ 350 MB) liegen nicht im Repository; sie entstehen aus den in DATA.md genannten Quelldaten.
 
 ## Ehrliche Grenzen
 

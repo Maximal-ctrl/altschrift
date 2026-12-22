@@ -10,4 +10,5 @@ node_modules/
 .venv/
 *.pyc
 __pycache__
-training/train15.log
+training/real/*_bl.npz
+training/real/bozenbl_*.npz

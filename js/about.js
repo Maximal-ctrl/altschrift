@@ -65,7 +65,7 @@ Ein <b>Kalender</b> rechnet Festtagsdatierungen wie „Montag nach Oculi 1789“
 <h3>Ehrliche Grenzen</h3>
 <ul>
   <li><b>Gemessene Zeichenfehler</b> des Grundmodells auf zurückgehaltenen echten Zeilen: Herrnhuter Kurrent 1765–1806 ≈ 4 %,
-  Schweizer Bundesratsprotokolle 1848–1903 ≈ 15 %, Tübinger Senatsprotokolle 1799–1847 ≈ 27 %, Bozener Ratsprotokolle 1470–1805 ≈ 16 %; Formularbuch 1480er ≈ 30 %, Briefe 1829–1880 ≈ 29 %; ganze nie gesehene Seiten inkl. Zeilenfindung ≈ 27 % (mit Sprachmodell und gelerntem Zeilenfinder; vorher ≈ 42 %).</li>
+  Schweizer Bundesratsprotokolle 1848–1903 ≈ 15 %, Tübinger Senatsprotokolle 1799–1847 ≈ 27 %, Bozener Ratsprotokolle 1470–1805 ≈ 16 %; Formularbuch 1480er ≈ 26 %, Briefe 1829–1880 ≈ 27 %; ganze nie gesehene Seiten inkl. Zeilenfindung ≈ 27 % (mit Sprachmodell und gelerntem Zeilenfinder; vorher ≈ 42 %).</li>
   <li>Das Grundnetz wurde mit synthetischen Zeilen und rund 42.000 echten Zeilen trainiert: Formularbuch Kaiser Friedrichs III. (1480er), Bozener Ratsprotokolle 1470–1805, Dresdner Hofdiarium 1653–73, Herrnhuter Gemein-Nachrichten 1765–1806,
   Tübinger Senatsprotokolle 1799–1847, Schweizer Bundesratsprotokolle 1848–1903 sowie Briefe und Tagebücher 1829–1880 aus dem Deutschen Textarchiv trainiert. Echte Kurrent-Handschriften sind aber sehr
   individuell – <b>je mehr Zeilen du korrigierst, desto besser wird die KI für genau deine Dokumente</b>.</li>
