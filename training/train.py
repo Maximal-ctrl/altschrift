@@ -229,8 +229,11 @@ def main():
     ap.add_argument("--real-ratio", type=float, default=0.6)
     ap.add_argument("--corrections", default="")
     ap.add_argument("--tag", default="", help="Präfix der Checkpoint-Dateien")
-    ap.add_argument("--size", default="s", choices=["s", "l"], help="Netzgröße (s = Grundmodell, l = größer)")
+    ap.add_argument("--size", default=None, choices=["s", "l"], help="Netzgröße (s = klein, l = größer; Standard: wie --init, sonst s)")
     args = ap.parse_args()
+    if args.size is None:
+        args.size = torch.load(args.init, map_location="cpu", weights_only=False).get("size", "s") if args.init else "s"
+        print("Netzgröße:", args.size)
 
     torch.set_num_threads(args.threads)
     os.makedirs(CKPT, exist_ok=True)

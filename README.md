@@ -120,22 +120,22 @@ Zeichenfehlerrate (CER) – je kleiner, desto besser. Zeilenwerte ohne Sprachmod
 
 | Testmaterial | Fehler |
 |---|---|
-| Synthetische Kurrent-Zeilen (jetzt mit mehr Schriften, u. a. Sütterlin) | 5,7 % |
-| Synthetische Fraktur-Zeilen (Netz) | 1,7 % |
-| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 4,0 % |
-| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 15,2 % |
-| Echte Kurrent-Zeilen, Tübinger Senatsprotokolle 1799–1847 (zurückgehaltene Zeilen) | 26,7 % |
-| Echte Kanzleikurrent, Dresdner Hofdiarium 1653–73 (zurückgehaltene Zeilen) | 18,8 % |
-| Bairische Kanzleischrift, Formularbuch Friedrichs III., 1480er (zurückgehaltene Zeilen) | 25,6 % |
-| Briefe und Tagebücher 1829–1880, Deutsches Textarchiv (zurückgehaltene Zeilen) | 27,0 % |
-| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 16,2 % |
-| Ganze echte Seiten, 8 Testseiten in `tests/data/` (m1–m5 teils trainiert, daher zu gut) | 6,3 % |
-| **Ganze ungesehene Seiten** (10 Bozen + 6 Bayern 1806–1894), inkl. Zeilenfindung und Sprachmodell | **26,9 %** (vorher 42,0 %) |
+| Synthetische Kurrent-Zeilen (jetzt mit mehr Schriften, u. a. Sütterlin) | 5,1 % |
+| Synthetische Fraktur-Zeilen (Netz) | 2,4 % |
+| Echte Kurrent-Zeilen, Herrnhuter Gemein-Nachrichten 1765–1806 (zurückgehaltene Zeilen) | 4,6 % |
+| Echte Kurrent-Zeilen, Schweizer Bundesratsprotokolle 1848–1903 (zurückgehaltene Zeilen) | 15,7 % |
+| Echte Kurrent-Zeilen, Tübinger Senatsprotokolle 1799–1847 (zurückgehaltene Zeilen) | 23,8 % |
+| Echte Kanzleikurrent, Dresdner Hofdiarium 1653–73 (zurückgehaltene Zeilen) | 19,4 % |
+| Bairische Kanzleischrift, Formularbuch Friedrichs III., 1480er (zurückgehaltene Zeilen) | 15,3 % |
+| Briefe und Tagebücher 1829–1880, Deutsches Textarchiv (zurückgehaltene Zeilen) | 23,6 % |
+| Echte frühe Kurrent, Ratsprotokolle Bozen 1470–1805 (Testmenge) | 17,3 % |
+| Ganze echte Seiten, 8 Testseiten in `tests/data/` (m1–m5 teils trainiert, daher zu gut) | 6,6 % |
+| **Ganze ungesehene Seiten** (10 Bozen + 6 Bayern 1806–1894), inkl. Zeilenfindung und Sprachmodell | **26,2 %** (vorher 42,0 %) |
 | Beispielbrief Kurrent / Fraktur-Beispiel (Tesseract) | 0 % / ≈ 0 % |
 
 Zeilenfindung: Seit Dezember 2026 findet ein **gelerntes Netz** (Kraken „blla“, Apache 2.0, als ONNX im Browser) die Grundlinien jeder Zeile,
 auch schräg, gebogen oder eng. Jede Zeile wird entlang ihrer Grundlinie begradigt ausgeschnitten. Auf 16 nie gesehenen Seiten sank der Fehler
-dadurch von 42 % auf 27 %. Die alte Zeilenfindung (Projektionsprofil) ist abschaltbar unter „Bildvorbereitung → Gelernter Zeilenfinder“.
+dadurch von 42 % auf 27 %; das größere Netz (Dezember 2026) senkte ihn weiter auf 26 %. Die alte Zeilenfindung (Projektionsprofil) ist abschaltbar unter „Bildvorbereitung → Gelernter Zeilenfinder“.
 
 Lerneffekt im Browser (gemessen mit `tests/adapt.mjs`): bei einer Handschrift, die das Netz nicht kannte, senkten 10 korrigierte
 Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei bereits gut bekannten Schriften ist der Effekt klein.
@@ -144,8 +144,8 @@ Zeilen die Fehler auf den übrigen Zeilen derselben Seite von 38 % auf 34 %; bei
 
 * **Mehr echte Daten:** Der [Bullinger-Datensatz](https://github.com/pstroe/bullinger-htr) (≈ 165.000 Zeilen, 16. Jh., CC BY-SA 4.0) würde frühe Handschriften deutlich verbessern – mehrere GB, daher noch nicht eingebaut.
   Der Basler Datensatz „StABS Ratsbücher“ ist nur nicht-kommerziell lizenziert (CC BY-NC-SA) und wurde bewusst nicht verwendet.
-* **Größeres Netz** (z. B. TrOCR-ähnlich) als optionaler Download – heute zu groß für den Browser.
-* **Zuschnitt des Zeilenfinders:** `training/prepare_bl.py <PAGE-Ordner> <name>` schneidet Trainingszeilen genau wie die App aus (Modell p15 ist damit trainiert). Die so erzeugten `*_bl.npz` (≈ 350 MB) liegen nicht im Repository; sie entstehen aus den in DATA.md genannten Quelldaten.
+* **Größeres Netz:** Seit Dezember 2026 nutzt die App ein dreimal größeres Netz (≈ 3,9 Mio. Parameter, `train.py --size l`, Modelldatei ≈ 15 MB statt 5 MB). Das kleine Netz (`--size s`) lässt sich weiter trainieren. Ein TrOCR-ähnliches Netz wäre für den Browser zu groß.
+* **Zuschnitt des Zeilenfinders:** `training/prepare_bl.py <PAGE-Ordner> <name>` schneidet Trainingszeilen genau wie die App aus (die Modelle p15 und l2 sind damit trainiert). Die so erzeugten `*_bl.npz` (≈ 350 MB) liegen nicht im Repository; sie entstehen aus den in DATA.md genannten Quelldaten.
 
 ## Ehrliche Grenzen
 

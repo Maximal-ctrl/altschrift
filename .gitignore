@@ -12,4 +12,3 @@ node_modules/
 __pycache__
 training/real/*_bl.npz
 training/real/bozenbl_*.npz
-training/train17.log
