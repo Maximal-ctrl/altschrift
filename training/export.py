@@ -14,7 +14,7 @@ import sys
 import numpy as np
 import torch
 
-from model import CRNN
+from model import load_model
 from synth import H, Synth, to_input
 from train import CLASSES, load_npz
 
@@ -87,9 +87,7 @@ def anchor_set(model, n=48):
 def main():
     torch.set_num_threads(1)
     path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "checkpoints", "best.pt")
-    ck = torch.load(path, map_location="cpu", weights_only=False)
-    model = CRNN(len(CLASSES), H)
-    model.load_state_dict(ck["model"])
+    model, ck = load_model(path, len(CLASSES), H)
     model.eval()
     os.makedirs(OUT, exist_ok=True)
 

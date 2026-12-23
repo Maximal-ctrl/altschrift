@@ -229,17 +229,21 @@ def main():
     ap.add_argument("--real-ratio", type=float, default=0.6)
     ap.add_argument("--corrections", default="")
     ap.add_argument("--tag", default="", help="Präfix der Checkpoint-Dateien")
+    ap.add_argument("--size", default="s", choices=["s", "l"], help="Netzgröße (s = Grundmodell, l = größer)")
     args = ap.parse_args()
 
     torch.set_num_threads(args.threads)
     os.makedirs(CKPT, exist_ok=True)
-    model = CRNN(len(CLASSES), H)
+    model = CRNN(len(CLASSES), H, args.size)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     step, best = 0, 9.9
     last = os.path.join(CKPT, f"{args.tag}last.pt")
     if args.init:
-        model.load_state_dict(torch.load(args.init, map_location="cpu", weights_only=False)["model"])
-        print(f"Gewichte geladen aus {args.init}", flush=True)
+        src = torch.load(args.init, map_location="cpu", weights_only=False)["model"]
+        own = model.state_dict()
+        fit = {k: v for k, v in src.items() if k in own and own[k].shape == v.shape}
+        model.load_state_dict(fit, strict=False)
+        print(f"Gewichte geladen aus {args.init} ({len(fit)}/{len(own)} Tensoren passen)", flush=True)
     if args.resume and os.path.exists(last):
         ck = torch.load(last, map_location="cpu", weights_only=False)
         model.load_state_dict(ck["model"])
@@ -283,7 +287,7 @@ def main():
             score = np.mean([r[k] for k in real_keys]) if real_keys else (r["kurrent"] + r["fraktur"]) / 2
             print(f"== VAL schritt {step}: " + "  ".join(f"{k} {v:.2%}" for k, v in r.items()), flush=True)
             ck = {"model": model.state_dict(), "opt": opt.state_dict(), "step": step, "best": min(best, score),
-                  "classes": CLASSES, "val": r}
+                  "classes": CLASSES, "val": r, "size": args.size}
             torch.save(ck, last)
             if score < best:
                 best = score

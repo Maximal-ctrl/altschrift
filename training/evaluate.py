@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import torch
 
-from model import CRNN
+from model import load_model
 from synth import H
 from train import CLASSES, evaluate, load_real, make_val
 
@@ -26,8 +26,7 @@ def main():
     val = make_val(real_val)
     best = None
     for path in sys.argv[1:]:
-        model = CRNN(len(CLASSES), H)
-        model.load_state_dict(torch.load(path, map_location="cpu", weights_only=False)["model"])
+        model, _ = load_model(path, len(CLASSES), H)
         r = evaluate(model, val)
         s = score(r)
         print(f"{path}: Mittel echt {s:.2%}  " + "  ".join(f"{k} {v:.2%}" for k, v in r.items()), flush=True)

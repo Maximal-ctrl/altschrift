@@ -161,10 +161,9 @@ def greedy(logp):
 
 
 def evaluate(ckpt, per_set=250):
-    from model import CRNN
+    from model import load_model
     torch.set_num_threads(1)
-    model = CRNN(len(CLASSES), H)
-    model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=False)["model"])
+    model, _ = load_model(ckpt, len(CLASSES), H)
     model.eval()
     lm = build_lm()
     _, real_val = load_real(REAL)
